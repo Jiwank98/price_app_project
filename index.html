@@ -982,13 +982,13 @@ function renderDataStatus(){
   const el=$('dataCard'); if(!el) return;
   const rows=[
     ['환율',market.asOf||market.updatedAt,2],
-    ['면세·관세 규정',rules.reviewedAt,30,(()=>{ const c=rules.checked||{}, ks=Object.keys(c); if(!ks.length) return ''; const last=ks.map(k=>c[k].at).sort().pop(); return ks.length>=8?'':`${last} 기준 8개 중 ${ks.length}개 확인`; })()],
-    ['대표 제품 가격',catalog.updatedAt,30],
+    ['면세·관세 규정',rules.reviewedAt,30,(()=>{ const m=Array.isArray(rules.missing)?rules.missing:null; if(!m||!m.length) return ''; const L={allowanceUsd:'면세 한도',reliefRate:'자진신고 감면율',reliefCap:'감면 한도',vatRate:'부가세율',jpTaxRate:'일본 소비세율',jpMinYen:'일본 면세 최소액','simple.single':'단일 간이세율','simple.singleMaxUsd':'단일세율 한도'}; return `최근 업데이트에서 8개 중 ${8-m.length}개만 확인 · 미확인: ${m.map(k=>L[k]||k).join(', ')}`; })()],
+    ['대표 제품 가격',catalog.updatedAt,99999,'가격 변동 기사가 나온 제품만 갱신해요. 구매 전 매장 가격을 확인하세요.'],
     ['백화점 할인·면세',storeData.updatedAt,30],
     ['최근 소식',newsData.updatedAt,7]
   ];
   el.innerHTML=`<h2>데이터 현황</h2>
-    ${rows.map(([k,d,lim,note])=>{ const age=daysSince(String(d||'').slice(0,10)); const old=age>lim; return `<div class="kv"><span>${k}</span><span class="${old?'oldv':''}">${esc(String(d||'—').slice(0,16))}${old?' · 확인 필요':''}${note?`<br><small style="font-weight:400;color:var(--muted,#667)">${esc(note)}</small>`:''}</span></div>`; }).join('')}
+    ${rows.map(([k,d,lim,note])=>{ const age=daysSince(String(d||'').slice(0,10)); const old=age>lim; return `<div class="kv"><span style="flex-shrink:0;white-space:nowrap;margin-right:10px">${k}</span><span class="${old?'oldv':''}" style="text-align:right">${esc(String(d||'—').slice(0,16))}${old?' · 확인 필요':''}${note?`<br><small style="font-weight:400;color:var(--muted,#667)">${esc(note)}</small>`:''}</span></div>`; }).join('')}
     ${lastUpdHTML()}
     <p class="hint" style="margin:10px 0 0">매일 아침 환율·제품 가격·백화점 정보·소식이 자동으로 업데이트돼요(평일 오후엔 환율 한 번 더).</p>
     ${AI.ok?'<button type="button" class="btn primary updbtn" id="runUpd" style="width:100%;min-height:44px;margin-top:10px">🔄 지금 업데이트하기</button>':''}
