@@ -399,10 +399,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
   </section>
 
   <section class="screen" id="scr-cart" hidden>
-    <div id="cartSummary"></div>
-    <div class="card" id="cartItems"></div>
-    <div class="card" id="cartPay"></div>
-    <div class="card" id="cartDeclare"></div>
+    <div class="seg" id="cartSeg"><button type="button" data-cview="plan">살 것 · 가격표</button><button type="button" data-cview="bought">산 것 · 귀국 신고</button></div>
+    <div id="cartPlan">
+      <div class="card" id="tagCard">
+        <h3 style="margin:0 0 4px;font-size:1rem">매장에서 바로 판단</h3>
+        <p class="hint" style="margin:0 0 10px" id="tagHint">가격표나 영수증을 찍으면 가격을 읽어서, 세금까지 넣은 일본 총액과 국내가를 바로 비교해요.</p>
+        <div style="display:flex;gap:8px"><button type="button" class="btn primary" id="tagShoot" style="min-height:46px">📷 가격표 찍기</button><button type="button" class="btn" id="tagManual" style="min-height:46px">가격 직접 입력</button></div>
+        <input type="file" id="tagIn" accept="image/*" capture="environment" hidden>
+        <div id="tagRes"></div>
+      </div>
+      <div id="cartSummary"></div>
+      <div class="card" id="cartItems"></div>
+      <div class="card" id="cartPay"></div>
+      <div class="card" id="cartDeclare"></div>
+    </div>
+    <div id="cartBought" hidden></div>
   </section>
 
   <section class="screen" id="scr-settings" hidden>
@@ -619,7 +630,7 @@ function compute(items){
   const rows = items.map(it=>{
     const sr=subRule(it.sub), jp=+it.jp||0, kr=+it.kr||0;
     const base = s.inclTax ? jp/(1+jt) : jp, incl = base*(1+jt);
-    const tf = s.taxFree && base >= (+rules.jpMinYen||5000);
+    const tf = (it.tfOverride!=null ? it.tfOverride : s.taxFree) && base >= (+rules.jpMinYen||5000);
     const handlingY = tf ? base*(+s.handling||0)/100 : 0;
     const refundY = tf ? Math.max(0, base*jt - handlingY) : 0;
     let chargedY, cashBackY=0;
@@ -1142,7 +1153,7 @@ function renderScreen(){
   const t=st.tab, isSet = t==='settings', isRank = t==='rank', isFavT = t==='fav', isCart = t==='cart';
   $('scr-items').hidden=isSet||isRank||isFavT||isCart; $('scr-settings').hidden=!isSet; $('scr-rank').hidden=!isRank; $('scr-fav').hidden=!isFavT; $('scr-cart').hidden=!isCart; $('fab').hidden=isSet||isRank||isFavT||isCart;
   renderNav(); renderRate(); renderUpdBar();
-  if(isSet) renderSettings(); else if(isRank) renderRank(); else if(isFavT) renderFav(); else if(isCart) renderCart(); else renderItems();
+  if(isSet) renderSettings(); else if(isRank) renderRank(); else if(isFavT) renderFav(); else if(isCart) renderCartTab(); else renderItems();
 }
 /* ---------- 구매 목록 (합산 관세) ---------- */
 function inCart(k){ return (st.cart||[]).some(c=>c.k===k); }
@@ -1219,7 +1230,8 @@ function renderCart(){
     ${ents.map((e,i)=>{
       const rs=cur.rows.filter(x=>x.it._e===i), t=rs.reduce((a,x)=>a+x.tax,0), jp=rs.reduce((a,x)=>a+x.jpTotal,0);
       return `<div class="citem"><div class="cn">${esc(e.name)}<small>${SUBCAT[e.item.sub]?SUBCAT[e.item.sub].label:''}${e.item.jp?' · '+yen(e.item.jp)+(e.qty>1?' × '+e.qty:''):' · 일본 가격 없음'}${e.item.jp?` · 세금 ${won(t)} · 총 ${won(jp)}`:''}</small></div>
-        <div class="qty"><button type="button" data-cq="${esc(e.k)}" data-d="-1" aria-label="수량 줄이기">−</button><b>${e.qty}</b><button type="button" data-cq="${esc(e.k)}" data-d="1" aria-label="수량 늘리기">+</button><button type="button" data-cdel="${esc(e.k)}" aria-label="빼기" style="border:0;color:var(--muted)">✕</button></div></div>`;}).join('')}`;
+        <div class="qty"><button type="button" data-cq="${esc(e.k)}" data-d="-1" aria-label="수량 줄이기">−</button><b>${e.qty}</b><button type="button" data-cq="${esc(e.k)}" data-d="1" aria-label="수량 늘리기">+</button><button type="button" data-cdel="${esc(e.k)}" aria-label="빼기" style="border:0;color:var(--muted)">✕</button></div>
+        <div style="grid-column:1/3"><button type="button" class="textbtn" data-cbuy="${esc(e.k)}">✓ 샀어요 · 구매 기록으로</button></div></div>`;}).join('')}`;
 
   // 결제 방법별 (모두 같은 방법으로 낼 때)
   const cash=+st.cashCost||0;
@@ -1263,6 +1275,246 @@ document.addEventListener('change',e=>{
   if(e.target && e.target.id==='cashCostIn'){ const v=parseFloat(String(e.target.value).replace(/[^0-9.]/g,'')); st.cashCost=isFinite(v)?Math.max(0,Math.min(10,v)):0.5; save(); renderCart(); }
 });
 
+/* ---------- 가격표 촬영 → 바로 판단 ---------- */
+const IS_SA = (typeof STANDALONE!=='undefined' && STANDALONE);
+let tagCtl=null, tagRes=null;
+function aiReady(){ return IS_SA ? !!(typeof AI!=='undefined' && AI.ok) : !!(sampleFn && sampleImg); }
+const TAG_PROMPT=list=>`너는 일본 매장 가격표·영수증을 읽는 도우미야. 첨부한 사진에서 제품과 가격을 읽어.
+- 가격은 엔화 숫자만. 가격표에 税込(세금 포함)와 税抜(세전)가 같이 있으면 税込 가격을 priceYen에, taxIncluded는 true.
+- 세전 가격만 보이면 그 값을 priceYen에 넣고 taxIncluded는 false. 알 수 없으면 null.
+- 영수증이면 해당 제품 한 줄의 금액을 읽어. 합계만 보이면 합계를 읽고 reason에 그렇게 적어.
+- 브랜드·제품명은 가격표의 글자(영문·일본어)나 사진 속 제품으로 판단해. 모르면 빈 칸.
+- 아래 목록에 같은 제품이 있으면 catalogIndex에 번호, 없으면 null.
+- 숫자를 추측하지 마. 안 보이면 priceYen은 null.
+
+목록 (번호: 브랜드 제품명 [종류]):
+${list}
+
+JSON만 출력해:
+{"found":true,"brand":"","model":"","sub":"jewel","priceYen":0,"taxIncluded":true,"catalogIndex":null,"confidence":"high","reason":"한 문장"}
+sub는 jewel, acc, bag, watch, slg, cloth, shoes, fur 중 하나.`;
+async function readTag(file){
+  const box=$('tagRes'); if(!box) return;
+  let img;
+  try{ img=await shrinkImage(file); }catch(e){ box.innerHTML='<p class="hint">사진을 읽지 못했어요. 다시 찍어 주세요.</p>'; return; }
+  box.innerHTML=`<div class="phres"><img src="${img.dataUrl}" alt="찍은 가격표"><div class="phbody"><b>가격표를 읽는 중이에요…</b><small>보통 10~30초 걸려요.</small><button type="button" class="textbtn" id="tagStop">그만두기</button></div></div>`;
+  tagCtl=new AbortController();
+  const list=catalog.items.map((c,i)=>`${i}: ${c.b} ${c.n} [${c.sub}]`).join('\n');
+  try{
+    const r = IS_SA ? await aiFetch('/ai',{kind:'tag',image:img.dataUrl,list},tagCtl.signal)
+                    : await sampleFn.json(TAG_PROMPT(list),{images:[img.blob],signal:tagCtl.signal,modelTier:'default'});
+    const ci=Number.isInteger(r&&r.catalogIndex)&&catalog.items[r.catalogIndex]?catalog.items[r.catalogIndex]:null;
+    let yenV=+(r&&r.priceYen)||0;
+    if(yenV>0 && r.taxIncluded===false) yenV=Math.round(yenV*(1+(+rules.jpTaxRate||10)/100));
+    tagRes={img:img.dataUrl, brand:ci?ci.b:String((r&&r.brand)||''), name:ci?(ci.b+' '+ci.n):[r&&r.brand,r&&r.model].filter(Boolean).join(' '),
+      sub:ci?ci.sub:(SUBCAT[r&&r.sub]?r.sub:'bag'), yen:yenV, kr:ci&&ci.kr?ci.kr:'', ci, taxNote:r&&r.taxIncluded===false?'세전 가격이라 소비세 10%를 더했어요':'', reason:String((r&&r.reason)||'')};
+    renderTag();
+  }catch(e){
+    const code=e&&e.code;
+    if(code==='cancelled'){ box.innerHTML=''; return; }
+    if(code==='need_pass' && typeof passForm==='function'){ passForm(box,()=>readTag(file)); return; }
+    tagRes={img:img.dataUrl,brand:'',name:'',sub:'bag',yen:0,kr:'',ci:null,taxNote:'',reason:''};
+    renderTag((e&&e.msg)||'가격을 읽지 못했어요. 아래에 직접 넣어 주세요.');
+  }finally{ tagCtl=null; }
+}
+function manualTag(){ tagRes={img:'',brand:'',name:'',sub:'bag',yen:0,kr:'',ci:null,taxNote:'',reason:''}; renderTag(); }
+function tagItem(){ const t=tagRes; return {sub:t.sub,jp:t.yen||'',kr:t.kr||'',name:t.name||SUBCAT[t.sub].label,brand:t.brand}; }
+function renderTag(err){
+  const box=$('tagRes'), t=tagRes; if(!box||!t) return;
+  const opts=Object.keys(SUBCAT).map(k=>`<option value="${k}" ${k===t.sub?'selected':''}>${SUBCAT[k].label}</option>`).join('');
+  box.innerHTML=`<div style="margin-top:12px">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">${t.img?`<img src="${t.img}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none">`:''}
+      <small style="color:${err?'#9B1C22':'var(--muted)'};font-size:.78rem">${esc(err||t.reason||'제품과 가격을 확인하고 틀리면 고쳐 주세요.')}</small></div>
+      <input class="namein" id="tgName" placeholder="제품 이름" value="${esc(t.name)}" style="margin:6px 0">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <label class="field" style="margin:0">일본 가격 (세금 포함)<span class="inp"><span class="p">¥</span><input id="tgYen" inputmode="numeric" value="${t.yen?fmtNum(t.yen):''}"></span></label>
+        <label class="field" style="margin:0">국내 가격${t.ci&&t.ci.kr?' (대표 제품)':''}<span class="inp"><span class="p">₩</span><input id="tgKr" inputmode="numeric" value="${t.kr?fmtNum(t.kr):''}" placeholder="모르면 비워 두기"></span></label>
+      </div>
+      <label class="field" style="margin:8px 0 0">종류<select id="tgSub" style="min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--surface);font-size:16px">${opts}</select></label>
+      ${t.taxNote?`<small style="color:var(--muted)">${esc(t.taxNote)}</small>`:''}
+    </div>
+    <div id="tagVerdict"></div>`;
+  renderTagVerdict();
+}
+function renderTagVerdict(){
+  const v=$('tagVerdict'), t=tagRes; if(!v||!t) return;
+  if(!(t.yen>0)){ v.innerHTML='<p class="hint" style="margin:10px 0 0">일본 가격을 넣으면 바로 계산해요.</p>'; return; }
+  const ents=cartEntries(), base=cartCalc(ents,{}), withIt=cartCalc(ents.concat([{k:'tmp',qty:1,item:tagItem(),name:t.name}]),{});
+  const jp=withIt.jp-base.jp, addTax=withIt.tax-base.tax, kr=+t.kr||0;
+  const d=kr-jp, p=kr?(d>0?d/kr*100:d/jp*100):0;
+  const allow=+st.set.allowanceUsd||800;
+  v.innerHTML=`<div class="summary ${kr?(d>0?'jp':'kr'):'empty'}" style="margin:12px 0 0">
+      ${kr?`<p class="lbl">${ents.length?'구매 목록에 더해서 ':''}이걸 일본에서 사면</p><p class="big">${Math.abs(p).toFixed(1)}% ${d>0?'일본이 저렴':'한국이 저렴'}</p><p class="sub">${won(Math.abs(d))} ${d>0?'절약':'더 듦'}</p>`
+         :`<p class="lbl">국내 가격을 넣으면 비교해요</p><p class="big" style="font-size:1.3rem">일본 총액 ${won(jp)}</p>`}
+      <div class="chips"><span class="chip">일본 총액 ${won(jp)} (세금 포함)</span><span class="chip ${addTax>0?'warn':''}">추가 세금 ${won(addTax)}</span>${withIt.totalUsd>allow?`<span class="chip warn">담으면 합계 $${Math.round(withIt.totalUsd).toLocaleString('en-US')}</span>`:''}</div>
+      <p class="hint" style="margin:8px 0 0">지금 조건(결제·면세 설정)과 구매 목록에 이미 담긴 물건의 면세한도 사용분을 반영했어요.</p>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button type="button" class="btn" id="tagToCart" style="min-height:46px;font-size:.9rem">목록에 담기</button>
+      <button type="button" class="btn primary" id="tagBought" style="min-height:46px;font-size:.9rem">샀어요 · 기록</button>
+    </div>`;
+}
+function tagToItem(){
+  const t=tagRes, it={id:uid(),sub:t.sub,jp:t.yen||'',kr:t.kr||'',name:t.name||SUBCAT[t.sub].label,brand:t.brand,added:today()};
+  st.items.push(it); return it;
+}
+document.addEventListener('input',e=>{
+  if(!tagRes||!e.target) return;
+  const id=e.target.id, num=v=>+String(v).replace(/[^0-9]/g,'')||0;
+  if(id==='tgYen'){ tagRes.yen=num(e.target.value); renderTagVerdict(); }
+  else if(id==='tgKr'){ tagRes.kr=num(e.target.value); renderTagVerdict(); }
+  else if(id==='tgName'){ tagRes.name=e.target.value; }
+});
+document.addEventListener('change',e=>{
+  if(e.target && e.target.id==='tgSub' && tagRes){ tagRes.sub=e.target.value; renderTagVerdict(); }
+  if(e.target && e.target.id==='tagIn'){ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) readTag(f); }
+  if(e.target && e.target.id==='rcIn'){ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) attachReceipt(f); }
+});
+
+/* ---------- 구매 기록 ---------- */
+st.bought=Array.isArray(st.bought)?st.bought:[];
+st.checks=st.checks||{};
+let rec=null; // 작성 중인 구매 기록
+function openRecord(pre){
+  const s=st.set;
+  rec=Object.assign({id:uid(),name:'',brand:'',sub:'bag',yen:'',qty:1,taxFree:true,pay:s.pay||'credit',store:'',date:today(),kr:'',receipt:''},pre||{});
+  st.cartView='bought'; renderScreen();
+  setTimeout(()=>{ const el=$('recForm'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },60);
+}
+function recFormHTML(){
+  if(!rec) return '';
+  const r=rec, subs=Object.keys(SUBCAT).map(k=>`<option value="${k}" ${k===r.sub?'selected':''}>${SUBCAT[k].label}</option>`).join('');
+  const stores=storeData.stores.map(s=>s.name).concat(['기타']).map(n=>`<option ${n===r.store?'selected':''}>${esc(n)}</option>`).join('');
+  const pays=[['travel','트래블카드'],['credit','신용카드'],['cash','엔화 현금']].map(([k,l])=>`<option value="${k}" ${k===r.pay?'selected':''}>${l}</option>`).join('');
+  const sel='min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--surface);font-size:16px';
+  return `<div class="card" id="recForm"><h3 style="margin:0 0 10px;font-size:1rem">${st.bought.some(b=>b.id===r.id)?'구매 기록 고치기':'산 물건 기록하기'}</h3>
+    <input class="namein" data-r="name" placeholder="제품 이름" value="${esc(r.name)}">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <label class="field">결제 금액 (영수증, 세금 포함)<span class="inp"><span class="p">¥</span><input data-r="yen" inputmode="numeric" value="${r.yen?fmtNum(r.yen):''}"></span></label>
+      <label class="field">수량<span class="inp"><input data-r="qty" inputmode="numeric" value="${r.qty}"></span></label>
+      <label class="field">종류<select data-r="sub" style="${sel}">${subs}</select></label>
+      <label class="field">결제 방법<select data-r="pay" style="${sel}">${pays}</select></label>
+      <label class="field">매장<select data-r="store" style="${sel}"><option value="">선택</option>${stores}</select></label>
+      <label class="field">구매일<span class="inp"><input data-r="date" type="date" value="${esc(r.date)}"></span></label>
+    </div>
+    <label class="switch" style="margin-bottom:8px"><span>면세(소비세 환급) 받음<small style="display:block;color:var(--muted);font-size:.74rem">받았으면 세전 금액이 관세 기준이 돼요</small></span><input type="checkbox" data-r="taxFree" ${r.taxFree?'checked':''}></label>
+    <label class="field">국내 가격 (선택 · 절약액 계산용)<span class="inp"><span class="p">₩</span><input data-r="kr" inputmode="numeric" value="${r.kr?fmtNum(r.kr):''}"></span></label>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+      ${r.receipt?`<img src="${r.receipt}" alt="영수증" style="width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)">`:''}
+      <label class="btn" style="display:flex;align-items:center;justify-content:center;min-height:44px;font-size:.88rem">🧾 영수증 사진 ${r.receipt?'바꾸기':'첨부'}<input type="file" id="rcIn" accept="image/*" capture="environment" hidden></label>
+    </div>
+    <div style="display:flex;gap:8px">${st.bought.some(b=>b.id===r.id)?'<button type="button" class="btn danger" id="recDel">삭제</button>':''}<button type="button" class="btn" id="recCancel">취소</button><button type="button" class="btn primary" id="recSave">저장</button></div>
+  </div>`;
+}
+document.addEventListener('input',e=>{
+  const k=e.target&&e.target.dataset&&e.target.dataset.r; if(!k||!rec) return;
+  const v=e.target.type==='checkbox'?e.target.checked:e.target.value;
+  rec[k]= (k==='yen'||k==='kr') ? (+String(v).replace(/[^0-9]/g,'')||'') : k==='qty' ? Math.max(1,Math.min(20,+String(v).replace(/[^0-9]/g,'')||1)) : v;
+});
+document.addEventListener('change',e=>{
+  const k=e.target&&e.target.dataset&&e.target.dataset.r; if(!k||!rec) return;
+  if(e.target.type==='checkbox') rec[k]=e.target.checked; else if(e.target.tagName==='SELECT') rec[k]=e.target.value;
+});
+async function attachReceipt(file){
+  if(!rec) return;
+  try{
+    const img=await new Promise((res,rej)=>{ const fr=new FileReader(); fr.onerror=rej; fr.onload=()=>{ const im=new Image(); im.onerror=rej; im.onload=()=>res(im); im.src=fr.result; }; fr.readAsDataURL(file); });
+    const sc=Math.min(1,900/Math.max(img.width,img.height)), c=document.createElement('canvas');
+    c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc); c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    rec.receipt=c.toDataURL('image/jpeg',0.6);
+    renderBought();
+  }catch(e){ toast('사진을 읽지 못했어요'); }
+}
+function saveRecord(){
+  if(!rec) return;
+  if(!(+rec.yen>0)){ toast('실제 결제 금액을 넣어 주세요'); return; }
+  rec.name=rec.name||SUBCAT[rec.sub].label;
+  const i=st.bought.findIndex(b=>b.id===rec.id);
+  if(i>=0) st.bought[i]=rec; else st.bought.push(rec);
+  try{ save(); localStorage.setItem(KEY,JSON.stringify(st)); }
+  catch(e){ rec.receipt=''; if(i>=0) st.bought[i]=rec; save(); toast('저장 공간이 부족해 영수증 사진은 빼고 저장했어요'); }
+  if(rec._cartK){ const k=rec._cartK; delete rec._cartK; const c=st.cart.find(z=>z.k===k); if(c){ c.qty=(+c.qty||1)-rec.qty; if(c.qty<1) st.cart=st.cart.filter(z=>z.k!==k); } save(); }
+  rec=null; toast('구매 기록을 저장했어요'); renderScreen();
+}
+function boughtCalc(){
+  // 실제 결제 금액 기준. 면세 받은 물건은 세전 금액이 관세 기준
+  const items=[]; st.bought.forEach((b,i)=>{ for(let q=0;q<(+b.qty||1);q++) items.push({id:'bt'+i+'_'+q,sub:b.sub,jp:+b.yen||0,kr:+b.kr||0,tfOverride:!!b.taxFree,_b:i}); });
+  const o=st.set; st.set=Object.assign({},o,{inclTax:true,taxFree:true,selfReport:true,handling:0});
+  try{ return compute(items); } finally{ st.set=o; }
+}
+const CHECKS=[
+  ['receipt','영수증·면세(리펀드) 서류를 모두 챙겼어요'],
+  ['jpRefund','일본 출국 때 공항에서 면세 환급 절차를 마쳤어요 (물건과 여권 확인)'],
+  ['carry','산 물건은 기내 가방에 넣었어요 (환급 확인·세관 검사 때 보여 줘야 해요)'],
+  ['form','신고할 물건이 있으면 여행자 휴대품 신고서를 작성했어요'],
+  ['lane','입국 때 세관 신고(빨간색) 쪽으로 가요']
+];
+function boughtText(res){
+  const F=fx(), r=F.jpy100/100;
+  const lines=st.bought.map((b,i)=>{ const cv=res.rows.filter(x=>x.it._b===i).reduce((a,x)=>a+x.cv,0); return `- ${CUSTOMS_ITEM[b.sub]||SUBCAT[b.sub].label} / ${b.name} / 수량 ${b.qty} / ${yen(b.yen*b.qty)}${b.taxFree?' (면세 받음)':''} / 약 $${Math.round(F.usd?cv/F.usd:0).toLocaleString('en-US')}`; });
+  return `[여행자 휴대품 신고용 정리]\n${lines.join('\n')}\n합계 약 $${Math.round(res.totalUsd).toLocaleString('en-US')} (면세한도 $${+st.set.allowanceUsd||800})\n예상 세금 약 ${won(res.rows.reduce((a,x)=>a+x.tax,0))} (자진신고 감면 반영, 앱 환율 기준 추정)`;
+}
+function renderBought(){
+  const box=$('cartBought'); if(!box) return;
+  const F=fx(), res=boughtCalc(), allow=+st.set.allowanceUsd||800;
+  const tax=res.rows.reduce((a,x)=>a+x.tax,0), paid=st.bought.reduce((a,b)=>a+(+b.yen||0)*(+b.qty||1),0)*F.jpy100/100;
+  const krSum=st.bought.reduce((a,b)=>a+(+b.kr||0)*(+b.qty||1),0), hasKr=st.bought.some(b=>+b.kr>0);
+  const savedKr=res.rows.filter(x=>x.kr>0).reduce((a,x)=>a+x.kr-x.jpTotal,0);
+  const done=CHECKS.filter(([k])=>st.checks[k]).length;
+  box.innerHTML = recFormHTML() + `
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="margin:0;font-size:1rem">산 물건 ${st.bought.length?st.bought.reduce((a,b)=>a+(+b.qty||1),0)+'개':''}</h3><button type="button" class="textbtn" id="recNew">+ 직접 기록</button></div>
+      ${st.bought.length?st.bought.map((b,i)=>{ const rs=res.rows.filter(x=>x.it._b===i), t=rs.reduce((a,x)=>a+x.tax,0);
+        return `<div class="citem"><div class="cn">${esc(b.name)}<small>${SUBCAT[b.sub].label} · ${yen(b.yen)}${b.qty>1?' × '+b.qty:''}${b.taxFree?' · 면세':''} · ${esc(b.store||'매장 미기록')} · ${esc(b.date)}${t>0?' · 세금 '+won(t):''}${b.receipt?' · 🧾':''}</small></div><button type="button" class="textbtn" data-redit="${b.id}">고치기</button></div>`; }).join('')
+        :'<p class="hint" style="margin:0">구매 목록에서 ‘샀어요’를 누르거나, 가격표를 찍고 ‘샀어요 · 기록’을 누르면 여기에 모여요.</p>'}
+    </div>
+    ${st.bought.length?`<div class="card"><h3 style="margin:0 0 8px;font-size:1rem">귀국 신고 도우미</h3>
+      <div class="fgrid" style="margin-top:0">
+        <div><span>실제 결제 합계</span><b>${won(paid)}</b></div>
+        <div><span>신고 기준 합계</span><b>$${Math.round(res.totalUsd).toLocaleString('en-US')}</b></div>
+        <div><span>신고</span><b style="color:${res.totalUsd>allow?'#9B1C22':'inherit'}">${res.totalUsd>allow?'자진신고 대상':'신고 안 해도 됨'}</b></div>
+        <div><span>예상 세금</span><b>${won(tax)}</b></div>
+        ${hasKr?`<div style="grid-column:1/3"><span>국내가 대비 (세금 포함)</span><b>${savedKr>=0?won(savedKr)+' 절약':won(-savedKr)+' 더 씀'}</b></div>`:''}
+      </div>
+      <p class="hint" style="margin:0 0 10px">${res.totalUsd>allow?`면세한도 $${allow}를 $${Math.round(res.totalUsd-allow).toLocaleString('en-US')} 넘어요. 입국 때 휴대품 신고서에 아래 목록을 적고 신고하면 관세 30%(최대 ${man(rules.reliefCap)})가 감면돼요.`:`합계가 면세한도 $${allow} 이하예요. 영수증은 입국 때까지 챙겨 두세요.`} 실제 세금은 세관의 과세환율과 판단에 따라 조금 달라질 수 있어요.</p>
+      <pre id="declText" style="white-space:pre-wrap;font-size:.78rem;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 8px">${esc(boughtText(res))}</pre>
+      <button type="button" class="btn" id="declCopy" style="width:100%;min-height:44px">신고용 목록 복사</button>
+      <h3 style="margin:16px 0 6px;font-size:.95rem">출국·입국 체크리스트 <small style="font-weight:400;color:var(--muted)">${done}/${CHECKS.length}</small></h3>
+      ${CHECKS.map(([k,l])=>`<label class="switch"><span>${l}</span><input type="checkbox" data-chk="${k}" ${st.checks[k]?'checked':''}></label>`).join('')}
+      <button type="button" class="textbtn" id="tripReset" style="margin-top:10px">여행 끝 · 기록과 체크 지우기</button>
+    </div>`:''}`;
+}
+document.addEventListener('change',e=>{
+  const k=e.target&&e.target.dataset&&e.target.dataset.chk; if(!k) return;
+  st.checks[k]=e.target.checked; save(); renderBought();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('button'); if(!b) return;
+  if(b.id==='tagShoot'){ const i=$('tagIn'); if(i) i.click(); return; }
+  if(b.id==='tagManual'){ manualTag(); return; }
+  if(b.id==='tagStop'){ if(tagCtl) tagCtl.abort(); return; }
+  if(b.id==='tagToCart' && tagRes){ const it=tagToItem(); st.cart.push({k:'u:'+it.id,qty:1}); save(); tagRes=null; $('tagRes').innerHTML=''; toast('구매 목록에 담았어요'); renderScreen(); return; }
+  if(b.id==='tagBought' && tagRes){ const t=tagRes; tagRes=null; openRecord({name:t.name,brand:t.brand,sub:t.sub,yen:t.yen,kr:t.kr}); return; }
+  if(b.dataset.cbuy){ const en=cartEntries().find(x=>x.k===b.dataset.cbuy); if(en) openRecord({name:en.name,brand:en.item.brand||'',sub:en.item.sub,yen:+en.item.jp||'',kr:+en.item.kr||'',qty:1,_cartK:en.k}); return; }
+  if(b.dataset.cview){ st.cartView=b.dataset.cview; save(); renderScreen(); return; }
+  if(b.id==='recNew'){ openRecord(); return; }
+  if(b.id==='recCancel'){ rec=null; renderBought(); return; }
+  if(b.id==='recSave'){ saveRecord(); return; }
+  if(b.id==='recDel' && rec){ if(confirmDel(b)){ st.bought=st.bought.filter(x=>x.id!==rec.id); rec=null; save(); renderScreen(); } return; }
+  if(b.dataset.redit){ const x=st.bought.find(z=>z.id===b.dataset.redit); if(x) openRecord(JSON.parse(JSON.stringify(x))); return; }
+  if(b.id==='declCopy'){ const t=($('declText')||{}).textContent||''; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사했어요')).catch(()=>toast('길게 눌러 직접 복사해 주세요')); return; }
+  if(b.id==='tripReset'){ if(confirmDel(b,'한 번 더 누르면 지워져요')){ st.bought=[]; st.checks={}; rec=null; save(); renderScreen(); } return; }
+});
+// 지우기는 두 번 눌러야 (브라우저 확인창 대신)
+function confirmDel(b,msg){ if(b.dataset.armed){ return true; } b.dataset.armed='1'; const t=b.textContent; b.textContent=msg||'한 번 더 누르면 삭제'; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent=t; } },3000); return false; }
+
+function renderCartTab(){
+  const v=st.cartView||'plan';
+  document.querySelectorAll('#cartSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cview===v));
+  $('cartPlan').hidden=v!=='plan'; $('cartBought').hidden=v!=='bought';
+  const ok=aiReady(); $('tagShoot').hidden=!ok;
+  $('tagHint').textContent= ok ? '가격표나 영수증을 찍으면 가격을 읽어서, 세금까지 넣은 일본 총액과 국내가를 바로 비교해요.' : '매장 가격을 넣으면 세금까지 넣은 일본 총액과 국내가를 바로 비교해요.';
+  if(v==='plan'){ renderCart(); if(tagRes) renderTagVerdict(); } else renderBought();
+}
 /* ---------- 즐겨찾기 ---------- */
 function favKeyCat(c){ return 'c:'+c.b+'|'+c.n; }
 function isFav(k){ return (st.favs||[]).includes(k); }
