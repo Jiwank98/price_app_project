@@ -10,6 +10,7 @@ const PREV = new URL('data.prev.json', ROOT);
 const MODEL = process.env.MODEL || 'claude-sonnet-5-5';
 const MAX_SEARCHES = +process.env.MAX_SEARCHES || 20;
 const mode = process.argv[2] || 'update';
+const RUN = new Date().toISOString(); // 이번 업데이트 실행 표시
 
 const kstNow = () => new Date(Date.now() + 9 * 3600e3);
 const today = () => kstNow().toISOString().slice(0, 10);
@@ -30,12 +31,30 @@ async function main() {
   if (!process.env.ANTHROPIC_API_KEY) { console.error('ANTHROPIC_API_KEY가 없어요.'); process.exit(1); }
   const data = JSON.parse(await readFile(DATA, 'utf8'));
   const result = await askClaude(buildPrompt(data));
-  const { next, changes } = apply(data, result);
+  let { next, changes } = apply(data, result);
+  const notes = (Array.isArray(result.summary) ? result.summary : []).slice(0, 5).map(x => String(x).slice(0, 140));
+
+  // 면세·관세 규정: 이번 업데이트에서 8개를 모두 확인할 때까지 남은 것만 따로 다시 확인 (최대 2번 더)
+  for (let round = 1; round <= RULE_ROUNDS; round++) {
+    const missing = missingRules(next);
+    if (!missing.length) break;
+    console.log(`규정 추가 확인 ${round}차: ${missing.map(([k]) => k).join(', ')}`);
+    let rr;
+    try { rr = await askClaude(buildRulesPrompt(next, missing), RULE_SEARCHES); }
+    catch (e) { console.error('규정 추가 확인 실패:', e.message); break; }
+    const o = apply(next, { rulesCheck: rr.rulesCheck, news: [] }, { rulesOnly: true });
+    next = o.next; changes = changes.concat(o.changes);
+  }
+  const left = missingRules(next);
+  if (left.length) changes.push(`면세·관세 규정 ${RULE_KEYS.length}개 중 ${left.length}개를 이번에 확인하지 못해 규정 확인일은 그대로 뒀어요: ${left.map(([, l]) => l).join(', ')}`);
+  else changes.push(`면세·관세 규정 ${RULE_KEYS.length}개를 모두 확인해 규정 확인일을 오늘로 바꿨어요`);
+  next.rules.missing = left.map(([k]) => k);
+
   await copyFile(DATA, PREV);
   next.lastUpdate = {
     at: new Date().toISOString(), mode: 'update', model: MODEL,
     changes: changes.length ? changes : ['새로 확인된 변경 사항이 없어요'],
-    summary: (Array.isArray(result.summary) ? result.summary : []).slice(0, 5).map(x => String(x).slice(0, 140))
+    summary: notes
   };
   await writeFile(DATA, JSON.stringify(next, null, 1) + '\n');
   console.log('바뀐 점:\n- ' + next.lastUpdate.changes.join('\n- '));
@@ -92,15 +111,15 @@ JSON만 출력해:
 "summary":["바뀐 점이나 확인한 점 한 줄"]}`;
 }
 
-async function askClaude(prompt) {
+async function askClaude(prompt, maxSearches = MAX_SEARCHES) {
   let messages = [{ role: 'user', content: prompt }], last = null, searches = 0, inTok = 0, outTok = 0;
   for (let turn = 0; turn < 6; turn++) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 8000, messages, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: MAX_SEARCHES }] })
+      body: JSON.stringify({ model: MODEL, max_tokens: 8000, messages, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: maxSearches }] })
     });
-    if (!r.ok) { console.error('Claude API 오류', r.status, (await r.text()).slice(0, 500)); process.exit(1); }
+    if (!r.ok) throw new Error('Claude API 오류 ' + r.status + ' ' + (await r.text()).slice(0, 500));
     last = await r.json();
     const u = last.usage || {};
     inTok += u.input_tokens || 0; outTok += u.output_tokens || 0;
@@ -112,7 +131,41 @@ async function askClaude(prompt) {
   const text = (last.content || []).filter(b => b.type === 'text').map(b => b.text).join('').replace(/```(?:json)?/g, '');
   const i = text.indexOf('{'), j = text.lastIndexOf('}');
   try { return JSON.parse(text.slice(i, j + 1)); }
-  catch { console.error('결과를 읽지 못했어요:\n' + text.slice(0, 800)); process.exit(1); }
+  catch { throw new Error('결과를 읽지 못했어요:\n' + text.slice(0, 800)); }
+}
+
+const RULE_ROUNDS = 2, RULE_SEARCHES = 8;
+// 키마다 확인할 곳 (검색 힌트)
+const RULE_HINTS = {
+  allowanceUsd: '관세청 여행자 휴대품 면세 한도, 관세법 시행규칙 제48조(law.go.kr)',
+  reliefRate: '관세청 여행자 휴대품 자진신고 감면, 관세법 제96조',
+  reliefCap: '관세청 자진신고 감면 한도(15만원 → 20만원 등)',
+  vatRate: '부가가치세법 제30조 세율(law.go.kr), 국세청',
+  jpTaxRate: '일본 국세청(nta.go.jp) 消費税 標準税率',
+  jpMinYen: '일본 관광청·국세청 輸出物品販売場 免税 購入金額 5,000円 以上',
+  'simple.single': '관세청 여행자 휴대품 간이세율, 단일 간이세율, 관세법 시행령 별표 간이세율',
+  'simple.singleMaxUsd': '관세청 여행자 휴대품 단일 간이세율 적용 한도(과세가격 합계 미화 달러)'
+};
+function missingRules(d) {
+  const c = (d.rules && d.rules.checked) || {};
+  return RULE_KEYS.filter(([k]) => !(c[k] && c[k].run === RUN));
+}
+function buildRulesPrompt(d, missing) {
+  const R = d.rules || {}, S = R.simple || {};
+  const list = missing.map(([k, label]) => `${k}|${label}|현재 값 ${k.startsWith('simple.') ? S[k.slice(7)] : R[k]}|찾아볼 곳: ${RULE_HINTS[k] || ''}`).join('\n');
+  return `오늘은 ${today()}(한국 시간)이야. 일본·한국 명품 가격 비교 앱의 '면세·관세 규정' 값 중 아래 항목이 지금도 맞는지 web_search로 확인해.
+검색은 ${RULE_SEARCHES}번 이내. 한국 항목은 관세청(customs.go.kr)·국가법령정보센터(law.go.kr)·국세청, 일본 항목은 국세청(nta.go.jp)·관광청 같은 공식 자료를 우선으로, 없으면 주요 언론 기사를 써.
+
+확인할 항목(키|뜻|현재 값|찾아볼 곳):
+${list}
+
+규칙
+- 검색 결과에서 직접 확인된 값만. 추정 금지. 항목마다 근거 페이지 주소(url) 필수.
+- 현재 값과 같다고 확인되면 verified, 다른 값으로 바뀐 게 확인되면 changes에 넣어.
+- 확인하지 못한 항목은 넣지 마.
+
+JSON만 출력해:
+{"rulesCheck":{"verified":[{"key":"vatRate","value":10,"url":"https://..."}],"changes":[{"key":"키","value":0,"note":"바뀐 내용","url":"https://..."}]}}`;
 }
 
 const RULE_KEYS = [
@@ -128,10 +181,41 @@ const RULE_KEYS = [
 const yen = v => '¥' + Math.round(v).toLocaleString('ko-KR');
 const won = v => Math.round(v).toLocaleString('ko-KR') + '원';
 
-export function apply(data, r) {
+function applyRules(next, r, changes, td) {
+  // 면세·관세 규정: 키마다 확인 날짜와 근거를 남김
+  const rc = r.rulesCheck && typeof r.rulesCheck === 'object' ? r.rulesCheck : null;
+  if (rc && next.rules) {
+    const R = next.rules, checked = R.checked = R.checked || {};
+    const slot = k => k.startsWith('simple.') ? [(R.simple = R.simple || {}), k.slice(7)] : [R, k];
+    const ok = [];
+    (Array.isArray(rc.verified) ? rc.verified : []).forEach(u => {
+      const def = RULE_KEYS.find(([k]) => k === u.key); if (!def || !isUrl(u.url)) return;
+      const [host, key] = slot(u.key);
+      if (+u.value !== +host[key]) return; // 현재 값과 같을 때만 '확인'
+      checked[u.key] = { at: td, run: RUN, url: String(u.url).slice(0, 400) }; ok.push(def[1]);
+    });
+    (Array.isArray(rc.changes) ? rc.changes : []).forEach(u => {
+      const def = RULE_KEYS.find(([k]) => k === u.key); if (!def || !isUrl(u.url)) return;
+      const v = +u.value; if (!(v > 0)) return;
+      const [host, key] = slot(u.key); const old = +host[key];
+      if (old > 0 && (v === old || v / old < 0.5 || v / old > 2)) return;
+      changes.push(`규정 변경 · ${def[1]}: ${host[key] ?? '-'} → ${v}`);
+      host[key] = v; checked[u.key] = { at: td, run: RUN, url: String(u.url).slice(0, 400) };
+    });
+    if (ok.length) changes.push(`면세·관세 규정 ${ok.length}개 확인: ${ok.join(', ')}`);
+    // 이번 업데이트에서 8개 모두 확인됐을 때만 규정 확인일을 오늘로
+    if (RULE_KEYS.every(([k]) => checked[k] && checked[k].run === RUN)) R.reviewedAt = td;
+  }
+
+  return { next, changes };
+}
+
+export function apply(data, r, opt = {}) {
   r = r && typeof r === 'object' ? r : {};
   const next = JSON.parse(JSON.stringify(data));
   const changes = [], td = today();
+
+  if (opt.rulesOnly) return applyRules(next, r, changes, td);
 
   // 소식
   const old = new Set((next.news.items || []).map(n => String(n.title).trim()));
@@ -168,31 +252,7 @@ export function apply(data, r) {
   });
   if (stChanged) next.stores.updatedAt = td;
 
-  // 면세·관세 규정: 키마다 확인 날짜와 근거를 남김
-  const rc = r.rulesCheck && typeof r.rulesCheck === 'object' ? r.rulesCheck : null;
-  if (rc && next.rules) {
-    const R = next.rules, checked = R.checked = R.checked || {};
-    const slot = k => k.startsWith('simple.') ? [(R.simple = R.simple || {}), k.slice(7)] : [R, k];
-    const ok = [];
-    (Array.isArray(rc.verified) ? rc.verified : []).forEach(u => {
-      const def = RULE_KEYS.find(([k]) => k === u.key); if (!def || !isUrl(u.url)) return;
-      const [host, key] = slot(u.key);
-      if (+u.value !== +host[key]) return; // 현재 값과 같을 때만 '확인'
-      checked[u.key] = { at: td, url: String(u.url).slice(0, 400) }; ok.push(def[1]);
-    });
-    (Array.isArray(rc.changes) ? rc.changes : []).forEach(u => {
-      const def = RULE_KEYS.find(([k]) => k === u.key); if (!def || !isUrl(u.url)) return;
-      const v = +u.value; if (!(v > 0)) return;
-      const [host, key] = slot(u.key); const old = +host[key];
-      if (old > 0 && (v === old || v / old < 0.5 || v / old > 2)) return;
-      changes.push(`규정 변경 · ${def[1]}: ${host[key] ?? '-'} → ${v}`);
-      host[key] = v; checked[u.key] = { at: td, url: String(u.url).slice(0, 400) };
-    });
-    if (ok.length) changes.push(`면세·관세 규정 ${ok.length}개 확인: ${ok.join(', ')}`);
-    // 모든 키가 한 번 이상 확인됐으면, 가장 오래된 확인 날짜를 규정 확인일로
-    const dates = RULE_KEYS.map(([k]) => checked[k] && checked[k].at);
-    if (dates.every(Boolean)) R.reviewedAt = dates.sort()[0];
-  }
+  applyRules(next, r, changes, td);
 
   // 백화점 공식 페이지를 확인했으면 확인일 갱신
   const sc = (Array.isArray(r.storesChecked) ? r.storesChecked : []).filter(isUrl);
