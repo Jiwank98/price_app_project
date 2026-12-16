@@ -8,7 +8,7 @@ const ROOT = new URL('../', import.meta.url);
 const DATA = new URL('data.json', ROOT);
 const PREV = new URL('data.prev.json', ROOT);
 const MODEL = process.env.MODEL || 'claude-sonnet-5-5';
-const MAX_SEARCHES = +process.env.MAX_SEARCHES || 10;
+const MAX_SEARCHES = +process.env.MAX_SEARCHES || 20;
 const mode = process.argv[2] || 'update';
 
 const kstNow = () => new Date(Date.now() + 9 * 3600e3);
@@ -47,39 +47,49 @@ function buildPrompt(d) {
   const stores = d.stores.stores.map(s => `${s.id}|${s.name}|수수료 ${s.fee}%|쿠폰 ${s.coupon && s.coupon.rate || 0}%`).join('\n');
   const news = (d.news.items || []).slice(0, 15).map(n => `${n.date} ${n.title}`).join('\n');
   const R = d.rules || {}, S = R.simple || {};
-  const rules = RULE_KEYS.map(([k, label]) => `${k}|${label}|${k.startsWith('simple.') ? S[k.slice(7)] : R[k]}`).join('\n');
+  const ck = R.checked || {};
+  const rules = RULE_KEYS.map(([k, label]) => `${k}|${label}|${k.startsWith('simple.') ? S[k.slice(7)] : R[k]}|마지막 확인 ${ck[k] ? ck[k].at : '없음'}`).join('\n');
+  const since = new Date(Date.now() - 30 * 864e5 + 9 * 3600e3).toISOString().slice(0, 10);
   return `너는 일본·한국 명품 가격 비교 앱의 데이터를 갱신하는 도우미야. 오늘은 ${today()}(한국 시간)이야.
-web_search 도구로 아래를 확인해. 검색은 모두 합쳐 ${MAX_SEARCHES}번 이내로 해.
-1) ${d.news.updatedAt || ''} 이후 나온 소식: 한국·일본 명품 가격 인상·인하(아래 목록의 브랜드 위주), 일본 외국인 면세 제도·한국 여행자 휴대품 관세 규정 변경, 삿포로 백화점(다이마루·미쓰코시·마루이이마이) 외국인 쿠폰·면세 수수료 변경
-2) 위 소식에서 아래 목록 제품의 새 정가가 확인되면 그 제품의 가격
-3) 아래 '면세·관세 규정' 값이 지금도 맞는지 관세청(customs.go.kr)·일본 관광청·국세청 등 공식 자료나 주요 언론으로 확인
+web_search 도구로 아래 세 가지를 모두 확인해. 검색은 모두 합쳐 ${MAX_SEARCHES}번 이내로, 세 가지에 골고루 나눠 써.
 
-면세·관세 규정(키|뜻|현재 값, 마지막 확인 ${R.reviewedAt || '-'}):
-${rules}
+A) 소식 (검색 6~8번): ${since} 이후(최근 30일) 나온 기사 중 '이미 있는 소식'에 없는 것.
+   - 한국·일본 명품 가격 인상·인하: 아래 제품 목록의 브랜드(샤넬, 루이비통, 에르메스, 디올, 프라다, 불가리, 까르띠에, 반클리프 아펠, 티파니, 롤렉스 등)
+   - 한국어 검색 예: "명품 가격 인상 ${Number(today().slice(5, 7))}월", "불가리 가격 인상", "샤넬 가격 인상"
+   - 일본어 검색 예: "シャネル 値上げ ${today().slice(0, 4)}年", "ブランド 価格改定 ${Number(today().slice(5, 7))}月"
+   - 기사 발행일과 '연도'를 꼭 확인해. 작년 같은 달 기사를 올해 것으로 착각하지 마. 발행일이 확인되지 않으면 넣지 마.
+B) 백화점 (검색 3~4번): 삿포로 다이마루(大丸札幌)·미쓰코시(札幌三越)·마루이이마이(丸井今井)의 외국인 쿠폰, 면세(리펀드) 수수료 변경.
+   - 일본어 검색 예: "大丸札幌 免税 手数料", "札幌三越 海外 クーポン", "丸井今井 免税 還付"
+C) 면세·관세 규정 (검색 4~6번): 아래 규정 값이 지금도 맞는지 키마다 근거를 찾아. '마지막 확인'이 오래된 키부터.
+   - 한국: 관세청(customs.go.kr) '여행자 휴대품 면세 한도', '자진신고 감면', '간이세율'
+   - 일본: 관광청·국세청(nta.go.jp) '輸出物品販売場制度 リファンド方式', '免税 5,000円'
 
 현재 앱 데이터
 백화점(id|이름|수수료|쿠폰):
 ${stores}
 이미 있는 소식(중복 금지):
 ${news || '없음'}
+면세·관세 규정(키|뜻|현재 값|마지막 확인):
+${rules}
 제품(번호|이름|일본가 엔, 세금 포함(기준)|국내가 원(기준)):
 ${cat}
 
 규칙
 - 검색 결과에서 직접 확인된 숫자·사실만 써. 추정하거나 계산해서 만든 값은 절대 넣지 마.
 - 모든 항목에 근거가 된 페이지 주소(url)를 넣어. 주소가 없는 항목은 버려져.
-- 일본가는 세금 포함 엔화 정가, 국내가는 원화 정가. 모델·소재·사이즈가 정확히 같을 때만 바꿔.
-- 바뀐 게 없으면 빈 배열로 둬.
-- rulesCheck.confirmed는 위 규정 값이 지금도 맞다고 공식 자료로 확인했을 때만 true, urls에 그 근거 주소를 넣어. 확인 못 했으면 false.
-- rulesCheck.changes에는 공식 자료로 값이 바뀐 게 확인된 키만, 위 목록의 키 이름 그대로 넣어.
-- 모든 글은 한국어, body는 한두 문장.
+- 소식에서 위 제품의 새 정가(모델·소재·사이즈가 정확히 같은 것)가 나오면 catalogUpdates에도 넣어. 일본가는 세금 포함 엔화, 국내가는 원화.
+- rulesCheck.verified: 공식 자료나 주요 언론에서 현재 값과 같다고 확인한 키만, 키마다 근거 url과 함께.
+- rulesCheck.changes: 값이 바뀌었다고 확인된 키만, 위 키 이름 그대로.
+- storesChecked: 백화점 공식 페이지를 직접 확인했으면 그 주소들.
+- 해당 없는 칸은 빈 배열로 둬. 모든 글은 한국어, body는 한두 문장.
 
 JSON만 출력해:
 {"news":[{"date":"YYYY-MM-DD","tag":"브랜드나 주제","title":"제목","body":"내용","src":"출처 이름","url":"https://..."}],
 "catalogUpdates":[{"index":0,"jp":null,"jpAsOf":"YYYY.MM","kr":null,"krAsOf":"YYYY.MM","url":"https://..."}],
 "storeUpdates":[{"id":"daimaru","fee":null,"couponRate":null,"note":"바뀐 내용","url":"https://..."}],
-"rulesCheck":{"confirmed":true,"urls":["https://..."],"changes":[{"key":"allowanceUsd","value":800,"note":"바뀐 내용","url":"https://..."}]},
-"summary":["바뀐 점 한 줄"]}`;
+"storesChecked":["https://..."],
+"rulesCheck":{"verified":[{"key":"allowanceUsd","value":800,"url":"https://..."}],"changes":[{"key":"jpMinYen","value":5000,"note":"바뀐 내용","url":"https://..."}]},
+"summary":["바뀐 점이나 확인한 점 한 줄"]}`;
 }
 
 async function askClaude(prompt) {
@@ -158,27 +168,35 @@ export function apply(data, r) {
   });
   if (stChanged) next.stores.updatedAt = td;
 
-  // 면세·관세 규정
+  // 면세·관세 규정: 키마다 확인 날짜와 근거를 남김
   const rc = r.rulesCheck && typeof r.rulesCheck === 'object' ? r.rulesCheck : null;
   if (rc && next.rules) {
-    let rChanged = 0;
+    const R = next.rules, checked = R.checked = R.checked || {};
+    const slot = k => k.startsWith('simple.') ? [(R.simple = R.simple || {}), k.slice(7)] : [R, k];
+    const ok = [];
+    (Array.isArray(rc.verified) ? rc.verified : []).forEach(u => {
+      const def = RULE_KEYS.find(([k]) => k === u.key); if (!def || !isUrl(u.url)) return;
+      const [host, key] = slot(u.key);
+      if (+u.value !== +host[key]) return; // 현재 값과 같을 때만 '확인'
+      checked[u.key] = { at: td, url: String(u.url).slice(0, 400) }; ok.push(def[1]);
+    });
     (Array.isArray(rc.changes) ? rc.changes : []).forEach(u => {
       const def = RULE_KEYS.find(([k]) => k === u.key); if (!def || !isUrl(u.url)) return;
       const v = +u.value; if (!(v > 0)) return;
-      const sub = u.key.startsWith('simple.'), key = sub ? u.key.slice(7) : u.key;
-      const host = sub ? (next.rules.simple = next.rules.simple || {}) : next.rules;
-      const old = +host[key];
+      const [host, key] = slot(u.key); const old = +host[key];
       if (old > 0 && (v === old || v / old < 0.5 || v / old > 2)) return;
       changes.push(`규정 변경 · ${def[1]}: ${host[key] ?? '-'} → ${v}`);
-      host[key] = v; rChanged++;
+      host[key] = v; checked[u.key] = { at: td, url: String(u.url).slice(0, 400) };
     });
-    const urls = (Array.isArray(rc.urls) ? rc.urls : []).filter(isUrl);
-    if ((rc.confirmed === true && urls.length) || rChanged) {
-      next.rules.reviewedAt = td;
-      next.rules.sources = urls.slice(0, 5).map(u => String(u).slice(0, 400));
-      if (!rChanged) changes.push('면세·관세 규정: 공식 자료로 현재 값이 맞는지 확인했어요');
-    }
+    if (ok.length) changes.push(`면세·관세 규정 ${ok.length}개 확인: ${ok.join(', ')}`);
+    // 모든 키가 한 번 이상 확인됐으면, 가장 오래된 확인 날짜를 규정 확인일로
+    const dates = RULE_KEYS.map(([k]) => checked[k] && checked[k].at);
+    if (dates.every(Boolean)) R.reviewedAt = dates.sort()[0];
   }
+
+  // 백화점 공식 페이지를 확인했으면 확인일 갱신
+  const sc = (Array.isArray(r.storesChecked) ? r.storesChecked : []).filter(isUrl);
+  if (sc.length && !stChanged) { next.stores.updatedAt = td; changes.push('백화점 공식 페이지 확인: 바뀐 점 없음'); }
 
   return { next, changes };
 }
