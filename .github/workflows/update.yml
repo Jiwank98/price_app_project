@@ -1,0 +1,85 @@
+name: 데이터 업데이트
+
+on:
+  schedule:
+    - cron: '47 23 * * *'   # 매일 08:47 (한국 시간): 환율 + 제품 가격·백화점·소식
+    - cron: '37 7 * * 1-5'  # 평일 16:37 (한국 시간): 환율만
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'update(전체) / fx(환율만) / undo(되돌리기)'
+        type: choice
+        options: [update, fx, undo]
+        default: update
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 할 일 정하기
+        id: mode
+        run: |
+          M=deploy
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ inputs.mode }}"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "37 7 * * 1-5" ]; then M=fx; else M=update; fi
+          fi
+          echo "mode=$M" >> "$GITHUB_OUTPUT"
+          echo "할 일: $M"
+
+      - name: 환율
+        if: steps.mode.outputs.mode == 'fx' || steps.mode.outputs.mode == 'update'
+        continue-on-error: true
+        run: node scripts/update-fx.mjs
+
+      - name: 제품 가격·백화점·소식 (Claude 웹 검색)
+        if: steps.mode.outputs.mode == 'update'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL: ${{ vars.MODEL }}
+        run: node scripts/update-data.mjs update
+
+      - name: 되돌리기
+        if: steps.mode.outputs.mode == 'undo'
+        run: node scripts/update-data.mjs undo
+
+      - name: 바뀐 내용 저장
+        if: ${{ !cancelled() && steps.mode.outputs.mode != 'deploy' }}
+        run: |
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          git add data.json data.prev.json 2>/dev/null || git add data.json
+          git diff --cached --quiet || git commit -m "데이터 업데이트 (${{ steps.mode.outputs.mode }}) $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: 사이트에 올리기 준비
+        if: ${{ !cancelled() }}
+        uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !cancelled() }}
+        with:
+          path: .
+      - name: 사이트에 올리기
+        id: deploy
+        if: ${{ !cancelled() }}
+        uses: actions/deploy-pages@v4
