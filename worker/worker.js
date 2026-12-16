@@ -21,10 +21,12 @@ const SUBS = 'jewel(귀금속·보석), acc(비귀금속 액세서리), bag(가�
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('origin') || '';
-    const allowed = String(env.ALLOWED_ORIGIN || '').split(',').map(s => s.trim().replace(/\/+$/, '')).filter(Boolean);
-    const okOrigin = !origin || !allowed.length || allowed.includes(origin);
+    // 주소는 대소문자를 가리지 않아요 (브라우저는 항상 소문자로 보냄)
+    const allowed = String(env.ALLOWED_ORIGIN || '').split(',').map(s => s.trim().replace(/\/+$/, '').toLowerCase()).filter(Boolean);
+    const okOrigin = !origin || !allowed.length || allowed.includes(origin.toLowerCase());
     const cors = {
-      'access-control-allow-origin': okOrigin && origin ? origin : (allowed[0] || '*'),
+      // 막힌 사이트에도 오류 문장은 읽을 수 있게 돌려줌 (AI 기능은 실행 안 됨)
+      'access-control-allow-origin': origin || '*',
       'access-control-allow-headers': 'content-type,x-app-pass',
       'access-control-allow-methods': 'GET,POST,OPTIONS',
       'access-control-max-age': '86400',
@@ -32,7 +34,7 @@ export default {
     };
     const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...cors, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (!okOrigin) return json({ code: 'forbidden', message: '허용되지 않은 사이트예요.' }, 403);
+    if (!okOrigin) return json({ code: 'forbidden', message: '이 사이트 주소(' + origin + ')가 AI 서버의 ALLOWED_ORIGIN과 달라요.' }, 403);
 
     const url = new URL(req.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
@@ -174,6 +176,25 @@ sub는 ${SUBS} 중 하나. confidence는 high, medium, low 중 하나. candidate
 로고, 전체 형태, 퀼팅·패턴, 금속 장식, 잠금장치, 각인 등 사진에 보이는 단서로 판단해. 정품 여부는 판단하지 마.
 
 ${rules}`;
+    return claude(env, [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } }, { type: 'text', text: prompt }] }]);
+  }
+  if (kind === 'tag') {
+    const m = /^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=]+)$/.exec(String(body.image || ''));
+    if (!m) throw fail('image_rejected', '사진을 읽지 못했어요.');
+    const prompt = `너는 일본 매장 가격표·영수증을 읽는 도우미야. 첨부한 사진에서 제품과 가격을 읽어.
+- 가격은 엔화 숫자만. 가격표에 税込(세금 포함)와 税抜(세전)가 같이 있으면 税込 가격을 priceYen에, taxIncluded는 true.
+- 세전 가격만 보이면 그 값을 priceYen에 넣고 taxIncluded는 false. 알 수 없으면 null.
+- 영수증이면 해당 제품 한 줄의 금액을 읽어. 합계만 보이면 합계를 읽고 reason에 그렇게 적어.
+- 브랜드·제품명은 가격표의 글자(영문·일본어)나 사진 속 제품으로 판단해. 모르면 빈 칸.
+- 아래 목록에 같은 제품이 있으면 catalogIndex에 번호, 없으면 null.
+- 숫자를 추측하지 마. 안 보이면 priceYen은 null.
+
+목록 (번호: 브랜드 제품명 [종류]):
+${list}
+
+JSON만 출력해:
+{"found":true,"brand":"","model":"","sub":"jewel","priceYen":0,"taxIncluded":true,"catalogIndex":null,"confidence":"high","reason":"한 문장"}
+sub는 ${SUBS} 중 하나.`;
     return claude(env, [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } }, { type: 'text', text: prompt }] }]);
   }
   if (kind === 'search') {
