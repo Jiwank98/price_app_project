@@ -476,9 +476,9 @@
  "market": {
   "jpy100": 828.24,
   "usd": 1340.71,
-  "asOf": "2026-12-16 12:46",
+  "asOf": "2026-12-16 16:30",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-16T03:46:01.846Z"
+  "updatedAt": "2026-12-16T07:30:19.105Z"
  },
  "news": {
   "updatedAt": "2026-12-16",
@@ -671,25 +671,39 @@
   "checked": {
    "allowanceUsd": {
     "at": "2026-12-16",
-    "url": "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%97%AC%ED%96%89%EC%9E%90%EB%B0%8F%EC%8A%B9%EB%AC%B4%EC%9B%90%ED%9C%B4%EB%8C%80%ED%92%88%ED%86%B5%EA%B4%80%EC%97%90%EA%B4%80%ED%95%9C%EA%B3%A0%EC%8B%9C"
+    "run": "2026-12-16T07:30:19.186Z",
+    "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&cntntsId=829"
    },
    "reliefRate": {
     "at": "2026-12-16",
-    "url": "https://www.customs.go.kr/incheon/cm/cntnts/cntntsView.do?mi=10784&cntntsId=5480"
+    "run": "2026-12-16T07:30:19.186Z",
+    "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12546&cntntsId=6689"
    },
    "reliefCap": {
     "at": "2026-12-16",
-    "url": "https://www.customs.go.kr/incheon/cm/cntnts/cntntsView.do?mi=10784&cntntsId=5480"
+    "run": "2026-12-16T07:30:19.186Z",
+    "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12546&cntntsId=6689"
    },
    "jpTaxRate": {
     "at": "2026-12-16",
-    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
+    "run": "2026-12-16T07:30:19.186Z",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6101.htm"
    },
    "jpMinYen": {
     "at": "2026-12-16",
-    "url": "https://www.daimaru.co.jp/tokyo/service/gaikoku.html"
+    "run": "2026-12-16T07:30:19.186Z",
+    "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
+   },
+   "vatRate": {
+    "at": "2026-12-16",
+    "run": "2026-12-16T07:30:19.186Z",
+    "url": "https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=276117&joNo=0030&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR"
    }
-  }
+  },
+  "missing": [
+   "simple.single",
+   "simple.singleMaxUsd"
+  ]
  },
  "stores": {
   "stores": [
@@ -781,20 +795,20 @@
   "updatedAt": "2026-12-16"
  },
  "lastUpdate": {
-  "at": "2026-12-16T03:47:11.258Z",
+  "at": "2026-12-16T07:31:18.881Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
-   "새 소식 1개: 일본 롤렉스 공식가, 11/13~12/4 사이 변동 없음",
-   "면세·관세 규정 5개 확인: 여행자 휴대품 1인 면세 한도(미화 달러), 자진신고 감면율(%), 자진신고 감면 한도(원), 일본 소비세율(%), 일본 외국인 면세 최소 구매액(엔, 세전)",
-   "백화점 공식 페이지 확인: 바뀐 점 없음"
+   "면세·관세 규정 5개 확인: 여행자 휴대품 1인 면세 한도(미화 달러), 자진신고 감면율(%), 자진신고 감면 한도(원), 한국 부가세율(%), 일본 외국인 면세 최소 구매액(엔, 세전)",
+   "면세·관세 규정 1개 확인: 일본 소비세율(%)",
+   "면세·관세 규정 8개 중 2개를 이번에 확인하지 못해 규정 확인일은 그대로 뒀어요: 간이세율 단일세율(%), 단일세율 적용 한도(미화 달러)"
   ],
   "summary": [
-   "소식: 최근 30일(11/16 이후) 기사 중 기존 목록에 없는 것은 일본 롤렉스 공식가 무변동 확인 1건뿐입니다. 검색에 나온 인상 기사는 대부분 2025년 또는 2026년 1~9월 기사라 제외했습니다.",
-   "제품 가격: 모델·소재·사이즈가 정확히 같은 새 정가는 확인하지 못해 catalogUpdates는 비웠습니다.",
-   "백화점: 다이마루 도쿄·교토 공식 페이지에는 2026-11-01부터 수수료가 최대 2.3%라고 나옵니다. 다이마루 삿포로 공식 페이지는 검색 스냅샷에 옛 문구(1.55%, 환급 8.45%)가 남아 있어 직접 열어 확인해야 합니다. 앱 값(2.3%)은 ",
-   "쿠폰: 마루이이마이·삿포로 미쓰코시의 외국인 5% 쿠폰은 공식 페이지에서 확인했고 변경은 없습니다. 이 페이지에는 쿠폰 종료일이 없어 '2027년 2월까지'는 재확인하지 못했습니다.",
-   "규정(확인됨): 한국 휴대품 면세 한도 800달러, 자진신고 감면 30%(한도 20만원), 일본 소비세 10%, 일본 면세 최소 구매액 세전 5,000엔(리파운드 방식 이후에도 유지)을 확인했습니다."
+   "소식: 2026-11-16 이후 발행이 확인된 새 가격 인상·인하 기사는 찾지 못했고, 검색된 기사는 대부분 2025년 12월 또는 2026년 상반기 것이라 넣지 않았음.",
+   "제품 가격: 모델·소재·사이즈가 정확히 같은 새 정가가 확인되지 않아 catalogUpdates는 비어 있음.",
+   "백화점: 다이마루 삿포로는 12월 초 기준 최대 2.3%라는 보도(2026-11 중순)가 있어 앱 값과 같고, 다이마루 공식 페이지 검색 결과는 구제도 문구와 1.55%로 나와 오래된 내용으로 보임. 미쓰코시·마루이이마이 수수료와 쿠폰 5% 변경은 확",
+   "규정: allowanceUsd 800, reliefRate 30, reliefCap 200000, vatRate 10, jpMinYen 5000(세전)은 현재 값과 같다고 확인됨. jpTaxRate 10은 직접 근거를 찾지 못해 확인하지 못함.",
+   "규정 변경: simple.single(20%)과 simple.singleMaxUsd(1000달러)는 2023-02-28 관세청 공지로 폐지됨. 앱에서 이 두 키를 삭제하거나 물품별 간이세율로 바꿔야 함."
   ]
  }
 }
