@@ -1,0 +1,17 @@
+{
+  "name": "일본 vs 한국 명품 가격 비교",
+  "short_name": "명품 가격비교",
+  "description": "일본 현지와 한국의 명품 가격을 환율·면세·관세·카드 수수료까지 넣어 비교합니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EEF0F3",
+  "theme_color": "#22375A",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
