@@ -46,10 +46,16 @@ function buildPrompt(d) {
   const cat = items.map((c, i) => `${i}|${c.b} ${c.n}|jp:${c.jp ?? '-'}(${c.jpAsOf || ''})|kr:${c.kr ?? '-'}(${c.krAsOf || ''})${c.jpOnly ? '|일본한정' : ''}`).join('\n');
   const stores = d.stores.stores.map(s => `${s.id}|${s.name}|수수료 ${s.fee}%|쿠폰 ${s.coupon && s.coupon.rate || 0}%`).join('\n');
   const news = (d.news.items || []).slice(0, 15).map(n => `${n.date} ${n.title}`).join('\n');
+  const R = d.rules || {}, S = R.simple || {};
+  const rules = RULE_KEYS.map(([k, label]) => `${k}|${label}|${k.startsWith('simple.') ? S[k.slice(7)] : R[k]}`).join('\n');
   return `너는 일본·한국 명품 가격 비교 앱의 데이터를 갱신하는 도우미야. 오늘은 ${today()}(한국 시간)이야.
 web_search 도구로 아래를 확인해. 검색은 모두 합쳐 ${MAX_SEARCHES}번 이내로 해.
 1) ${d.news.updatedAt || ''} 이후 나온 소식: 한국·일본 명품 가격 인상·인하(아래 목록의 브랜드 위주), 일본 외국인 면세 제도·한국 여행자 휴대품 관세 규정 변경, 삿포로 백화점(다이마루·미쓰코시·마루이이마이) 외국인 쿠폰·면세 수수료 변경
 2) 위 소식에서 아래 목록 제품의 새 정가가 확인되면 그 제품의 가격
+3) 아래 '면세·관세 규정' 값이 지금도 맞는지 관세청(customs.go.kr)·일본 관광청·국세청 등 공식 자료나 주요 언론으로 확인
+
+면세·관세 규정(키|뜻|현재 값, 마지막 확인 ${R.reviewedAt || '-'}):
+${rules}
 
 현재 앱 데이터
 백화점(id|이름|수수료|쿠폰):
@@ -64,12 +70,15 @@ ${cat}
 - 모든 항목에 근거가 된 페이지 주소(url)를 넣어. 주소가 없는 항목은 버려져.
 - 일본가는 세금 포함 엔화 정가, 국내가는 원화 정가. 모델·소재·사이즈가 정확히 같을 때만 바꿔.
 - 바뀐 게 없으면 빈 배열로 둬.
+- rulesCheck.confirmed는 위 규정 값이 지금도 맞다고 공식 자료로 확인했을 때만 true, urls에 그 근거 주소를 넣어. 확인 못 했으면 false.
+- rulesCheck.changes에는 공식 자료로 값이 바뀐 게 확인된 키만, 위 목록의 키 이름 그대로 넣어.
 - 모든 글은 한국어, body는 한두 문장.
 
 JSON만 출력해:
 {"news":[{"date":"YYYY-MM-DD","tag":"브랜드나 주제","title":"제목","body":"내용","src":"출처 이름","url":"https://..."}],
 "catalogUpdates":[{"index":0,"jp":null,"jpAsOf":"YYYY.MM","kr":null,"krAsOf":"YYYY.MM","url":"https://..."}],
 "storeUpdates":[{"id":"daimaru","fee":null,"couponRate":null,"note":"바뀐 내용","url":"https://..."}],
+"rulesCheck":{"confirmed":true,"urls":["https://..."],"changes":[{"key":"allowanceUsd","value":800,"note":"바뀐 내용","url":"https://..."}]},
 "summary":["바뀐 점 한 줄"]}`;
 }
 
@@ -96,6 +105,16 @@ async function askClaude(prompt) {
   catch { console.error('결과를 읽지 못했어요:\n' + text.slice(0, 800)); process.exit(1); }
 }
 
+const RULE_KEYS = [
+  ['allowanceUsd', '여행자 휴대품 1인 면세 한도(미화 달러)'],
+  ['reliefRate', '자진신고 감면율(%)'],
+  ['reliefCap', '자진신고 감면 한도(원)'],
+  ['vatRate', '한국 부가세율(%)'],
+  ['jpTaxRate', '일본 소비세율(%)'],
+  ['jpMinYen', '일본 외국인 면세 최소 구매액(엔, 세전)'],
+  ['simple.single', '간이세율 단일세율(%)'],
+  ['simple.singleMaxUsd', '단일세율 적용 한도(미화 달러)']
+];
 const yen = v => '¥' + Math.round(v).toLocaleString('ko-KR');
 const won = v => Math.round(v).toLocaleString('ko-KR') + '원';
 
@@ -138,6 +157,28 @@ export function apply(data, r) {
     if (u.couponRate != null && s.coupon && c >= 0 && c <= 20 && c !== s.coupon.rate) { changes.push(`${s.name} 외국인 쿠폰 ${s.coupon.rate}% → ${c}%`); s.coupon.rate = c; stChanged++; }
   });
   if (stChanged) next.stores.updatedAt = td;
+
+  // 면세·관세 규정
+  const rc = r.rulesCheck && typeof r.rulesCheck === 'object' ? r.rulesCheck : null;
+  if (rc && next.rules) {
+    let rChanged = 0;
+    (Array.isArray(rc.changes) ? rc.changes : []).forEach(u => {
+      const def = RULE_KEYS.find(([k]) => k === u.key); if (!def || !isUrl(u.url)) return;
+      const v = +u.value; if (!(v > 0)) return;
+      const sub = u.key.startsWith('simple.'), key = sub ? u.key.slice(7) : u.key;
+      const host = sub ? (next.rules.simple = next.rules.simple || {}) : next.rules;
+      const old = +host[key];
+      if (old > 0 && (v === old || v / old < 0.5 || v / old > 2)) return;
+      changes.push(`규정 변경 · ${def[1]}: ${host[key] ?? '-'} → ${v}`);
+      host[key] = v; rChanged++;
+    });
+    const urls = (Array.isArray(rc.urls) ? rc.urls : []).filter(isUrl);
+    if ((rc.confirmed === true && urls.length) || rChanged) {
+      next.rules.reviewedAt = td;
+      next.rules.sources = urls.slice(0, 5).map(u => String(u).slice(0, 400));
+      if (!rChanged) changes.push('면세·관세 규정: 공식 자료로 현재 값이 맞는지 확인했어요');
+    }
+  }
 
   return { next, changes };
 }
