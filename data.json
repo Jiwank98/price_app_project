@@ -476,9 +476,9 @@
  "market": {
   "jpy100": 835.2,
   "usd": 1353.95,
-  "asOf": "2026-12-17 12:33",
+  "asOf": "2026-12-17 23:35",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-17T03:33:49.044Z"
+  "updatedAt": "2026-12-17T14:35:54.117Z"
  },
  "news": {
   "updatedAt": "2026-12-17",
