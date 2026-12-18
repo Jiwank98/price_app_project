@@ -116,8 +116,8 @@ main{max-width:640px;margin:0 auto;padding:14px 14px calc(var(--nav-h) + 96px)}
 /* Bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:24;background:var(--surface);border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px)}
-.nav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);height:var(--nav-h)}
-.nav button{font-size:.68rem !important}
+.nav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.nav button{font-size:.72rem}
 .cartbtn{border:0;background:none;cursor:pointer;font-size:1.05rem;line-height:1;color:var(--muted);padding:4px;min-width:32px;min-height:32px;border-radius:8px}
 .cartbtn.on{color:var(--indigo);background:var(--sunk)}
 .ctable{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
@@ -168,6 +168,21 @@ main{max-width:640px;margin:0 auto;padding:14px 14px calc(var(--nav-h) + 96px)}
 .nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6}
 .nav button[aria-current="page"]{color:var(--indigo);font-weight:600}
 .nav button[aria-current="page"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--indigo)}
+.nav button.cam{color:var(--on-indigo)}
+.nav button.cam .camc{width:54px;height:54px;border-radius:50%;background:var(--indigo);display:flex;align-items:center;justify-content:center;margin-top:-22px;box-shadow:0 4px 14px rgba(34,55,90,.35);border:4px solid var(--surface)}
+.nav button.cam .camc svg{width:26px;height:26px;stroke:var(--on-indigo)}
+.nav button.cam span.cl{color:var(--muted);font-size:.7rem}
+.cmphead{margin-bottom:12px}
+.grid2 .inp{min-width:0}
+.inp input[type=date]{min-width:0;width:100%;-webkit-appearance:none;appearance:none}
+.tripb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:11px 13px;margin-bottom:12px;cursor:pointer;text-align:left;color:var(--ink)}
+.tripb .tt b{display:block;font-size:.92rem}.tripb .tt small{color:var(--muted);font-size:.74rem}
+.tripb .tg{display:flex;gap:12px;font-size:.84rem;font-variant-numeric:tabular-nums;text-align:right}
+.tripb .tg small{display:block;color:var(--muted);font-size:.66rem}
+.cmphead .chips2{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.cmphead .chips2::-webkit-scrollbar{display:none}
+.cmphead .chips2 button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px;font-size:.84rem;color:var(--ink);cursor:pointer;min-height:38px}
+.cmphead .chips2 button[aria-pressed="true"]{background:var(--indigo);color:var(--on-indigo);border-color:var(--indigo);font-weight:600}
 .nav .badge{position:absolute;top:7px;left:calc(50% + 8px);min-width:17px;height:17px;border-radius:9px;background:var(--sunk);border:1px solid var(--line);font-size:.65rem;display:flex;align-items:center;justify-content:center;padding:0 4px;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* Settings screen */
@@ -345,6 +360,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
 
 <main>
   <div class="updbar" id="updBar" hidden></div>
+  <div class="card" id="importBox" hidden style="border-color:var(--indigo)"></div>
+  <div id="tripBanner"></div>
+  <div class="cmphead" id="cmpHead">
+    <div class="seg" id="viewSeg" style="margin-bottom:8px">
+      <button type="button" data-view="mine">내 물건</button>
+      <button type="button" data-view="rank">전체 랭킹</button>
+      <button type="button" data-view="fav">★ 즐겨찾기</button>
+    </div>
+    <div class="chips2" id="catChips"></div>
+  </div>
   <section class="screen" id="scr-items">
     <div class="summary" id="summary"></div>
     <div class="listhead"><span id="listTitle"></span><span id="listCount"></span></div>
@@ -357,7 +382,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
   </section>
 
   <section class="screen" id="scr-rank" hidden>
-    <div class="card" id="newsCard"></div>
     <div class="seg" id="rankModeSeg" style="margin-bottom:12px">
       <button type="button" data-rmode="cmp">한·일 가격 비교</button>
       <button type="button" data-rmode="jp">🇯🇵 일본에서만 파는 모델</button>
@@ -375,11 +399,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
         <button type="button" data-rsort="pct">일본 절약률 순</button>
         <button type="button" data-rsort="amt">절약액 순</button>
       </div>
-      <p class="hint">제품 하나만 사서 혼자 입국할 때 기준입니다. 환율·카드 수수료·면세 환급·귀국 세금은 ‘조건’ 탭 설정을 그대로 반영해요. 제품을 누르면 내 목록에 넣을 수 있습니다.</p>
+      <p class="hint">제품 하나만 사서 혼자 입국할 때 기준입니다. 환율·카드 수수료·면세 환급·귀국 세금은 ‘설정’ 탭 설정을 그대로 반영해요. 제품을 누르면 내 목록에 넣을 수 있습니다.</p>
     </div>
     <div class="list" id="rankList"></div>
     <p class="hint" id="rankSkip" style="margin:10px 4px 0"></p>
-    <div class="card" style="margin-top:14px" id="storeCard"></div>
+    <div class="card" style="margin-top:14px" id="newsCard"></div>
+    <div class="card" id="storeCard"></div>
     <div class="card">
       <h2>출국 전부터 귀국까지 체크리스트</h2>
       <ol class="check">
@@ -417,6 +442,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
   </section>
 
   <section class="screen" id="scr-settings" hidden>
+    <div class="card" id="tripCard"></div>
     <div class="card" id="dataCard"></div>
     <div class="card">
       <h2>환율 <small id="mkSrc"></small></h2>
@@ -428,6 +454,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
         <label class="field">100엔당<span class="inp"><input inputmode="decimal" data-set="mJpy100"><span class="u">원</span></span></label>
         <label class="field">1달러당<span class="inp"><input inputmode="decimal" data-set="mUsd"><span class="u">원</span></span></label>
       </div>
+    </div>
+    <div class="card" id="fxCard" hidden></div>
+    <div class="card" id="backupCard">
+      <h2>목록 백업·공유</h2>
+      <p class="hint" style="margin:0 0 10px">즐겨찾기·구매 목록·내 물건·산 물건을 동행자에게 링크로 보내거나, 휴대폰을 바꿀 때를 대비해 파일로 백업해요.</p>
+      <button type="button" class="btn primary" id="shareBtn" style="width:100%;min-height:46px;margin-bottom:8px">동행자에게 목록 공유 (링크)</button>
+      <div style="display:flex;gap:8px"><button type="button" class="btn" id="backupBtn" style="min-height:44px;font-size:.88rem">파일로 백업</button><button type="button" class="btn" id="restoreBtn" style="min-height:44px;font-size:.88rem">파일에서 복원</button></div>
+      <input type="file" id="restoreIn" accept="application/json,.json" hidden>
+      <div id="backupOut"></div>
+      <p class="hint" style="margin:8px 0 0">공유 링크에는 영수증 사진과 계산 설정이 빠져요. 백업 파일에는 모두 들어가요.</p>
     </div>
 
     <div class="card">
@@ -601,11 +637,19 @@ if(!st){ try{ const old = JSON.parse(localStorage.getItem('jp-kr-price-v1')); if
 st = st || {};
 st.items = Array.isArray(st.items)?st.items:[];
 st.set = Object.assign({}, SET_DEFAULT, st.set||{});
-st.tab = st.tab || 'jewelry';
+st.tab = st.tab || 'compare';
+// 예전 7탭 → 새 구조로 옮기기
+if(['jewelry','bag','clothing'].includes(st.tab)){ st.cat=st.tab; st.view='mine'; st.tab='compare'; }
+else if(st.tab==='rank'){ st.view='rank'; st.tab='compare'; }
+else if(st.tab==='fav'){ st.view='fav'; st.tab='compare'; }
+st.view = st.view || 'rank'; st.cat = st.cat || 'jewelry';
 st.favs=Array.isArray(st.favs)?st.favs:[];
 st.cart=Array.isArray(st.cart)?st.cart:[];
 st.cashCost=st.cashCost==null?0.5:st.cashCost;
-const h=(location.hash||'').slice(1); if(['jewelry','bag','clothing','rank','fav','cart','settings'].includes(h)) st.tab=h;
+const h=(location.hash||'').slice(1);
+if(['jewelry','bag','clothing'].includes(h)){ st.tab='compare'; st.view='mine'; st.cat=h; }
+else if(h==='rank'||h==='fav'){ st.tab='compare'; st.view=h; }
+else if(['compare','cart','settings'].includes(h)) st.tab=h;
 
 let dbRef=null, userDoc=null, saveTimer=null;
 function save(){
@@ -700,18 +744,27 @@ function renderRate(){
 
 /* ---------- 목록 화면 ---------- */
 function renderNav(){
-  const counts={}; st.items.forEach(i=>{const c=SUBCAT[i.sub]&&SUBCAT[i.sub].cat; counts[c]=(counts[c]||0)+1;});
   const btn=(k,label,icon,n)=>`<button type="button" data-nav="${k}" ${st.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round">${icon}</svg>${label}${n?`<span class="badge">${n}</span>`:''}</button>`;
-  $('nav').innerHTML = CATS.map(c=>btn(c.k,c.short,c.icon,counts[c.k])).join('') +
-    btn('rank','랭킹','<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',0) +
-    btn('fav','즐겨찾기','<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',(st.favs||[]).length) +
+  $('nav').innerHTML =
+    btn('compare','비교','<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',0) +
+    `<button type="button" class="cam" id="navCam" aria-label="가격표 찍기"><span class="camc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="cl">가격표</span></button>` +
     btn('cart','구매','<path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',cartCount()) +
-    btn('settings','조건','<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',0);
+    btn('settings','설정','<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',0);
+}
+function renderCmpHead(){
+  const v=st.view;
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+  const cc=$('catChips');
+  if(v==='mine'){
+    const counts={}; st.items.forEach(i=>{const c=SUBCAT[i.sub]&&SUBCAT[i.sub].cat; counts[c]=(counts[c]||0)+1;});
+    cc.hidden=false;
+    cc.innerHTML=CATS.map(c=>`<button type="button" data-cat="${c.k}" aria-pressed="${st.cat===c.k}">${c.short}${counts[c.k]?' '+counts[c.k]:''}</button>`).join('');
+  } else cc.hidden=true;
 }
 function renderItems(){
   const {rows,totalUsd,relief}=compute(st.items);
-  const cat=CATS.find(c=>c.k===st.tab);
-  const mine=rows.filter(x=>SUBCAT[x.it.sub]&&SUBCAT[x.it.sub].cat===st.tab);
+  const cat=CATS.find(c=>c.k===st.cat)||CATS[0];
+  const mine=rows.filter(x=>SUBCAT[x.it.sub]&&SUBCAT[x.it.sub].cat===cat.k);
   const ready=mine.filter(x=>x.ready), allReady=rows.filter(x=>x.ready);
   const sm=$('summary');
   if(!ready.length){
@@ -1061,12 +1114,12 @@ function renderJpOnly(){
         </div>
         <button type="button" class="btn fopen" data-jpick="${c.i}">${c.jp?'내 목록에 넣고 구매 전략 보기':'내 목록에 넣고 가격 직접 입력'}</button>
       </article>`;}).join('') || '<div class="card emptylist">등록된 일본 한정 모델이 아직 없어요.</div>'}
-    <p class="hint" style="margin:6px 4px 0">한정 모델은 예고 없이 품절되거나 새로 나와요. ‘조건’ 탭의 업데이트 요청 문구로 최신 목록을 받아 보세요.</p>`;
+    <p class="hint" style="margin:6px 4px 0">한정 모델은 예고 없이 품절되거나 새로 나와요. ‘설정’ 탭의 업데이트 요청 문구로 최신 목록을 받아 보세요.</p>`;
 }
 function renderStoreCard(){
   const el=$('storeCard'); if(!el) return;
   el.innerHTML=`<h2>삿포로 백화점 할인·면세 정보 <small>${esc(storeData.updatedAt||'')} 확인</small></h2>
-    <p class="hint" style="margin:0 0 10px">명품은 나라별 정가가 하나라 삿포로·도쿄 어느 매장이나 가격이 같아요. 차이는 면세 수수료와 외국인 쿠폰에서 생깁니다. 국내 백화점(신세계·롯데·현대)도 정가는 같고, 카드 청구할인·상품권은 ‘조건’ 탭에서 넣으면 돼요.</p>
+    <p class="hint" style="margin:0 0 10px">명품은 나라별 정가가 하나라 삿포로·도쿄 어느 매장이나 가격이 같아요. 차이는 면세 수수료와 외국인 쿠폰에서 생깁니다. 국내 백화점(신세계·롯데·현대)도 정가는 같고, 카드 청구할인·상품권은 ‘설정’ 탭에서 넣으면 돼요.</p>
     ${storeData.stores.map(s=>`<div class="stc">
       <div class="stn">${esc(s.name)}<small>${esc(s.area||'')}</small></div>
       <div class="kv"><span>면세 수수료</span><span>${s.fee}%</span></div>
@@ -1119,7 +1172,7 @@ function applyPick(it){
 /* ---------- 조건 화면 ---------- */
 function renderSettings(){
   const s=st.set;
-  renderDataStatus(); renderUpdButtons();
+  renderDataStatus(); renderUpdButtons(); renderTripCard(); renderFxChart(); { const bc=$('backupCard'); if(bc) bc.hidden=!IS_SA; }
   document.querySelectorAll('[data-set]').forEach(el=>{
     const k=el.dataset.set;
     if(el.type==='checkbox') el.checked=!!s[k];
@@ -1150,9 +1203,13 @@ function renderSettings(){
 }
 
 function renderScreen(){
-  const t=st.tab, isSet = t==='settings', isRank = t==='rank', isFavT = t==='fav', isCart = t==='cart';
-  $('scr-items').hidden=isSet||isRank||isFavT||isCart; $('scr-settings').hidden=!isSet; $('scr-rank').hidden=!isRank; $('scr-fav').hidden=!isFavT; $('scr-cart').hidden=!isCart; $('fab').hidden=isSet||isRank||isFavT||isCart;
-  renderNav(); renderRate(); renderUpdBar();
+  if(!['compare','cart','settings'].includes(st.tab)) st.tab='compare';
+  const t=st.tab, isSet = t==='settings', isCmp = t==='compare', isCart = t==='cart', v=st.view;
+  const isRank=isCmp&&v==='rank', isFavT=isCmp&&v==='fav', isMine=isCmp&&v==='mine';
+  $('cmpHead').hidden=!isCmp;
+  $('scr-items').hidden=!isMine; $('scr-settings').hidden=!isSet; $('scr-rank').hidden=!isRank; $('scr-fav').hidden=!isFavT; $('scr-cart').hidden=!isCart; $('fab').hidden=!isMine;
+  renderNav(); renderRate(); renderUpdBar(); renderTripBanner();
+  if(isCmp) renderCmpHead();
   if(isSet) renderSettings(); else if(isRank) renderRank(); else if(isFavT) renderFav(); else if(isCart) renderCartTab(); else renderItems();
 }
 /* ---------- 구매 목록 (합산 관세) ---------- */
@@ -1201,7 +1258,7 @@ function renderCart(){
   const ents=cartEntries(), s=st.set;
   if(!ents.length){
     $('cartSummary').innerHTML='';
-    $('cartItems').innerHTML=`<div class="emptylist">살 물건을 담으면 한 번에 들여올 때의 실제 세금으로 계산해요.<br>랭킹·즐겨찾기의 🛒 또는 내 물건을 열고 🛒를 누르세요.<br><button type="button" data-nav="rank">랭킹에서 고르기</button></div>`;
+    $('cartItems').innerHTML=`<div class="emptylist">살 물건을 담으면 한 번에 들여올 때의 실제 세금으로 계산해요.<br>랭킹·즐겨찾기의 🛒 또는 내 물건을 열고 🛒를 누르세요.<br><button type="button" data-view="rank">랭킹에서 고르기</button></div>`;
     $('cartPay').innerHTML=''; $('cartDeclare').innerHTML='';
     return;
   }
@@ -1231,7 +1288,7 @@ function renderCart(){
       const rs=cur.rows.filter(x=>x.it._e===i), t=rs.reduce((a,x)=>a+x.tax,0), jp=rs.reduce((a,x)=>a+x.jpTotal,0);
       return `<div class="citem"><div class="cn">${esc(e.name)}<small>${SUBCAT[e.item.sub]?SUBCAT[e.item.sub].label:''}${e.item.jp?' · '+yen(e.item.jp)+(e.qty>1?' × '+e.qty:''):' · 일본 가격 없음'}${e.item.jp?` · 세금 ${won(t)} · 총 ${won(jp)}`:''}</small></div>
         <div class="qty"><button type="button" data-cq="${esc(e.k)}" data-d="-1" aria-label="수량 줄이기">−</button><b>${e.qty}</b><button type="button" data-cq="${esc(e.k)}" data-d="1" aria-label="수량 늘리기">+</button><button type="button" data-cdel="${esc(e.k)}" aria-label="빼기" style="border:0;color:var(--muted)">✕</button></div>
-        <div style="grid-column:1/3"><button type="button" class="textbtn" data-cbuy="${esc(e.k)}">✓ 샀어요 · 구매 기록으로</button></div></div>`;}).join('')}`;
+        <div style="grid-column:1/3;display:flex;gap:14px;align-items:center"><button type="button" class="textbtn" data-cbuy="${esc(e.k)}">✓ 샀어요 · 구매 기록으로</button>${kreamA(e.name,'font-size:.84rem')}</div></div>`;}).join('')}`;
 
   // 결제 방법별 (모두 같은 방법으로 낼 때)
   const cash=+st.cashCost||0;
@@ -1330,6 +1387,7 @@ function renderTag(err){
         <label class="field" style="margin:0">일본 가격 (세금 포함)<span class="inp"><span class="p">¥</span><input id="tgYen" inputmode="numeric" value="${t.yen?fmtNum(t.yen):''}"></span></label>
         <label class="field" style="margin:0">국내 가격${t.ci&&t.ci.kr?' (대표 제품)':''}<span class="inp"><span class="p">₩</span><input id="tgKr" inputmode="numeric" value="${t.kr?fmtNum(t.kr):''}" placeholder="모르면 비워 두기"></span></label>
       </div>
+      <p style="margin:6px 0 0">${kreamA(t.name||'', 'font-size:.84rem')}</p>
       <label class="field" style="margin:8px 0 0">종류<select id="tgSub" style="min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--surface);font-size:16px">${opts}</select></label>
       ${t.taxNote?`<small style="color:var(--muted)">${esc(t.taxNote)}</small>`:''}
     </div>
@@ -1515,6 +1573,181 @@ function renderCartTab(){
   $('tagHint').textContent= ok ? '가격표나 영수증을 찍으면 가격을 읽어서, 세금까지 넣은 일본 총액과 국내가를 바로 비교해요.' : '매장 가격을 넣으면 세금까지 넣은 일본 총액과 국내가를 바로 비교해요.';
   if(v==='plan'){ renderCart(); if(tagRes) renderTagVerdict(); } else renderBought();
 }
+/* ---------- 여행 모드 ---------- */
+st.trip = st.trip || {name:'삿포로', start:'', end:''};
+function tripInfo(){
+  const t=st.trip; if(!t||!t.start) return null;
+  const td=today(), d=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+  const end=t.end||t.start;
+  if(d(end,td)>3) return null; // 귀국 3일 뒤엔 숨김
+  let phase;
+  if(td<t.start) phase=`D-${d(td,t.start)}`;
+  else if(td<=end) phase=`여행 ${d(t.start,td)+1}일째`;
+  else phase='귀국 후';
+  return {name:t.name||'여행', phase, range:`${t.start.slice(5).replace('-','/')}${t.end?'~'+t.end.slice(5).replace('-','/'):''}`};
+}
+function renderTripBanner(){
+  const el=$('tripBanner'); if(!el) return;
+  const ti=tripInfo();
+  if(!ti || st.tab==='settings'){ el.innerHTML=''; return; }
+  const F=fx(), allow=+st.set.allowanceUsd||+rules.allowanceUsd||800;
+  const bought=(st.bought||[]).length ? boughtCalc().totalUsd : 0;
+  const left=allow-bought;
+  el.innerHTML=`<button type="button" class="tripb" id="tripGo">
+    <span class="tt"><b>✈️ ${esc(ti.name)} ${ti.phase}</b><small>${ti.range}</small></span>
+    <span class="tg"><span><small>환율${st.set.manualFx?' (고정)':''}</small>${(+F.jpy100).toLocaleString('ko-KR',{maximumFractionDigits:2})}원</span>
+    <span><small>산 물건</small>${(st.bought||[]).reduce((a,b)=>a+(+b.qty||1),0)}개</span>
+    <span><small>${left>=0?'남은 면세':'면세 초과'}</small><b style="color:${left>=0?'inherit':'#9B1C22'}">$${Math.round(Math.abs(left)).toLocaleString('en-US')}</b></span></span>
+  </button>`;
+}
+function renderTripCard(){
+  const el=$('tripCard'); if(!el) return;
+  const t=st.trip, s=st.set;
+  el.innerHTML=`<h2>여행 모드</h2>
+    <p class="hint" style="margin:0 0 10px">여행 날짜를 넣으면 비교·구매 화면 위에 D-day, 환율, 산 물건, 남은 면세한도가 늘 보여요.</p>
+    <input class="namein" data-trip="name" placeholder="여행 이름 (예: 삿포로)" value="${esc(t.name||'')}">
+    <div class="grid2">
+      <label class="field">출발일<span class="inp"><input type="date" data-trip="start" value="${esc(t.start||'')}"></span></label>
+      <label class="field">귀국일<span class="inp"><input type="date" data-trip="end" value="${esc(t.end||'')}"></span></label>
+    </div>
+    <div class="kv"><span>계산 환율</span><span>${s.manualFx?`고정 · 100엔 ${(+s.mJpy100).toLocaleString('ko-KR',{maximumFractionDigits:2})}원`:'자동 업데이트 환율'}</span></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      ${s.manualFx?'<button type="button" class="btn" id="fxUnlock" style="min-height:44px;font-size:.88rem">고정 풀기 (자동 환율)</button>'
+        :`<button type="button" class="btn" id="fxLock" style="min-height:44px;font-size:.88rem">지금 환율(${(+market.jpy100).toLocaleString('ko-KR',{maximumFractionDigits:2})}원)로 고정</button>`}
+    </div>
+    <p class="hint" style="margin:8px 0 0">엔화를 미리 환전했거나 트래블카드에 충전했다면 그때 환율로 고정하세요. 다른 값은 아래 ‘환율 직접 입력’에서 바꿀 수 있어요.</p>
+    ${t.start?'<button type="button" class="textbtn" id="tripClear" style="margin-top:6px">여행 날짜 지우기</button>':''}`;
+}
+document.addEventListener('change',e=>{
+  const k=e.target&&e.target.dataset&&e.target.dataset.trip; if(!k) return;
+  st.trip[k]=e.target.value; if(k==='start'&&st.trip.end&&st.trip.end<st.trip.start) st.trip.end=st.trip.start;
+  save(); renderTripCard();
+});
+
+/* ---------- 엔화 환율 추이 ---------- */
+let fxRange=30;
+function renderFxChart(){
+  const el=$('fxCard'); if(!el) return;
+  const hist=(Array.isArray(market.history)?market.history:[]).filter(h=>h&&h.d&&+h.v>0).sort((a,b)=>a.d<b.d?-1:1);
+  if(hist.length<5){ el.hidden=true; return; }
+  el.hidden=false;
+  const pts=hist.slice(-fxRange), vals=pts.map(p=>+p.v);
+  const cur=+market.jpy100||vals[vals.length-1];
+  const avg=vals.reduce((a,v)=>a+v,0)/vals.length, mn=Math.min(...vals), mx=Math.max(...vals);
+  const lo=pts[vals.indexOf(mn)], hi=pts[vals.indexOf(mx)];
+  const diff=(cur-avg)/avg*100, pos=mx>mn?(cur-mn)/(mx-mn)*100:50;
+  const W=320,H=120,P=6, x=i=>P+i*(W-2*P)/Math.max(1,pts.length-1), y=v=>H-P-(v-mn)/Math.max(1e-9,mx-mn)*(H-2*P);
+  const path=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(+p.v).toFixed(1)}`).join('');
+  const verdict = Math.abs(diff)<0.5 ? '평균과 비슷해요' : diff<0 ? `평균보다 ${Math.abs(diff).toFixed(1)}% 낮아요 · 엔화가 싼 편` : `평균보다 ${diff.toFixed(1)}% 높아요 · 엔화가 비싼 편`;
+  el.innerHTML=`<h2>엔화 환율 추이 <small>100엔 기준</small></h2>
+    <div class="seg" style="margin-bottom:8px">${[30,90].map(n=>`<button type="button" data-fxr="${n}" aria-pressed="${fxRange===n}">최근 ${n}일</button>`).join('')}</div>
+    <p style="margin:0 0 6px;font-size:1.05rem"><b>${cur.toLocaleString('ko-KR',{maximumFractionDigits:2})}원</b> <span style="color:${diff<-0.5?'var(--jp)':diff>0.5?'var(--kr)':'var(--muted)'};font-weight:600;font-size:.9rem">${verdict}</span></p>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="최근 ${pts.length}일 엔화 환율 그래프">
+      <line x1="${P}" x2="${W-P}" y1="${y(avg).toFixed(1)}" y2="${y(avg).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1"/>
+      <path d="${path}" fill="none" stroke="var(--indigo)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${x(pts.length-1).toFixed(1)}" cy="${y(vals[vals.length-1]).toFixed(1)}" r="4" fill="var(--indigo)"/>
+    </svg>
+    <div class="kv"><span>${pts.length}일 평균 (점선)</span><span>${avg.toLocaleString('ko-KR',{maximumFractionDigits:2})}원</span></div>
+    <div class="kv"><span>가장 쌀 때</span><span>${mn.toLocaleString('ko-KR',{maximumFractionDigits:2})}원 · ${lo.d.slice(5).replace('-','/')}</span></div>
+    <div class="kv"><span>가장 비쌀 때</span><span>${mx.toLocaleString('ko-KR',{maximumFractionDigits:2})}원 · ${hi.d.slice(5).replace('-','/')}</span></div>
+    <div class="kv"><span>지금 위치</span><span>${pos<34?'싼 쪽':pos>66?'비싼 쪽':'중간'} (최저 0 ~ 최고 100 중 ${Math.round(pos)})</span></div>
+    <p class="hint" style="margin:8px 0 0">지난 기록만 보여 줘요. 앞으로 오를지 내릴지는 예측하지 않아요. 큰 금액은 여러 번 나눠 환전하면 한 시점 환율에 덜 좌우돼요.</p>`;
+}
+
+/* ---------- 백업·공유 ---------- */
+function exportData(withPrivate){
+  const strip=b=>Object.assign({},b,{receipt:''});
+  const d={v:1,app:'jp-kr-price',at:new Date().toISOString(),items:st.items,favs:st.favs||[],cart:st.cart||[]};
+  if(withPrivate){ d.bought=st.bought||[]; d.set=st.set; d.trip=st.trip; d.checks=st.checks; }
+  else d.bought=(st.bought||[]).map(strip);
+  return d;
+}
+const b64u={
+  enc:u8=>{ let s=''; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); },
+  dec:t=>{ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; const s=atob(t), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+};
+async function packShare(obj){
+  const raw=new TextEncoder().encode(JSON.stringify(obj));
+  if(typeof CompressionStream==='function'){
+    const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+    return 'z'+b64u.enc(z);
+  }
+  return 'j'+b64u.enc(raw);
+}
+async function unpackShare(code){
+  const kind=code[0], u=b64u.dec(code.slice(1));
+  let bytes=u;
+  if(kind==='z') bytes=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+async function shareLists(){
+  const d=exportData(false);
+  if(!d.items.length && !d.favs.length && !d.cart.length && !d.bought.length){ toast('공유할 목록이 없어요'); return; }
+  let url;
+  try{ url=location.origin+location.pathname+'#import='+(await packShare(d)); }catch(e){ toast('공유 링크를 만들지 못했어요'); return; }
+  const text=`명품 가격 비교 목록 (즐겨찾기 ${d.favs.length} · 구매 목록 ${d.cart.length} · 산 물건 ${d.bought.length})`;
+  if(navigator.share){ try{ await navigator.share({title:'명품 가격 비교 목록',text,url}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(url); toast('공유 링크를 복사했어요. 카카오톡 등에 붙여넣으세요'); }
+  catch(e){ const box=$('backupOut'); if(box) box.innerHTML=`<textarea readonly style="width:100%;height:90px;font-size:.75rem">${esc(url)}</textarea><p class="hint">위 링크를 길게 눌러 복사하세요.</p>`; }
+}
+function downloadBackup(){
+  const d=exportData(true), blob=new Blob([JSON.stringify(d)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`명품가격비교-백업-${today()}.json`;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000);
+  toast('백업 파일을 저장했어요');
+}
+let pendingImport=null;
+function showImport(d,src){
+  if(!d||d.app!=='jp-kr-price'||!Array.isArray(d.items)){ toast('불러올 수 없는 파일이에요'); return; }
+  pendingImport=d;
+  const el=$('importBox'); if(!el) return;
+  el.hidden=false;
+  el.innerHTML=`<b>${src==='link'?'공유받은 목록':'백업 파일'}을 불러올까요?</b>
+    <p class="hint" style="margin:4px 0 10px">내 물건 ${d.items.length} · 즐겨찾기 ${(d.favs||[]).length} · 구매 목록 ${(d.cart||[]).length} · 산 물건 ${(d.bought||[]).length}${d.set?' · 계산 설정 포함':''}</p>
+    <div style="display:flex;gap:8px"><button type="button" class="btn" id="impCancel" style="min-height:44px">취소</button><button type="button" class="btn" id="impReplace" style="min-height:44px">내 목록 바꾸기</button><button type="button" class="btn primary" id="impMerge" style="min-height:44px">합치기</button></div>`;
+  window.scrollTo(0,0);
+}
+function applyImport(merge){
+  const d=pendingImport; if(!d) return;
+  const uni=(a,b,key)=>{ const m=new Map(); (a||[]).forEach(x=>m.set(key(x),x)); (b||[]).forEach(x=>{ if(!m.has(key(x))) m.set(key(x),x); }); return [...m.values()]; };
+  if(merge){
+    st.items=uni(st.items,d.items,x=>x.id);
+    st.favs=[...new Set((st.favs||[]).concat(d.favs||[]))];
+    st.cart=uni(st.cart,d.cart,x=>x.k);
+    st.bought=uni(st.bought,d.bought,x=>x.id);
+  } else {
+    st.items=d.items||[]; st.favs=d.favs||[]; st.cart=d.cart||[]; st.bought=d.bought||[];
+    if(d.set) st.set=Object.assign({},st.set,d.set);
+    if(d.trip) st.trip=d.trip; if(d.checks) st.checks=d.checks;
+  }
+  pendingImport=null; $('importBox').hidden=true;
+  try{ history.replaceState(null,'',location.pathname+'#'+st.tab); }catch(e){}
+  save(); toast(merge?'목록을 합쳤어요':'목록을 바꿨어요'); renderScreen();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('button'); if(!b) return;
+  if(b.id==='tripGo'){ st.tab='cart'; st.cartView='bought'; save(); renderScreen(); window.scrollTo(0,0); return; }
+  if(b.id==='fxLock'){ st.set.manualFx=true; st.set.mJpy100=+market.jpy100; st.set.mUsd=+market.usd; save(); toast('지금 환율로 고정했어요'); renderScreen(); return; }
+  if(b.id==='fxUnlock'){ st.set.manualFx=false; save(); toast('자동 업데이트 환율로 계산해요'); renderScreen(); return; }
+  if(b.id==='tripClear'){ st.trip={name:st.trip.name||'',start:'',end:''}; save(); renderScreen(); return; }
+  if(b.dataset.fxr){ fxRange=+b.dataset.fxr; renderFxChart(); return; }
+  if(b.id==='shareBtn'){ shareLists(); return; }
+  if(b.id==='backupBtn'){ downloadBackup(); return; }
+  if(b.id==='restoreBtn'){ const i=$('restoreIn'); if(i) i.click(); return; }
+  if(b.id==='impMerge'){ applyImport(true); return; }
+  if(b.id==='impReplace'){ if(confirmDel(b,'한 번 더 누르면 바꿔요')) applyImport(false); return; }
+  if(b.id==='impCancel'){ pendingImport=null; $('importBox').hidden=true; try{ history.replaceState(null,'',location.pathname+'#'+st.tab); }catch(e){} return; }
+});
+document.addEventListener('change',e=>{
+  if(!e.target||e.target.id!=='restoreIn') return;
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  f.text().then(t=>showImport(JSON.parse(t),'file')).catch(()=>toast('불러올 수 없는 파일이에요'));
+});
+(async()=>{
+  const m=/^#import=([A-Za-z0-9_-]+)$/.exec(location.hash||''); if(!m) return;
+  try{ showImport(await unpackShare(m[1]),'link'); }catch(e){ toast('공유 링크를 읽지 못했어요'); }
+})();
+
 /* ---------- 즐겨찾기 ---------- */
 function favKeyCat(c){ return 'c:'+c.b+'|'+c.n; }
 function isFav(k){ return (st.favs||[]).includes(k); }
@@ -1540,7 +1773,7 @@ function renderFav(){
   const ents=favEntries();
   if(!ents.length){
     $('favSummary').innerHTML='';
-    $('favList').innerHTML=`<div class="card emptylist">아직 즐겨찾기한 제품이 없어요.<br>랭킹 탭에서 ☆를 누르거나, 내 목록의 물건을 열고 ☆를 누르면 여기에 모여요.<br><button type="button" data-nav="rank">랭킹에서 고르기</button></div>`;
+    $('favList').innerHTML=`<div class="card emptylist">아직 즐겨찾기한 제품이 없어요.<br>랭킹 탭에서 ☆를 누르거나, 내 목록의 물건을 열고 ☆를 누르면 여기에 모여요.<br><button type="button" data-view="rank">랭킹에서 고르기</button></div>`;
     return;
   }
   const m=mode(), tf=st.set.taxFree;
@@ -1578,7 +1811,7 @@ function renderFav(){
     const cls = c.ready ? (c.p>0?'jp':'kr') : '';
     const fmx = Math.max(c.jpB, x.krNet)||1;
     return `<article class="fcard">
-      <div class="fh"><div class="ft">${esc(it.name||SUBCAT[it.sub].label)}<small>${SUBCAT[it.sub].label}${store?' · 삿포로: '+esc(store):''}</small></div>
+      <div class="fh"><div class="ft">${esc(it.name||SUBCAT[it.sub].label)}<small>${SUBCAT[it.sub].label}${store?' · 삿포로: '+esc(store):''} · ${kreamA(it.name||SUBCAT[it.sub].label,'font-size:.78rem')}</small></div>
         <span style="display:flex;gap:2px">${cartBtn(c.e.k)}<button type="button" class="starbtn on" data-fav="${esc(c.e.k)}" aria-label="즐겨찾기 해제">★</button></span></div>
       ${c.ready ? `<div class="fbig ${cls}"><span class="fn">${Math.abs(c.p).toFixed(1)}%</span><span>${c.p>0?'일본이 저렴':'한국이 저렴'}<br>${won(Math.abs(c.d))} 차이</span></div>
         <div class="bars">
@@ -1602,7 +1835,7 @@ let draft=null, isNew=false, lastFocus=null;
 function openSheet(id){
   lastFocus=document.activeElement;
   if(id){ const it=st.items.find(i=>i.id===id); if(!it) return; draft=Object.assign({},it); isNew=false; }
-  else { const c=CATS.find(c=>c.k===st.tab)||CATS[0]; draft={id:uid(),sub:c.subs[0][0],name:'',jp:'',kr:''}; isNew=true; }
+  else { const c=CATS.find(c=>c.k===st.cat)||CATS[0]; draft={id:uid(),sub:c.subs[0][0],name:'',jp:'',kr:''}; isNew=true; }
   $('sheetTitle').textContent=isNew?'물건 추가':'물건 수정';
   renderSheet(true);
   $('scrim').classList.add('on'); $('sheet').classList.add('on');
@@ -1858,7 +2091,8 @@ sub는 jewel, acc, bag, watch, slg, cloth, shoes, fur 중 하나. confidence는 
     box.innerHTML=`<p class="hint">${code==='not_granted'?'Claude 사용을 허용해야 이 기능을 쓸 수 있어요.':code==='rate_limited'?'요청이 많아요. 잠시 후 다시 시도해 주세요.':'찾지 못했어요. 브랜드와 모델 이름을 조금 더 자세히 적어 보세요.'}</p>`;
   }finally{ photoCtl=null; }
 }
-function kreamURL(d){ const q=(d&&d.name)||(d&&SUBCAT[d.sub]?SUBCAT[d.sub].label:''); return 'https://kream.co.kr/search?keyword='+encodeURIComponent(q); }
+function kreamA(name,extra){ return `<a class="klink" style="margin:0;${extra||''}" href="${kreamURL({name})}" target="_blank" rel="noopener">KREAM 시세 ↗</a>`; }
+function kreamURL(d){ const q=String((d&&d.name)||(d&&SUBCAT[d.sub]?SUBCAT[d.sub].label:'')).replace(/\([^)]*\)/g,' ').replace(/\b[0-9A-Z]{5,}[0-9A-Z-]*\b/g,' ').replace(/\s+/g,' ').trim(); return 'https://kream.co.kr/search?keyword='+encodeURIComponent(q); }
 function daysSince(s){ const t=Date.parse(s); return isNaN(t)?0:(Date.now()-t)/864e5; }
 const TRAVEL_CAP=3000000; // 트래블카드 충전·보유 한도(증액 기준) 참고값
 function payOpts(items,x){
@@ -1970,6 +2204,14 @@ document.addEventListener('click',e=>{
     return;
   }
   const s=st.set;
+  if(b.dataset.view){ st.view=b.dataset.view; st.tab='compare'; save(); renderScreen(); window.scrollTo(0,0); return; }
+  if(b.dataset.cat){ st.cat=b.dataset.cat; save(); renderScreen(); return; }
+  if(b.id==='navCam'){
+    st.tab='cart'; st.cartView='plan'; save(); renderScreen();
+    if(aiReady()){ const i=$('tagIn'); if(i) i.click(); } else { manualTag(); }
+    setTimeout(()=>{ const c=$('tagCard'); if(c) c.scrollIntoView({block:'start'}); },30);
+    return;
+  }
   if(b.dataset.nav){ st.tab=b.dataset.nav; try{history.replaceState(null,'','#'+st.tab);}catch(err){} save(); renderScreen(); window.scrollTo(0,0); }
   else if(b.id==='fab') openSheet(null);
   else if(b.dataset.open) openSheet(b.dataset.open);
@@ -1977,7 +2219,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='saveBtn'){
     if(!(+draft.jp) && !(+draft.kr)){ toast('일본 가격이나 국내 가격을 넣어 주세요'); return; }
     if(isNew) st.items.push(draft); else st.items=st.items.map(i=>i.id===draft.id?draft:i);
-    const c=SUBCAT[draft.sub].cat; if(st.tab!==c) st.tab=c;
+    const c=SUBCAT[draft.sub].cat; st.cat=c; st.view='mine'; st.tab='compare';
     save(); closeSheet(); renderScreen(); toast(isNew?'추가했습니다':'저장했습니다');
   }
   else if(b.id==='delBtn'){ st.items=st.items.filter(i=>i.id!==draft.id); st.favs=(st.favs||[]).filter(k=>k!=='u:'+draft.id); save(); closeSheet(); renderScreen(); toast('삭제했습니다'); }
@@ -2190,13 +2432,13 @@ if(STANDALONE){ loadAiConfig(); }
       if(snap.exists){ const d=snap.data(); if(d && +d.jpy100>0){ market=Object.assign({},MARKET_DEFAULT,d); fromServer=true; renderScreen(); if(draft) renderPreview(); } }
     },()=>{});
     db.doc('config/news').onSnapshot(snap=>{
-      if(snap.exists){ const d=snap.data(); if(d && Array.isArray(d.items)){ newsData={updatedAt:d.updatedAt||'',items:d.items}; if(st.tab==='rank') renderNews(); if(st.tab==='settings') renderDataStatus(); } }
+      if(snap.exists){ const d=snap.data(); if(d && Array.isArray(d.items)){ newsData={updatedAt:d.updatedAt||'',items:d.items}; if(st.tab==='compare'&&st.view==='rank') renderNews(); if(st.tab==='settings') renderDataStatus(); } }
     },()=>{});
     db.doc('config/stores').onSnapshot(snap=>{
       if(snap.exists){ const d=snap.data(); if(d && Array.isArray(d.stores) && d.stores.length){ storeData={updatedAt:d.updatedAt||'',stores:d.stores}; renderScreen(); if(draft&&!picking) renderPreview(); } }
     },()=>{});
     db.doc('config/catalog').onSnapshot(snap=>{
-      if(snap.exists){ const d=snap.data(); if(d && Array.isArray(d.items) && d.items.length){ catalog={updatedAt:d.updatedAt||'',items:d.items,stores:d.stores||null}; if(draft&&picking) renderPicker(); if(st.tab==='rank') renderRank(); if(st.tab==='fav') renderFav(); } }
+      if(snap.exists){ const d=snap.data(); if(d && Array.isArray(d.items) && d.items.length){ catalog={updatedAt:d.updatedAt||'',items:d.items,stores:d.stores||null}; if(draft&&picking) renderPicker(); if(st.tab==='compare'&&st.view==='rank') renderRank(); if(st.tab==='compare'&&st.view==='fav') renderFav(); } }
     },()=>{});
     db.doc('config/rules').onSnapshot(snap=>{
       if(snap.exists){ const d=snap.data(); if(d){ rules=Object.assign(JSON.parse(JSON.stringify(RULES_DEFAULT)),d); rules.subs=Object.assign({},RULES_DEFAULT.subs,d.subs||{}); rules.simple=Object.assign({},RULES_DEFAULT.simple,d.simple||{}); renderScreen(); if(draft) renderPreview(); } }
