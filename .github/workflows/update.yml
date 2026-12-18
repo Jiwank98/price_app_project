@@ -4,14 +4,14 @@ on:
   schedule:
     - cron: '47 23 * * *'   # 매일 08:47 (한국 시간): 환율 + 제품 가격·백화점·소식
     - cron: '37 7 * * 1-5'  # 평일 16:37 (한국 시간): 환율만
-  workflow_dispatch:
+  workflow_dispatch:         # 앱의 '지금 업데이트하기' 버튼, 또는 Actions 탭에서 직접 실행
     inputs:
       mode:
         description: 'update(전체) / fx(환율만) / undo(되돌리기)'
         type: choice
         options: [update, fx, undo]
         default: update
-  push:
+  push:                      # data.json 등을 직접 고치면 사이트에 다시 올림
     branches: [main]
 
 permissions:
@@ -79,7 +79,10 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           path: .
+          name: github-pages-${{ github.run_attempt }}
       - name: 사이트에 올리기
         id: deploy
         if: ${{ !cancelled() }}
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
