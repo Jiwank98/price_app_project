@@ -32,8 +32,34 @@ if (!(usd > 900 && usd < 2500 && jpy100 > 500 && jpy100 < 1500)) {
 }
 
 const data = JSON.parse(await readFile(FILE, 'utf8'));
+
+function mergeHist(a, b, overwrite) {
+  const m = new Map(a.map(h => [h.d, h]));
+  b.forEach(h => { if (h && h.d && +h.v > 0 && (overwrite || !m.has(h.d))) m.set(h.d, { d: h.d, v: Math.round(+h.v * 100) / 100 }); });
+  return [...m.values()].sort((x, y) => (x.d < y.d ? -1 : 1));
+}
+// 처음 한 번: 유럽중앙은행 기준 환율로 지난 120일을 채움 (영업일만)
+async function seedHistory() {
+  const end = new Date().toISOString().slice(0, 10), start = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+  for (const base of ['https://api.frankfurter.app', 'https://api.frankfurter.dev/v1']) {
+    try {
+      const r = await fetch(`${base}/${start}..${end}?from=JPY&to=KRW`);
+      if (!r.ok) continue;
+      const j = await r.json();
+      const out = Object.entries(j.rates || {}).map(([d, v]) => ({ d, v: v.KRW * 100 })).filter(h => h.v > 500 && h.v < 1500);
+      if (out.length) { console.log(`지난 환율 ${out.length}일치를 채웠어요`); return out; }
+    } catch (e) { /* 다음 주소 시도 */ }
+  }
+  console.log('지난 환율을 받지 못했어요 (오늘부터 쌓여요)');
+  return [];
+}
 const now = new Date();
 const kst = new Date(now.getTime() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
-data.market = { jpy100, usd, asOf: kst, source: q.source, updatedAt: now.toISOString() };
+// 날짜별 기록 (환율 추이 그래프용, 최근 180일)
+let history = Array.isArray(data.market && data.market.history) ? data.market.history : [];
+if (history.length < 20) history = mergeHist(history, await seedHistory());
+const day = kst.slice(0, 10);
+history = mergeHist(history, [{ d: day, v: jpy100 }], true).slice(-180);
+data.market = { jpy100, usd, asOf: kst, source: q.source, updatedAt: now.toISOString(), history };
 await writeFile(FILE, JSON.stringify(data, null, 1) + '\n');
 console.log(`100엔 ${jpy100}원, 1달러 ${usd}원 (${q.source}, ${kst} KST)`);
