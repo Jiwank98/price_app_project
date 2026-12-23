@@ -6,14 +6,14 @@
 //   node scripts/update-data.mjs undo     직전 업데이트 전으로 되돌리기
 // 필요한 값: 환경변수 ANTHROPIC_API_KEY (저장소 Settings → Secrets → Actions)
 import { readFile, writeFile, copyFile, access } from 'node:fs/promises';
-import { checkRule, checkStore, newsCandidates, STORE_SOURCES } from './sources.mjs';
+import { checkRule, checkStore, newsCandidates, STORE_SOURCES, CHECK_LOG } from './sources.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const DATA = new URL('data.json', ROOT);
 const PREV = new URL('data.prev.json', ROOT);
 const MODEL = process.env.MODEL || 'claude-sonnet-5-5';
 const MODEL_FAST = process.env.MODEL_FAST || 'claude-haiku-5-5';
-const MAX_SEARCHES = +process.env.MAX_SEARCHES || 12; // 주간 전체 점검의 검색 한도
+const MAX_SEARCHES = +process.env.MAX_SEARCHES || 6; // 주간 전체 점검의 검색 한도
 const FULL_DAYS = 7;
 // 100만 토큰당 달러 (입력, 출력). 2026년 12월 기준, 웹 검색은 1회 0.01달러
 const PRICE = { 'claude-sonnet-5-5': [2, 10], 'claude-haiku-5-5': [0.1, 0.5] };
@@ -54,10 +54,12 @@ async function main() {
     res.forEach(x => console.log('규정', x.key, x.value != null ? '일치' : x.found != null ? `다른 값 ${x.found}` : '못 읽음', x.url || ''));
     step({ rulesCheck: { verified: res.filter(x => x.value != null) } }, { rulesOnly: true });
     res.filter(x => x.found != null).forEach(x => { conflict[x.key] = x; changes.push(`확인 필요 · ${RULE_KEYS.find(([k]) => k === x.key)[1]}: 앱은 ${ruleVal(next.rules, x.key)}인데 공식 페이지에는 ${x.found}로 나와요`); });
+    next.auto.checks = CHECK_LOG.slice(); // 어느 공식 페이지가 읽혔는지 (문제 찾기용)
     next.auto.rulesByCode = res.filter(x => x.value != null).length;
   });
 
   // 2) 백화점: 공식 페이지의 수수료·쿠폰을 코드로 대조. 숫자가 다르거나 안 보이고, 페이지가 바뀐 경우에만 AI가 읽음
+  let storesOk = false;
   await attempt('백화점', async () => {
     let same = true, checked = [];
     for (const src of STORE_SOURCES) {
@@ -68,10 +70,11 @@ async function main() {
       if (match) { checked.push(src.url); next.auto.pages[src.url] = c.hash; continue; }
       same = false;
       if (next.auto.pages[src.url] === c.hash) continue; // 이미 AI가 읽은 내용
-      const r = await askClaude(buildStorePrompt(src, c.excerpt), { model: MODEL_FAST, searches: 0, maxTokens: 1000 });
+      const r = await askClaude(buildStorePrompt(src, c.excerpt), { model: MODEL_FAST, searches: 0, maxTokens: 4000, effort: 'low' });
       step({ storeUpdates: src.ids.map(id => ({ id, fee: src.fee ? r.fee : null, couponRate: r.couponRate, url: src.url })) }, { part: true });
       next.auto.pages[src.url] = c.hash;
     }
+    storesOk = checked.length === STORE_SOURCES.length;
     if (same && checked.length) step({ storesChecked: checked }, { part: true });
   });
 
@@ -84,7 +87,7 @@ async function main() {
     if (!feedsOk) throw new Error('뉴스 목록을 하나도 못 받음');
     let picks = [];
     if (c.items.length) {
-      const r = await askClaude(buildNewsPrompt(c.items), { model: MODEL_FAST, searches: 0, maxTokens: 2000 });
+      const r = await askClaude(buildNewsPrompt(c.items), { model: MODEL_FAST, searches: 0, maxTokens: 8000, effort: 'low' });
       picks = (Array.isArray(r.news) ? r.news : []).filter(x => c.items[+x.i]).slice(0, 4)
         .map(x => { const it = c.items[+x.i]; return { tag: x.tag, title: x.title, body: x.body, date: it.date, src: it.src, url: it.url }; }); // 날짜·출처·주소는 목록 값 그대로
     }
@@ -96,13 +99,8 @@ async function main() {
   // 4) 전체 점검: 주 1회 (뉴스 목록이 막힌 날엔 3일마다) 큰 모델이 웹 검색으로 제품 가격까지 확인
   if (mode === 'full' || daysAgo(next.auto.lastFull) >= (feedsOk ? FULL_DAYS : 3) - 0.2) {
     await attempt('전체 점검', async () => {
-      const r = await askClaude(buildPrompt(next));
-      // 방금 공식 페이지에서 코드로 확인한 규정은 검색 결과만으로 바꾸지 않고, 확인하라고만 알림
-      const rc = r.rulesCheck || {}, pending = new Set(missingRules(next).map(([k]) => k));
-      const clash = (Array.isArray(rc.changes) ? rc.changes : []).filter(x => x && !pending.has(x.key) && RULE_KEYS.some(([k]) => k === x.key) && +x.value !== +ruleVal(next.rules, x.key));
-      rc.changes = (Array.isArray(rc.changes) ? rc.changes : []).filter(x => x && pending.has(x.key));
-      rc.verified = (Array.isArray(rc.verified) ? rc.verified : []).filter(x => x && !conflict[x.key]);
-      clash.forEach(x => changes.push(`확인 필요 · ${RULE_KEYS.find(([k]) => k === x.key)[1]}: 공식 페이지는 ${ruleVal(next.rules, x.key)}인데 검색에서는 ${+x.value}로 나왔어요 (값은 그대로 뒀어요)`));
+      const r = await askClaude(buildPrompt(next, !storesOk), { searches: MAX_SEARCHES + (storesOk ? 0 : 2) });
+      delete r.rulesCheck; // 규정은 1)과 5)에서만 다룸
       step(r);
       next.auto.lastFull = RUN;
       notes = notes.concat((Array.isArray(r.summary) ? r.summary : []).slice(0, 5).map(x => String(x).slice(0, 140)));
@@ -139,36 +137,26 @@ async function main() {
   console.log('바뀐 점:\n- ' + next.lastUpdate.changes.join('\n- '));
 }
 
-function buildPrompt(d) {
+function buildPrompt(d, withStores) {
   const items = d.catalog.items;
   const cat = items.map((c, i) => `${i}|${c.b} ${c.n}|jp:${c.jp ?? '-'}(${c.jpAsOf || ''})|kr:${c.kr ?? '-'}(${c.krAsOf || ''})${c.jpOnly ? '|일본한정' : ''}`).join('\n');
   const stores = d.stores.stores.map(s => `${s.id}|${s.name}|수수료 ${s.fee}%|쿠폰 ${s.coupon && s.coupon.rate || 0}%`).join('\n');
   const news = (d.news.items || []).slice(0, 15).map(n => `${n.date} ${n.title}`).join('\n');
-  const R = d.rules || {}, S = R.simple || {};
-  const ck = R.checked || {};
-  const rules = RULE_KEYS.map(([k, label]) => `${k}|${label}|${ruleVal(R, k)}|마지막 확인 ${ck[k] ? ck[k].at : '없음'}`).join('\n');
   const since = new Date(Date.now() - 30 * 864e5 + 9 * 3600e3).toISOString().slice(0, 10);
   return `너는 일본·한국 명품 가격 비교 앱의 데이터를 갱신하는 도우미야. 오늘은 ${today()}(한국 시간)이야.
-web_search 도구로 아래 세 가지를 모두 확인해. 검색은 모두 합쳐 ${MAX_SEARCHES}번 이내로, 세 가지에 골고루 나눠 써.
+web_search 도구로 확인해. 검색은 모두 합쳐 ${MAX_SEARCHES + (withStores ? 2 : 0)}번 이내.
 
-A) 소식과 제품 가격 (검색 6~7번): ${since} 이후(최근 30일) 나온 기사 중 '이미 있는 소식'에 없는 것.
-   - 한국·일본 명품 가격 인상·인하: 아래 제품 목록의 브랜드(샤넬, 루이비통, 에르메스, 디올, 프라다, 불가리, 까르띠에, 반클리프 아펠, 티파니, 롤렉스 등)
-   - 한국어 검색 예: "명품 가격 인상 ${Number(today().slice(5, 7))}월", "불가리 가격 인상", "샤넬 가격 인상"
+A) 명품 가격 변동 (검색 ${MAX_SEARCHES}번): ${since} 이후(최근 30일)의 인상·인하 기사와, 아래 제품의 새 정가.
+   - 브랜드: 샤넬, 루이비통, 에르메스, 디올, 프라다, 불가리, 까르띠에, 반클리프 아펠, 티파니, 롤렉스 등 목록에 있는 것
+   - 한국어 검색 예: "명품 가격 인상 ${Number(today().slice(5, 7))}월", "불가리 가격 인상"
    - 일본어 검색 예: "シャネル 値上げ ${today().slice(0, 4)}年", "ブランド 価格改定 ${Number(today().slice(5, 7))}月"
    - 기사 발행일과 '연도'를 꼭 확인해. 작년 같은 달 기사를 올해 것으로 착각하지 마. 발행일이 확인되지 않으면 넣지 마.
-B) 백화점 (검색 2번): 삿포로 다이마루(大丸札幌)·미쓰코시(札幌三越)·마루이이마이(丸井今井)의 외국인 쿠폰, 면세(리펀드) 수수료 변경.
-   - 일본어 검색 예: "大丸札幌 免税 手数料", "札幌三越 海外 クーポン", "丸井今井 免税 還付"
-C) 면세·관세 규정 (검색 2~3번): 아래 규정 값이 지금도 맞는지 키마다 근거를 찾아. '마지막 확인'이 오래된 키부터.
-   - 한국: 관세청(customs.go.kr) '여행자 휴대품 면세 한도', '자진신고 감면', '간이세율'
-   - 일본: 관광청·국세청(nta.go.jp) '輸出物品販売場制度 リファンド方式', '免税 5,000円'
-
-현재 앱 데이터
-백화점(id|이름|수수료|쿠폰):
+${withStores ? `B) 백화점 (검색 2번): 삿포로 다이마루(大丸札幌)·미쓰코시(札幌三越)·마루이이마이(丸井今井)의 외국인 쿠폰, 면세(리펀드) 수수료 변경.
+현재 값(id|이름|수수료|쿠폰):
 ${stores}
+` : ''}
 이미 있는 소식(중복 금지):
 ${news || '없음'}
-면세·관세 규정(키|뜻|현재 값|마지막 확인):
-${rules}
 제품(번호|이름|일본가 엔, 세금 포함(기준)|국내가 원(기준)):
 ${cat}
 
@@ -176,8 +164,6 @@ ${cat}
 - 검색 결과에서 직접 확인된 숫자·사실만 써. 추정하거나 계산해서 만든 값은 절대 넣지 마.
 - 모든 항목에 근거가 된 페이지 주소(url)를 넣어. 주소가 없는 항목은 버려져.
 - 소식에서 위 제품의 새 정가(모델·소재·사이즈가 정확히 같은 것)가 나오면 catalogUpdates에도 넣어. 일본가는 세금 포함 엔화, 국내가는 원화.
-- rulesCheck.verified: 공식 자료나 주요 언론에서 현재 값과 같다고 확인한 키만, 키마다 근거 url과 함께.
-- rulesCheck.changes: 값이 바뀌었다고 확인된 키만, 위 키 이름 그대로.
 - storesChecked: 백화점 공식 페이지를 직접 확인했으면 그 주소들.
 - 해당 없는 칸은 빈 배열로 둬. 모든 글은 한국어, body는 한두 문장.
 
@@ -186,7 +172,6 @@ JSON만 출력해:
 "catalogUpdates":[{"index":0,"jp":null,"jpAsOf":"YYYY.MM","kr":null,"krAsOf":"YYYY.MM","url":"https://..."}],
 "storeUpdates":[{"id":"daimaru","fee":null,"couponRate":null,"note":"바뀐 내용","url":"https://..."}],
 "storesChecked":["https://..."],
-"rulesCheck":{"verified":[{"key":"allowanceUsd","value":800,"url":"https://..."}],"changes":[{"key":"jpMinYen","value":5000,"note":"바뀐 내용","url":"https://..."}]},
 "summary":["바뀐 점이나 확인한 점 한 줄"]}`;
 }
 
@@ -213,13 +198,13 @@ ${items.map((x, i) => `${i}|${x.date}|${x.src}|${x.title.slice(0, 160)}`).join('
 JSON만 출력해: {"news":[{"i":0,"tag":"브랜드나 주제","title":"제목","body":"내용"}]}`;
 }
 
-async function askClaude(prompt, { model = MODEL, searches: maxSearches = MAX_SEARCHES, maxTokens = 8000 } = {}) {
+async function askClaude(prompt, { model = MODEL, searches: maxSearches = MAX_SEARCHES, maxTokens = 16000, effort } = {}) {
   let messages = [{ role: 'user', content: prompt }], last = null, searches = 0, inTok = 0, outTok = 0;
   for (let turn = 0; turn < 6; turn++) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model, max_tokens: maxTokens, messages, ...(maxSearches ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: maxSearches }] } : {}) })
+      body: JSON.stringify({ model, max_tokens: maxTokens, messages, ...(effort ? { output_config: { effort } } : {}), ...(maxSearches ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: maxSearches }] } : {}) })
     });
     if (!r.ok) throw new Error('Claude API 오류 ' + r.status + ' ' + (await r.text()).slice(0, 500));
     last = await r.json();
@@ -232,6 +217,7 @@ async function askClaude(prompt, { model = MODEL, searches: maxSearches = MAX_SE
   const pr = PRICE[model];
   USAGE.push({ model, in: inTok, out: outTok, searches, usd: pr ? (inTok * pr[0] + outTok * pr[1]) / 1e6 + searches * 0.01 : null });
   console.log(`사용량 (${model}): 입력 ${inTok} 토큰, 출력 ${outTok} 토큰, 웹 검색 ${searches}회`);
+  if (last.stop_reason === 'max_tokens') throw new Error(`답변이 ${maxTokens} 토큰에서 잘렸어요`); // 생각하는 토큰도 한도에 포함됨
   const text = (last.content || []).filter(b => b.type === 'text').map(b => b.text).join('').replace(/```(?:json)?/g, '');
   const i = text.indexOf('{'), j = text.lastIndexOf('}');
   try { return JSON.parse(text.slice(i, j + 1)); }

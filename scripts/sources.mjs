@@ -20,7 +20,7 @@ const squash = t => t.replace(/[\s,]/g, '');
 
 const cache = new Map();
 export async function page(url) {
-  if (!cache.has(url)) cache.set(url, get(url).then(htmlText).then(t => { if (t.length < 200) throw new Error('내용 없음'); return { ok: true, text: t }; }).catch(e => ({ ok: false, err: e.message })));
+  if (!cache.has(url)) cache.set(url, get(url).then(htmlText).then(t => { if (t.length < 200) throw new Error('내용 없음'); return { ok: true, text: t }; }).catch(e => ({ ok: false, err: String(e.cause && e.cause.code || e.message).slice(0, 80) })));
   return cache.get(url);
 }
 
@@ -42,12 +42,19 @@ export const RULE_SOURCES = {
   'simple.other': [[EASY_RATE, `그외물품에대해서는${n}%의간이세율`]],
   'simple.cloth': [[EASY_RATE, `신발류:?${n}%`]]
 };
+const RULE_NEAR = { allowanceUsd: /800/, reliefRate: /30\s*%/, reliefCap: /20\s*만/, vatRate: /합한 금액/, jpTaxRate: /標準税率/, jpMinYen: /5,?000\s*円/, 'simple.other': /15\s*%/, 'simple.cloth': /18\s*%/ };
 // 결과: {key, value, url} 확인됨 / {key, found, url} 값이 다름 / {key} 못 읽음
+export const CHECK_LOG = [];
 export async function checkRule(key, current) {
   for (const [url, re, mul = 1, how] of RULE_SOURCES[key] || []) {
-    const p = await page(url); if (!p.ok) continue;
+    const p = await page(url), host = new URL(url).host;
+    if (!p.ok) { CHECK_LOG.push(`${key}|${host}|${p.err}`); continue; }
     const vals = [...squash(p.text).matchAll(new RegExp(re, 'g'))].map(m => +m[1] * mul);
-    if (!vals.length) continue;
+    if (!vals.length) {
+      const at = p.text.search(RULE_NEAR[key] || /./);
+      CHECK_LOG.push(`${key}|${host}|문장 못 찾음(${p.text.length}자)|${at < 0 ? '' : p.text.slice(Math.max(0, at - 60), at + 120)}`); continue;
+    }
+    CHECK_LOG.push(`${key}|${host}|읽음 ${vals.slice(0, 3).join(',')}`);
     if (how === 'any' ? vals.includes(+current) : vals[0] === +current) return { key, value: +current, url };
     if (how !== 'any') return { key, found: vals[0], url };
   }
