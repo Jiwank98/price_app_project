@@ -563,7 +563,7 @@ const RULES_DEFAULT = {
   jpTaxRate:10, jpMinYen:5000, refundStart:'2026-11-01',
   subs:{jewel:{duty:8,ex:5000000},acc:{duty:8,ex:0},bag:{duty:8,ex:2000000},watch:{duty:8,ex:2000000},
         slg:{duty:8,ex:0},cloth:{duty:13,ex:0},shoes:{duty:13,ex:0},fur:{duty:13,ex:5000000}},
-  simple:{single:20, singleMaxUsd:1000, maxItemKRW:10000000, jewel:{base:721200,th:4808000,rate:45}, lux:{base:288450,th:1923000,rate:45},
+  simple:{maxItemKRW:10000000, jewel:{base:721200,th:4808000,rate:45}, lux:{base:288450,th:1923000,rate:45},
     rates:{jewel:15,acc:15,bag:15,watch:15,slg:15,cloth:18,shoes:18,fur:19}}
 };
 const CUSTOMS_URL='https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do';
@@ -702,8 +702,8 @@ function compute(items){
     const furEx = x.it.sub==='fur' && x.sr.ex && x.cv>x.sr.ex;
     if(useSimple && V<=S.maxItemKRW && !furEx){
       x.simple=true; const k=x.it.sub;
-      if(taxableUsd<=S.singleMaxUsd){ x.simpleTax=V*S.single/100; x.formula=`단일 간이세율 ${S.single}%`; }
-      else if(k==='jewel' && V>S.jewel.th){ x.simpleTax=S.jewel.base+(V-S.jewel.th)*S.jewel.rate/100; x.formula=`${S.jewel.base.toLocaleString('ko-KR')}원 + ${S.jewel.th.toLocaleString('ko-KR')}원 초과분의 ${S.jewel.rate}%`; }
+      // 1,000달러 이하 단일세율(20%)은 2023년 2월 폐지 → 항상 품목별 간이세율
+      if(k==='jewel' && V>S.jewel.th){ x.simpleTax=S.jewel.base+(V-S.jewel.th)*S.jewel.rate/100; x.formula=`${S.jewel.base.toLocaleString('ko-KR')}원 + ${S.jewel.th.toLocaleString('ko-KR')}원 초과분의 ${S.jewel.rate}%`; }
       else if((k==='bag'||k==='watch') && V>S.lux.th){ x.simpleTax=S.lux.base+(V-S.lux.th)*S.lux.rate/100; x.formula=`${S.lux.base.toLocaleString('ko-KR')}원 + ${S.lux.th.toLocaleString('ko-KR')}원 초과분의 ${S.lux.rate}%`; }
       else { const rr=(S.rates&&S.rates[k])||15; x.simpleTax=V*rr/100; x.formula=`간이세율 ${rr}%`; }
       return;
@@ -1073,7 +1073,7 @@ function renderDataStatus(){
   const el=$('dataCard'); if(!el) return;
   const rows=[
     ['환율',market.asOf||market.updatedAt,2],
-    ['면세·관세 규정',rules.reviewedAt,30,(()=>{ const m=Array.isArray(rules.missing)?rules.missing:null; if(!m||!m.length) return ''; const L={allowanceUsd:'면세 한도',reliefRate:'자진신고 감면율',reliefCap:'감면 한도',vatRate:'부가세율',jpTaxRate:'일본 소비세율',jpMinYen:'일본 면세 최소액','simple.single':'단일 간이세율','simple.singleMaxUsd':'단일세율 한도'}; return `최근 업데이트에서 8개 중 ${8-m.length}개만 확인 · 미확인: ${m.map(k=>L[k]||k).join(', ')}`; })()],
+    ['면세·관세 규정',rules.reviewedAt,30,(()=>{ const m=Array.isArray(rules.missing)?rules.missing:null; if(!m||!m.length) return ''; const L={allowanceUsd:'면세 한도',reliefRate:'자진신고 감면율',reliefCap:'감면 한도',vatRate:'부가세율',jpTaxRate:'일본 소비세율',jpMinYen:'일본 면세 최소액','simple.other':'간이세율(가방·보석 등)','simple.cloth':'간이세율(의류·신발)'}; return `최근 업데이트에서 8개 중 ${8-m.length}개만 확인 · 미확인: ${m.map(k=>L[k]||k).join(', ')}`; })()],
     ['대표 제품 가격',catalog.updatedAt,99999,'가격 변동 기사가 나온 제품만 갱신해요. 구매 전 매장 가격을 확인하세요.'],
     ['백화점 할인·면세',storeData.updatedAt,30],
     ['최근 소식',newsData.updatedAt,7]
