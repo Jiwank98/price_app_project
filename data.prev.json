@@ -476,9 +476,9 @@
  "market": {
   "jpy100": 827.47,
   "usd": 1337.54,
-  "asOf": "2026-12-23 15:55",
+  "asOf": "2026-12-23 16:09",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-23T06:55:45.545Z",
+  "updatedAt": "2026-12-23T07:09:27.050Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -1089,33 +1089,33 @@
   "checked": {
    "allowanceUsd": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:33:08.215Z",
-    "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&cntntsId=829"
+    "run": "2026-12-23T06:55:45.639Z",
+    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "reliefRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:33:08.215Z",
-    "url": "https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do"
+    "run": "2026-12-23T06:55:45.639Z",
+    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "reliefCap": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:33:08.215Z",
-    "url": "https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do"
+    "run": "2026-12-23T06:55:45.639Z",
+    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "jpTaxRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:33:08.215Z",
+    "run": "2026-12-23T06:55:45.639Z",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
    },
    "jpMinYen": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:33:08.215Z",
+    "run": "2026-12-23T06:55:45.639Z",
     "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
    },
    "vatRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:33:08.215Z",
-    "url": "https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=276117&joNo=0030&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR"
+    "run": "2026-12-23T06:55:45.639Z",
+    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.single": {
     "at": "2026-12-22",
@@ -1124,13 +1124,13 @@
    },
    "simple.cloth": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:33:08.215Z",
-    "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12714&cntntsId=6920"
+    "run": "2026-12-23T06:55:45.639Z",
+    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.other": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:33:08.215Z",
-    "url": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=715&ccfNo=3&cciNo=1&cnpClsNo=2"
+    "run": "2026-12-23T06:55:45.639Z",
+    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    }
   },
   "missing": []
@@ -1225,32 +1225,16 @@
   "updatedAt": "2026-12-23"
  },
  "lastUpdate": {
-  "at": "2026-12-23T06:34:01.750Z",
+  "at": "2026-12-23T06:55:50.911Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
    "백화점 공식 페이지 확인: 바뀐 점 없음",
-   "새 소식 3개: 롤렉스 'GMT마스터II' 등 최대 8% 가격 인상, 금값 급등 영향 / 74년 만의 개혁으로 면세가 '나중에 환급' 방식으로 바뀜 / 도쿄 우에노 오카치마치 타케야, 새 면세 제도 리펀드 방식 대응",
    "면세·관세 규정 8개를 모두 확인해 규정 확인일을 오늘로 바꿨어요"
   ],
   "summary": [],
-  "usage": [
-   {
-    "model": "claude-haiku-5-5",
-    "in": 1273,
-    "out": 1561,
-    "searches": 0,
-    "usd": 0.0009078
-   },
-   {
-    "model": "claude-haiku-5-5",
-    "in": 79087,
-    "out": 2221,
-    "searches": 4,
-    "usd": 0.0490192
-   }
-  ],
-  "costUsd": 0.0499
+  "usage": [],
+  "costUsd": 0
  },
  "auto": {
   "seen": [
@@ -1274,23 +1258,17 @@
    "https://www.maruiimai.mistore.jp/common/event_calendar/inbound_top.html": "2b6baf288b7f9e56"
   },
   "ruleFail": {},
-  "rulesByCode": 2,
+  "rulesByCode": 8,
   "lastFull": "2026-12-23T05:31:52.125Z",
   "checks": [
    "jpTaxRate|www.nta.go.jp|읽음 10,10",
-   "jpMinYen|www.mlit.go.jp|읽음 5000",
-   "allowanceUsd|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "vatRate|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "simple.other|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "simple.cloth|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "reliefRate|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "reliefCap|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "allowanceUsd|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "reliefRate|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "reliefCap|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "allowanceUsd|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "reliefRate|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
-   "reliefCap|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT"
+   "reliefRate|www.easylaw.go.kr|읽음 30",
+   "reliefCap|www.easylaw.go.kr|읽음 200000",
+   "allowanceUsd|www.easylaw.go.kr|읽음 800",
+   "vatRate|www.easylaw.go.kr|읽음 10",
+   "simple.other|www.easylaw.go.kr|읽음 15",
+   "simple.cloth|www.easylaw.go.kr|읽음 18",
+   "jpMinYen|www.mlit.go.jp|읽음 5000"
   ]
  }
 }
