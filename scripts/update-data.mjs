@@ -10,6 +10,7 @@ const PREV = new URL('data.prev.json', ROOT);
 const MODEL = process.env.MODEL || 'claude-sonnet-5-5';
 const MAX_SEARCHES = +process.env.MAX_SEARCHES || 20;
 const mode = process.argv[2] || 'update';
+const USAGE = []; // 호출별 토큰 사용량 (data.json의 lastUpdate.usage에 남김)
 const RUN = new Date().toISOString(); // 이번 업데이트 실행 표시
 
 const kstNow = () => new Date(Date.now() + 9 * 3600e3);
@@ -54,7 +55,8 @@ async function main() {
   next.lastUpdate = {
     at: new Date().toISOString(), mode: 'update', model: MODEL,
     changes: changes.length ? changes : ['새로 확인된 변경 사항이 없어요'],
-    summary: notes
+    summary: notes,
+    usage: USAGE
   };
   await writeFile(DATA, JSON.stringify(next, null, 1) + '\n');
   console.log('바뀐 점:\n- ' + next.lastUpdate.changes.join('\n- '));
@@ -67,7 +69,7 @@ function buildPrompt(d) {
   const news = (d.news.items || []).slice(0, 15).map(n => `${n.date} ${n.title}`).join('\n');
   const R = d.rules || {}, S = R.simple || {};
   const ck = R.checked || {};
-  const rules = RULE_KEYS.map(([k, label]) => `${k}|${label}|${k.startsWith('simple.') ? S[k.slice(7)] : R[k]}|마지막 확인 ${ck[k] ? ck[k].at : '없음'}`).join('\n');
+  const rules = RULE_KEYS.map(([k, label]) => `${k}|${label}|${ruleVal(R, k)}|마지막 확인 ${ck[k] ? ck[k].at : '없음'}`).join('\n');
   const since = new Date(Date.now() - 30 * 864e5 + 9 * 3600e3).toISOString().slice(0, 10);
   return `너는 일본·한국 명품 가격 비교 앱의 데이터를 갱신하는 도우미야. 오늘은 ${today()}(한국 시간)이야.
 web_search 도구로 아래 세 가지를 모두 확인해. 검색은 모두 합쳐 ${MAX_SEARCHES}번 이내로, 세 가지에 골고루 나눠 써.
@@ -127,6 +129,7 @@ async function askClaude(prompt, maxSearches = MAX_SEARCHES) {
     if (last.stop_reason !== 'pause_turn') break;
     messages = [...messages, { role: 'assistant', content: last.content }];
   }
+  USAGE.push({ in: inTok, out: outTok, searches });
   console.log(`사용량: 입력 ${inTok} 토큰, 출력 ${outTok} 토큰, 웹 검색 ${searches}회`);
   const text = (last.content || []).filter(b => b.type === 'text').map(b => b.text).join('').replace(/```(?:json)?/g, '');
   const i = text.indexOf('{'), j = text.lastIndexOf('}');
@@ -143,8 +146,8 @@ const RULE_HINTS = {
   vatRate: '부가가치세법 제30조 세율(law.go.kr), 국세청',
   jpTaxRate: '일본 국세청(nta.go.jp) 消費税 標準税率',
   jpMinYen: '일본 관광청·국세청 輸出物品販売場 免税 購入金額 5,000円 以上',
-  'simple.single': '관세청 여행자 휴대품 간이세율, 단일 간이세율, 관세법 시행령 별표 간이세율',
-  'simple.singleMaxUsd': '관세청 여행자 휴대품 단일 간이세율 적용 한도(과세가격 합계 미화 달러)'
+  'simple.other': '관세법 시행령 별표2 간이세율 제4호(제1~3호에 해당하지 않는 물품), easylaw.go.kr·law.go.kr',
+  'simple.cloth': '관세법 시행령 별표2 간이세율 제3호(의류·직물제품·신발류), easylaw.go.kr·law.go.kr'
 };
 function missingRules(d) {
   const c = (d.rules && d.rules.checked) || {};
@@ -152,7 +155,7 @@ function missingRules(d) {
 }
 function buildRulesPrompt(d, missing) {
   const R = d.rules || {}, S = R.simple || {};
-  const list = missing.map(([k, label]) => `${k}|${label}|현재 값 ${k.startsWith('simple.') ? S[k.slice(7)] : R[k]}|찾아볼 곳: ${RULE_HINTS[k] || ''}`).join('\n');
+  const list = missing.map(([k, label]) => `${k}|${label}|현재 값 ${ruleVal(R, k)}|찾아볼 곳: ${RULE_HINTS[k] || ''}`).join('\n');
   return `오늘은 ${today()}(한국 시간)이야. 일본·한국 명품 가격 비교 앱의 '면세·관세 규정' 값 중 아래 항목이 지금도 맞는지 web_search로 확인해.
 검색은 ${RULE_SEARCHES}번 이내. 한국 항목은 관세청(customs.go.kr)·국가법령정보센터(law.go.kr)·국세청, 일본 항목은 국세청(nta.go.jp)·관광청 같은 공식 자료를 우선으로, 없으면 주요 언론 기사를 써.
 
@@ -175,9 +178,21 @@ const RULE_KEYS = [
   ['vatRate', '한국 부가세율(%)'],
   ['jpTaxRate', '일본 소비세율(%)'],
   ['jpMinYen', '일본 외국인 면세 최소 구매액(엔, 세전)'],
-  ['simple.single', '간이세율 단일세율(%)'],
-  ['simple.singleMaxUsd', '단일세율 적용 한도(미화 달러)']
+  ['simple.other', '간이세율: 가방·지갑·시계·보석 등 그 외 물품(%)'],
+  ['simple.cloth', '간이세율: 의류·신발(%)']
 ];
+// 간이세율은 여러 품목이 한 세율을 같이 써요 (1,000달러 이하 단일세율 20%는 2023년 2월 폐지)
+const RATE_GROUPS = { 'simple.other': ['bag', 'slg', 'watch', 'jewel', 'acc'], 'simple.cloth': ['cloth', 'shoes'] };
+function ruleVal(R, k) {
+  const g = RATE_GROUPS[k];
+  return g ? (((R.simple || {}).rates) || {})[g[0]] : R[k];
+}
+function setRule(R, k, v) {
+  const g = RATE_GROUPS[k];
+  if (!g) { R[k] = v; return; }
+  R.simple = R.simple || {}; R.simple.rates = R.simple.rates || {};
+  g.forEach(sub => { R.simple.rates[sub] = v; });
+}
 const yen = v => '¥' + Math.round(v).toLocaleString('ko-KR');
 const won = v => Math.round(v).toLocaleString('ko-KR') + '원';
 
@@ -186,21 +201,19 @@ function applyRules(next, r, changes, td) {
   const rc = r.rulesCheck && typeof r.rulesCheck === 'object' ? r.rulesCheck : null;
   if (rc && next.rules) {
     const R = next.rules, checked = R.checked = R.checked || {};
-    const slot = k => k.startsWith('simple.') ? [(R.simple = R.simple || {}), k.slice(7)] : [R, k];
     const ok = [];
     (Array.isArray(rc.verified) ? rc.verified : []).forEach(u => {
       const def = RULE_KEYS.find(([k]) => k === u.key); if (!def || !isUrl(u.url)) return;
-      const [host, key] = slot(u.key);
-      if (+u.value !== +host[key]) return; // 현재 값과 같을 때만 '확인'
+      if (+u.value !== +ruleVal(R, u.key)) return; // 현재 값과 같을 때만 '확인'
       checked[u.key] = { at: td, run: RUN, url: String(u.url).slice(0, 400) }; ok.push(def[1]);
     });
     (Array.isArray(rc.changes) ? rc.changes : []).forEach(u => {
       const def = RULE_KEYS.find(([k]) => k === u.key); if (!def || !isUrl(u.url)) return;
       const v = +u.value; if (!(v > 0)) return;
-      const [host, key] = slot(u.key); const old = +host[key];
+      const old = +ruleVal(R, u.key);
       if (old > 0 && (v === old || v / old < 0.5 || v / old > 2)) return;
-      changes.push(`규정 변경 · ${def[1]}: ${host[key] ?? '-'} → ${v}`);
-      host[key] = v; checked[u.key] = { at: td, run: RUN, url: String(u.url).slice(0, 400) };
+      changes.push(`규정 변경 · ${def[1]}: ${old || '-'} → ${v}`);
+      setRule(R, u.key, v); checked[u.key] = { at: td, run: RUN, url: String(u.url).slice(0, 400) };
     });
     if (ok.length) changes.push(`면세·관세 규정 ${ok.length}개 확인: ${ok.join(', ')}`);
     // 이번 업데이트에서 8개 모두 확인됐을 때만 규정 확인일을 오늘로
