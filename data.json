@@ -476,9 +476,9 @@
  "market": {
   "jpy100": 827.47,
   "usd": 1337.54,
-  "asOf": "2026-12-23 14:31",
+  "asOf": "2026-12-23 15:33",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-23T05:31:52.036Z",
+  "updatedAt": "2026-12-23T06:33:08.092Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -854,6 +854,30 @@
   "updatedAt": "2026-12-23",
   "items": [
    {
+    "date": "2026-12-21",
+    "tag": "롤렉스",
+    "title": "롤렉스 'GMT마스터II' 등 최대 8% 가격 인상, 금값 급등 영향",
+    "body": "롤렉스가 GMT마스터II 등 일부 모델을 최대 8% 인상한다는 소식이며, 금 가격 고공행진이 배경으로 언급됐다.",
+    "src": "TBS NEWS DIG",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOTdMV3JQWU1qNmR4eV9sblZXdFkyYm5Zb0FjbTAxd29sTm9mU2hBNFpxV1prUWtvYnY4cS1kUm1WcG91MVQ0UHJYOF8xWHprY1pYYVlnd2FHS19CX3FBd2tOdUczTXltQlZvNW0tSTJvOEMwel9GNUlkU19vM3dCOVFhMExycFU?oc=5"
+   },
+   {
+    "date": "2026-12-09",
+    "tag": "면세 제도",
+    "title": "74년 만의 개혁으로 면세가 '나중에 환급' 방식으로 바뀜",
+    "body": "외국인 관광객의 면세가 구매 시점이 아닌 나중에 환급받는 방식으로 바뀌었다는 내용이다.",
+    "src": "Forbes JAPAN",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE13MDVqVmlkelNqTS1UWUdkUWVsOTJTM3ItNHJYcXZrMDh4TVNMNHpoYTNzaTY0TTNtTnNOeVZvZC1Wa2xabmg5dXUtV2NMR0dtUFQweEFPUXJEZw?oc=5"
+   },
+   {
+    "date": "2026-12-10",
+    "tag": "면세 매장",
+    "title": "도쿄 우에노 오카치마치 타케야, 새 면세 제도 리펀드 방식 대응",
+    "body": "매장이 리펀드 방식에 대응해 면세 수수료를 0엔으로 하고 소비세 상당액을 100% 환급한다고 밝혔다.",
+    "src": "PR TIMES",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE92N2lpV3RYQ3lLV0FiMzlYSzNuYi1LNnQ3MFVLWUI0NnVseE5HMFh0TTQ5Q0Z4Xy01dWhWb3hPT0FpT3QzWm5ITWRoOGh5XzFwTTVnd0RxOExPeHRwZkNGOWt1cnRTTTBsdFE?oc=5"
+   },
+   {
     "date": "2026-12-17",
     "tag": "일본 면세",
     "title": "리퍼드 방식 시행 후 방일객 쇼핑 줄이는 움직임… 카드 환급 수수료는 상품가 1.5%가 표준",
@@ -1065,32 +1089,32 @@
   "checked": {
    "allowanceUsd": {
     "at": "2026-12-23",
-    "run": "2026-12-23T05:31:52.125Z",
+    "run": "2026-12-23T06:33:08.215Z",
     "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&cntntsId=829"
    },
    "reliefRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T05:31:52.125Z",
-    "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&cntntsId=829"
+    "run": "2026-12-23T06:33:08.215Z",
+    "url": "https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do"
    },
    "reliefCap": {
     "at": "2026-12-23",
-    "run": "2026-12-23T05:31:52.125Z",
-    "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12546&cntntsId=6689"
+    "run": "2026-12-23T06:33:08.215Z",
+    "url": "https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do"
    },
    "jpTaxRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T05:31:52.125Z",
+    "run": "2026-12-23T06:33:08.215Z",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
    },
    "jpMinYen": {
     "at": "2026-12-23",
-    "run": "2026-12-23T05:31:52.125Z",
-    "url": "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/pdf/0026006-152_01.pdf"
+    "run": "2026-12-23T06:33:08.215Z",
+    "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
    },
    "vatRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T05:31:52.125Z",
+    "run": "2026-12-23T06:33:08.215Z",
     "url": "https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=276117&joNo=0030&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR"
    },
    "simple.single": {
@@ -1100,13 +1124,13 @@
    },
    "simple.cloth": {
     "at": "2026-12-23",
-    "run": "2026-12-23T05:31:52.125Z",
+    "run": "2026-12-23T06:33:08.215Z",
     "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12714&cntntsId=6920"
    },
    "simple.other": {
     "at": "2026-12-23",
-    "run": "2026-12-23T05:31:52.125Z",
-    "url": "https://easylaw.go.kr/CSP/OnhunqueansInfoRetrieve.laf?onhunqnaAstSeq=87&onhunqueSeq=3746"
+    "run": "2026-12-23T06:33:08.215Z",
+    "url": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=715&ccfNo=3&cciNo=1&cnpClsNo=2"
    }
   },
   "missing": []
@@ -1201,54 +1225,72 @@
   "updatedAt": "2026-12-23"
  },
  "lastUpdate": {
-  "at": "2026-12-23T05:33:26.458Z",
+  "at": "2026-12-23T06:34:01.750Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
    "백화점 공식 페이지 확인: 바뀐 점 없음",
+   "새 소식 3개: 롤렉스 'GMT마스터II' 등 최대 8% 가격 인상, 금값 급등 영향 / 74년 만의 개혁으로 면세가 '나중에 환급' 방식으로 바뀜 / 도쿄 우에노 오카치마치 타케야, 새 면세 제도 리펀드 방식 대응",
    "면세·관세 규정 8개를 모두 확인해 규정 확인일을 오늘로 바꿨어요"
   ],
-  "summary": [
-   "소식: 이번에는 확인하지 못했어요",
-   "2026-11-23 이후 발행된 것으로 확인된 새 가격 인상·인하 기사는 찾지 못했습니다. 검색에 걸린 12월 기사는 대부분 2025년 12월 것이라 넣지 않았습니다.",
-   "샤넬 CHANEL 25 일본 가격 인상(2026-09-19)은 30일 범위 밖이라 뺐습니다. 이 인상은 제품 목록에 있는 모델이 아닙니다.",
-   "제품 목록의 일본가·국내가 새 정가는 확인된 것이 없어 catalogUpdates는 비웠습니다.",
-   "다이마루 삿포로: 외부 사이트 두 곳은 11/1부터 리퍼드 방식이고 수수료가 최대 2.3%라고 합니다. 다이마루 공식 페이지 검색 결과에는 발행일 없이 1.55%로 적혀 있어 서로 어긋납니다. 공식 페이지를 직접 열어 보지 못해 앱 값 2.3%는 바꾸",
-   "마루이이마이·미쓰코시: 외국인 5% 쿠폰은 지금도 있는 것으로 확인됐습니다(대부분 uu-hokkaido.jp, 7일 전). 두 곳의 수수료 1.55%는 근거를 찾지 못해 바꾸지 않았습니다."
-  ],
+  "summary": [],
   "usage": [
    {
     "model": "claude-haiku-5-5",
     "in": 1273,
-    "out": 2000,
+    "out": 1561,
     "searches": 0,
-    "usd": 0.0011273
-   },
-   {
-    "model": "claude-sonnet-5-5",
-    "in": 252964,
-    "out": 3981,
-    "searches": 12,
-    "usd": 0.6657379999999999
+    "usd": 0.0009078
    },
    {
     "model": "claude-haiku-5-5",
-    "in": 61690,
-    "out": 1158,
-    "searches": 3,
-    "usd": 0.036747999999999996
+    "in": 79087,
+    "out": 2221,
+    "searches": 4,
+    "usd": 0.0490192
    }
   ],
-  "costUsd": 0.7036
+  "costUsd": 0.0499
  },
  "auto": {
-  "seen": [],
+  "seen": [
+   "99b893852cf5ee75",
+   "793b5674a79efaad",
+   "44f778de26875e74",
+   "b1a43ea9aeb7250c",
+   "d8e0bcbdf4519d66",
+   "aeb4d0cc052408cb",
+   "68d7e50c4b12c6e7",
+   "f4e660e3985d60e2",
+   "b54f979660735023",
+   "56a961ab020cec08",
+   "df12040329029c4b",
+   "8b724962bdaec07a",
+   "f4911e966b5507ad",
+   "bb8a0842480ae0cf"
+  ],
   "pages": {
    "https://dmdepart.jp/flnews/e/services": "63c4f3c492eecb31",
    "https://www.maruiimai.mistore.jp/common/event_calendar/inbound_top.html": "2b6baf288b7f9e56"
   },
   "ruleFail": {},
   "rulesByCode": 2,
-  "lastFull": "2026-12-23T05:31:52.125Z"
+  "lastFull": "2026-12-23T05:31:52.125Z",
+  "checks": [
+   "jpTaxRate|www.nta.go.jp|읽음 10,10",
+   "jpMinYen|www.mlit.go.jp|읽음 5000",
+   "allowanceUsd|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "vatRate|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "simple.other|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "simple.cloth|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefRate|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefCap|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "allowanceUsd|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefRate|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefCap|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "allowanceUsd|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefRate|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefCap|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT"
+  ]
  }
 }

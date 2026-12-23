@@ -476,9 +476,9 @@
  "market": {
   "jpy100": 827.47,
   "usd": 1337.54,
-  "asOf": "2026-12-23 14:31",
+  "asOf": "2026-12-23 15:33",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-23T05:31:52.036Z",
+  "updatedAt": "2026-12-23T06:33:08.092Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -1001,7 +1001,7 @@
   "refundStart": "2026-11-01",
   "reliefCap": 200000,
   "reliefRate": 30,
-  "reviewedAt": "2026-10-28",
+  "reviewedAt": "2026-12-23",
   "simple": {
    "jewel": {
     "base": 721200,
@@ -1065,44 +1065,51 @@
   "checked": {
    "allowanceUsd": {
     "at": "2026-12-23",
-    "run": "2026-12-23T03:40:35.281Z",
+    "run": "2026-12-23T05:31:52.125Z",
     "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&cntntsId=829"
    },
    "reliefRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T03:40:35.281Z",
-    "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12546&cntntsId=6689"
+    "run": "2026-12-23T05:31:52.125Z",
+    "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&cntntsId=829"
    },
    "reliefCap": {
     "at": "2026-12-23",
-    "run": "2026-12-23T03:40:35.281Z",
+    "run": "2026-12-23T05:31:52.125Z",
     "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12546&cntntsId=6689"
    },
    "jpTaxRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T03:40:35.281Z",
-    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6101.htm"
+    "run": "2026-12-23T05:31:52.125Z",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
    },
    "jpMinYen": {
     "at": "2026-12-23",
-    "run": "2026-12-23T03:40:35.281Z",
-    "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
+    "run": "2026-12-23T05:31:52.125Z",
+    "url": "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/pdf/0026006-152_01.pdf"
    },
    "vatRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T03:40:35.281Z",
+    "run": "2026-12-23T05:31:52.125Z",
     "url": "https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=276117&joNo=0030&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR"
    },
    "simple.single": {
     "at": "2026-12-22",
     "run": "2026-12-22T04:18:44.879Z",
     "url": "https://unipass.customs.go.kr/csp/myc/custsppt/cmmn/NtarBrkdMtCtr/openMYC0605014Q.do?ntarId=202302272114"
+   },
+   "simple.cloth": {
+    "at": "2026-12-23",
+    "run": "2026-12-23T05:31:52.125Z",
+    "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12714&cntntsId=6920"
+   },
+   "simple.other": {
+    "at": "2026-12-23",
+    "run": "2026-12-23T05:31:52.125Z",
+    "url": "https://easylaw.go.kr/CSP/OnhunqueansInfoRetrieve.laf?onhunqnaAstSeq=87&onhunqueSeq=3746"
    }
   },
-  "missing": [
-   "simple.single",
-   "simple.singleMaxUsd"
-  ]
+  "missing": []
  },
  "stores": {
   "stores": [
@@ -1194,21 +1201,54 @@
   "updatedAt": "2026-12-23"
  },
  "lastUpdate": {
-  "at": "2026-12-23T03:41:58.699Z",
+  "at": "2026-12-23T05:33:26.458Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
-   "면세·관세 규정 4개 확인: 여행자 휴대품 1인 면세 한도(미화 달러), 자진신고 감면율(%), 자진신고 감면 한도(원), 일본 외국인 면세 최소 구매액(엔, 세전)",
    "백화점 공식 페이지 확인: 바뀐 점 없음",
-   "면세·관세 규정 2개 확인: 한국 부가세율(%), 일본 소비세율(%)",
-   "면세·관세 규정 8개 중 2개를 이번에 확인하지 못해 규정 확인일은 그대로 뒀어요: 간이세율 단일세율(%), 단일세율 적용 한도(미화 달러)"
+   "면세·관세 규정 8개를 모두 확인해 규정 확인일을 오늘로 바꿨어요"
   ],
   "summary": [
-   "새 소식 없음: 2026-11-23 이후 기사 중 기존 목록에 없는 것은 확인하지 못했습니다. 검색에 걸린 인하 기사(구찌·부쉐론·반클리프, 11/16~11/22)는 기간 밖이거나 기존 소식과 겹칩니다. 에르메스·샤넬·롤렉스의 1월 인상 예고 기사는 ",
-   "제품 목록 정가 변경 없음: 샤넬 클래식 스몰 1,930,500엔과 라지 2,159,300엔은 기존 값과 같습니다. 그 밖에 모델·소재·사이즈가 정확히 일치하는 새 정가는 찾지 못했습니다.",
-   "다이마루 삿포로 수수료 충돌: 다이마루 삿포로 공식 서비스 페이지에는 면세 수수료 1.55%, 환급 8.45%로 나옵니다. 하지만 제3자 사이트 두 곳(jpntaxfree, couponjp)은 11/1 리펀드 방식부터 대표 수수료가 최대 2.3%라고 ",
-   "미쓰코시·마루이이마이: 외국인 쿠폰 5% 할인은 마루이이마이 공식 안내에서 확인됐지만 게시일이 없습니다. 두 곳의 수수료 1.55%는 근거를 찾지 못해 변경하지 않았습니다.",
-   "한국 규정: 면세 한도 800달러와 자진신고 감면 30%·20만원 한도는 관세청 페이지로 확인했습니다. 한국 부가세율 10%와 일본 소비세율 10%는 직접 근거를 찾지 못해 '확인됨' 처리하지 않았습니다."
-  ]
+   "소식: 이번에는 확인하지 못했어요",
+   "2026-11-23 이후 발행된 것으로 확인된 새 가격 인상·인하 기사는 찾지 못했습니다. 검색에 걸린 12월 기사는 대부분 2025년 12월 것이라 넣지 않았습니다.",
+   "샤넬 CHANEL 25 일본 가격 인상(2026-09-19)은 30일 범위 밖이라 뺐습니다. 이 인상은 제품 목록에 있는 모델이 아닙니다.",
+   "제품 목록의 일본가·국내가 새 정가는 확인된 것이 없어 catalogUpdates는 비웠습니다.",
+   "다이마루 삿포로: 외부 사이트 두 곳은 11/1부터 리퍼드 방식이고 수수료가 최대 2.3%라고 합니다. 다이마루 공식 페이지 검색 결과에는 발행일 없이 1.55%로 적혀 있어 서로 어긋납니다. 공식 페이지를 직접 열어 보지 못해 앱 값 2.3%는 바꾸",
+   "마루이이마이·미쓰코시: 외국인 5% 쿠폰은 지금도 있는 것으로 확인됐습니다(대부분 uu-hokkaido.jp, 7일 전). 두 곳의 수수료 1.55%는 근거를 찾지 못해 바꾸지 않았습니다."
+  ],
+  "usage": [
+   {
+    "model": "claude-haiku-5-5",
+    "in": 1273,
+    "out": 2000,
+    "searches": 0,
+    "usd": 0.0011273
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "in": 252964,
+    "out": 3981,
+    "searches": 12,
+    "usd": 0.6657379999999999
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "in": 61690,
+    "out": 1158,
+    "searches": 3,
+    "usd": 0.036747999999999996
+   }
+  ],
+  "costUsd": 0.7036
+ },
+ "auto": {
+  "seen": [],
+  "pages": {
+   "https://dmdepart.jp/flnews/e/services": "63c4f3c492eecb31",
+   "https://www.maruiimai.mistore.jp/common/event_calendar/inbound_top.html": "2b6baf288b7f9e56"
+  },
+  "ruleFail": {},
+  "rulesByCode": 2,
+  "lastFull": "2026-12-23T05:31:52.125Z"
  }
 }
