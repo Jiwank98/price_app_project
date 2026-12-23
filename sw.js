@@ -1,5 +1,5 @@
 // 오프라인에서도 열리도록 앱 파일을 저장하고, data.json은 항상 새로 받아 옵니다(실패하면 저장본 사용).
-const CACHE = 'price-app-v8';
+const CACHE = 'price-app-v9';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'data.json', 'config.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
