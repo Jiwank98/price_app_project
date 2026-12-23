@@ -474,11 +474,11 @@
   "updatedAt": "2026-10-28"
  },
  "market": {
-  "jpy100": 824.48,
-  "usd": 1333.08,
-  "asOf": "2026-12-22 13:18",
+  "jpy100": 827.47,
+  "usd": 1337.54,
+  "asOf": "2026-12-23 12:40",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-22T04:18:44.768Z",
+  "updatedAt": "2026-12-23T03:40:35.166Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -843,12 +843,24 @@
    {
     "d": "2026-12-22",
     "v": 824.48
+   },
+   {
+    "d": "2026-12-23",
+    "v": 827.47
    }
   ]
  },
  "news": {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "items": [
+   {
+    "date": "2026-12-17",
+    "tag": "일본 면세",
+    "title": "리퍼드 방식 시행 후 방일객 쇼핑 줄이는 움직임… 카드 환급 수수료는 상품가 1.5%가 표준",
+    "body": "아사히신문 보도(12/17)에 따르면 환급이 출국 후로 바뀌면서 절차와 환급 불안, 수수료 때문에 방일객이 지출을 줄이고 있습니다. 전국면세점협회는 카드 환급 수수료 표준을 상품가의 1.5%로 소개했고, 11월 해외 고객 매출은 미쓰코시이세탄HD가 5.3% 감소, 다카시마야가 29.1% 감소했습니다.",
+    "src": "아사히신문(Yahoo!ニュース)",
+    "url": "https://news.yahoo.co.jp/articles/4939c485051ab9a14bda973649347073297206e8"
+   },
    {
     "date": "2026-12-01",
     "tag": "일본 백화점·면세",
@@ -1012,7 +1024,7 @@
     "slg": 15,
     "watch": 15
    },
-   "single": 20,
+   "single": 15,
    "singleMaxUsd": 1000
   },
   "subs": {
@@ -1052,38 +1064,42 @@
   "vatRate": 10,
   "checked": {
    "allowanceUsd": {
-    "at": "2026-12-21",
-    "run": "2026-12-21T02:42:47.468Z",
+    "at": "2026-12-22",
+    "run": "2026-12-22T04:18:44.879Z",
     "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&cntntsId=829"
    },
    "reliefRate": {
-    "at": "2026-12-21",
-    "run": "2026-12-21T02:42:47.468Z",
+    "at": "2026-12-22",
+    "run": "2026-12-22T04:18:44.879Z",
     "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12546&cntntsId=6689"
    },
    "reliefCap": {
-    "at": "2026-12-21",
-    "run": "2026-12-21T02:42:47.468Z",
+    "at": "2026-12-22",
+    "run": "2026-12-22T04:18:44.879Z",
     "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12546&cntntsId=6689"
    },
    "jpTaxRate": {
-    "at": "2026-12-21",
-    "run": "2026-12-21T02:42:47.468Z",
-    "url": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/01.htm"
+    "at": "2026-12-22",
+    "run": "2026-12-22T04:18:44.879Z",
+    "url": "https://www.nta.go.jp/publication/pamph/koho/kurashi/html/01_3.htm"
    },
    "jpMinYen": {
-    "at": "2026-12-21",
-    "run": "2026-12-21T02:42:47.468Z",
-    "url": "https://www.daimaru.co.jp/tokyo/service/gaikoku.html"
+    "at": "2026-12-22",
+    "run": "2026-12-22T04:18:44.879Z",
+    "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
    },
    "vatRate": {
-    "at": "2026-12-21",
-    "run": "2026-12-21T02:42:47.468Z",
-    "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2275&cntntsId=7696"
+    "at": "2026-12-22",
+    "run": "2026-12-22T04:18:44.879Z",
+    "url": "https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=276117&joNo=0030&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR"
+   },
+   "simple.single": {
+    "at": "2026-12-22",
+    "run": "2026-12-22T04:18:44.879Z",
+    "url": "https://unipass.customs.go.kr/csp/myc/custsppt/cmmn/NtarBrkdMtCtr/openMYC0605014Q.do?ntarId=202302272114"
    }
   },
   "missing": [
-   "simple.single",
    "simple.singleMaxUsd"
   ]
  },
@@ -1174,23 +1190,25 @@
     "name": "마루이이마이 삿포로 본점"
    }
   ],
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-22"
  },
  "lastUpdate": {
-  "at": "2026-12-21T02:43:57.544Z",
+  "at": "2026-12-22T04:20:00.994Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
+   "새 소식 1개: 리퍼드 방식 시행 후 방일객 쇼핑 줄이는 움직임… 카드 환급 수수료는 상품가 1.5%가 표준",
    "면세·관세 규정 6개 확인: 여행자 휴대품 1인 면세 한도(미화 달러), 자진신고 감면율(%), 자진신고 감면 한도(원), 한국 부가세율(%), 일본 소비세율(%), 일본 외국인 면세 최소 구매액(엔, 세전)",
    "백화점 공식 페이지 확인: 바뀐 점 없음",
-   "면세·관세 규정 8개 중 2개를 이번에 확인하지 못해 규정 확인일은 그대로 뒀어요: 간이세율 단일세율(%), 단일세율 적용 한도(미화 달러)"
+   "규정 변경 · 간이세율 단일세율(%): 20 → 15",
+   "면세·관세 규정 8개 중 1개를 이번에 확인하지 못해 규정 확인일은 그대로 뒀어요: 단일세율 적용 한도(미화 달러)"
   ],
   "summary": [
-   "새 소식은 추가하지 않았습니다. 2026-11-21 이후 발행일이 확인되는 새 가격 인상·인하 기사를 찾지 못했습니다. 검색에 나온 12월 인상 기사(샤넬 25백 9.3%, 루이비통 12월 7일, 불가리 12월 10일 등)는 2025년 12월 기사라 ",
-   "제품 목록의 모델·소재·사이즈와 정확히 일치하는 새 정가가 확인되지 않아 catalogUpdates는 비웠습니다.",
-   "simple.single(20%)과 simple.singleMaxUsd(1,000달러)는 2023-02-28 관세청 공지로 폐지된 것을 확인했습니다. 두 값 모두 앱에서 제거하거나 수정해야 합니다.",
-   "allowanceUsd 800달러, reliefRate 30%, reliefCap 20만원은 관세청 페이지에서 현재 값과 같다고 확인했습니다. vatRate 10%는 국세청, jpTaxRate 10%는 일본 국세청 자료로 확인했습니다.",
-   "jpMinYen 5,000엔(세전)은 대형 백화점 공식 안내(다이마루 도쿄점, 2026-11-01 이후 기준)로 확인했습니다. 일본 국세청 문서에서 직접 확인한 것은 아닙니다."
+   "소식: 최근 30일(2026-11-22 이후) 중 발행일이 확인된 새 소식은 아사히신문 12/17 기사 1건입니다. 검색된 샤넬·불가리·까르띠에·루이비통·롤렉스 인상 기사는 대부분 2025년 12월이나 2026년 상반기 것이라 제외했습니다.",
+   "제품 정가: 모델·소재·사이즈가 정확히 같은 새 정가는 확인되지 않아 catalogUpdates는 비웠습니다.",
+   "백화점: 다이마루 삿포로 공식 서비스 페이지에는 수수료 1.55%라는 예전 문구가 남아 있습니다. 반면 11/1 리퍼드 전환 후 안내(jpntaxfree, couponjp)는 최대 2.3%여서 앱의 2.3%는 유지했습니다. 이 페이지는 갱신이 안 된 ",
+   "백화점: 미쓰코시·마루이이마이의 수수료 1.55%를 확인해 주는 공식 자료는 찾지 못해 변경하지 않았습니다. 외국인 5% 쿠폰은 마루이이마이·삿포로 미쓰코시 공식 페이지에서 그대로임을 확인했습니다.",
+   "규정: allowanceUsd, reliefRate, reliefCap, vatRate, jpTaxRate, jpMinYen은 공식 자료로 현재 값과 같음을 확인했습니다."
   ]
  }
 }
