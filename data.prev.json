@@ -474,11 +474,11 @@
   "updatedAt": "2026-10-28"
  },
  "market": {
-  "jpy100": 827.47,
-  "usd": 1337.54,
-  "asOf": "2026-12-23 16:09",
+  "jpy100": 826.99,
+  "usd": 1338.19,
+  "asOf": "2026-12-24 12:43",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-23T07:09:27.050Z",
+  "updatedAt": "2026-12-24T03:43:39.647Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -847,6 +847,10 @@
    {
     "d": "2026-12-23",
     "v": 827.47
+   },
+   {
+    "d": "2026-12-24",
+    "v": 826.99
    }
   ]
  },
@@ -854,28 +858,12 @@
   "updatedAt": "2026-12-23",
   "items": [
    {
-    "date": "2026-12-21",
-    "tag": "롤렉스",
-    "title": "롤렉스 'GMT마스터II' 등 최대 8% 가격 인상, 금값 급등 영향",
-    "body": "롤렉스가 GMT마스터II 등 일부 모델을 최대 8% 인상한다는 소식이며, 금 가격 고공행진이 배경으로 언급됐다.",
-    "src": "TBS NEWS DIG",
-    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOTdMV3JQWU1qNmR4eV9sblZXdFkyYm5Zb0FjbTAxd29sTm9mU2hBNFpxV1prUWtvYnY4cS1kUm1WcG91MVQ0UHJYOF8xWHprY1pYYVlnd2FHS19CX3FBd2tOdUczTXltQlZvNW0tSTJvOEMwel9GNUlkU19vM3dCOVFhMExycFU?oc=5"
-   },
-   {
-    "date": "2026-12-09",
-    "tag": "면세 제도",
-    "title": "74년 만의 개혁으로 면세가 '나중에 환급' 방식으로 바뀜",
-    "body": "외국인 관광객의 면세가 구매 시점이 아닌 나중에 환급받는 방식으로 바뀌었다는 내용이다.",
-    "src": "Forbes JAPAN",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE13MDVqVmlkelNqTS1UWUdkUWVsOTJTM3ItNHJYcXZrMDh4TVNMNHpoYTNzaTY0TTNtTnNOeVZvZC1Wa2xabmg5dXUtV2NMR0dtUFQweEFPUXJEZw?oc=5"
-   },
-   {
     "date": "2026-12-10",
     "tag": "면세 매장",
     "title": "도쿄 우에노 오카치마치 타케야, 새 면세 제도 리펀드 방식 대응",
-    "body": "매장이 리펀드 방식에 대응해 면세 수수료를 0엔으로 하고 소비세 상당액을 100% 환급한다고 밝혔다.",
+    "body": "우에노 오카치마치 다케야(多慶屋)가 리펀드 방식에 대응해 면세 수수료를 0엔으로 한다는 보도자료로, 2026년 12월 10일 16시 00분 발표로 확인됐다.",
     "src": "PR TIMES",
-    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE92N2lpV3RYQ3lLV0FiMzlYSzNuYi1LNnQ3MFVLWUI0NnVseE5HMFh0TTQ5Q0Z4Xy01dWhWb3hPT0FpT3QzWm5ITWRoOGh5XzFwTTVnd0RxOExPeHRwZkNGOWt1cnRTTTBsdFE?oc=5"
+    "url": "https://prtimes.jp/main/html/rd/p/000000008.000091879.html"
    },
    {
     "date": "2026-12-17",
@@ -1089,32 +1077,32 @@
   "checked": {
    "allowanceUsd": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:55:45.639Z",
+    "run": "2026-12-23T07:09:27.144Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "reliefRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:55:45.639Z",
+    "run": "2026-12-23T07:09:27.144Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "reliefCap": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:55:45.639Z",
+    "run": "2026-12-23T07:09:27.144Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "jpTaxRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:55:45.639Z",
+    "run": "2026-12-23T07:09:27.144Z",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
    },
    "jpMinYen": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:55:45.639Z",
+    "run": "2026-12-23T07:09:27.144Z",
     "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
    },
    "vatRate": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:55:45.639Z",
+    "run": "2026-12-23T07:09:27.144Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.single": {
@@ -1124,12 +1112,12 @@
    },
    "simple.cloth": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:55:45.639Z",
+    "run": "2026-12-23T07:09:27.144Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.other": {
     "at": "2026-12-23",
-    "run": "2026-12-23T06:55:45.639Z",
+    "run": "2026-12-23T07:09:27.144Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    }
   },
@@ -1225,19 +1213,37 @@
   "updatedAt": "2026-12-23"
  },
  "lastUpdate": {
-  "at": "2026-12-23T06:55:50.911Z",
+  "at": "2026-12-23T07:09:51.448Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
    "백화점 공식 페이지 확인: 바뀐 점 없음",
+   "날짜를 확인하지 못한 소식 2개를 뺐어요: 롤렉스 'GMT마스터II' 등 최대 8% 가격 인상, 금값 급등 영향 / 74년 만의 개혁으로 면세가 '나중에 환급' 방식으로 바뀜",
    "면세·관세 규정 8개를 모두 확인해 규정 확인일을 오늘로 바꿨어요"
   ],
   "summary": [],
-  "usage": [],
-  "costUsd": 0
+  "usage": [
+   {
+    "model": "claude-haiku-5-5",
+    "in": 579,
+    "out": 931,
+    "searches": 0,
+    "usd": 0.0005233999999999999
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "in": 32641,
+    "out": 3243,
+    "searches": 4,
+    "usd": 0.0448856
+   }
+  ],
+  "costUsd": 0.0454
  },
  "auto": {
   "seen": [
+   "4a27bec9da64b096",
+   "e91dfe59d5a2bbfe",
    "99b893852cf5ee75",
    "793b5674a79efaad",
    "44f778de26875e74",
@@ -1261,14 +1267,14 @@
   "rulesByCode": 8,
   "lastFull": "2026-12-23T05:31:52.125Z",
   "checks": [
+   "jpMinYen|www.mlit.go.jp|읽음 5000",
    "jpTaxRate|www.nta.go.jp|읽음 10,10",
    "reliefRate|www.easylaw.go.kr|읽음 30",
    "reliefCap|www.easylaw.go.kr|읽음 200000",
    "allowanceUsd|www.easylaw.go.kr|읽음 800",
    "vatRate|www.easylaw.go.kr|읽음 10",
    "simple.other|www.easylaw.go.kr|읽음 15",
-   "simple.cloth|www.easylaw.go.kr|읽음 18",
-   "jpMinYen|www.mlit.go.jp|읽음 5000"
+   "simple.cloth|www.easylaw.go.kr|읽음 18"
   ]
  }
 }

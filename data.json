@@ -474,11 +474,11 @@
   "updatedAt": "2026-10-28"
  },
  "market": {
-  "jpy100": 827.47,
-  "usd": 1337.54,
-  "asOf": "2026-12-24 00:10",
+  "jpy100": 826.99,
+  "usd": 1338.19,
+  "asOf": "2026-12-24 12:43",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-23T15:10:22.239Z",
+  "updatedAt": "2026-12-24T03:43:39.647Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -850,12 +850,12 @@
    },
    {
     "d": "2026-12-24",
-    "v": 827.47
+    "v": 826.99
    }
   ]
  },
  "news": {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "items": [
    {
     "date": "2026-12-10",
@@ -1013,7 +1013,7 @@
   "refundStart": "2026-11-01",
   "reliefCap": 200000,
   "reliefRate": 30,
-  "reviewedAt": "2026-12-23",
+  "reviewedAt": "2026-12-24",
   "simple": {
    "jewel": {
     "base": 721200,
@@ -1076,33 +1076,33 @@
   "vatRate": 10,
   "checked": {
    "allowanceUsd": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "reliefRate": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "reliefCap": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "jpTaxRate": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
    },
    "jpMinYen": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
    },
    "vatRate": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.single": {
@@ -1111,13 +1111,13 @@
     "url": "https://unipass.customs.go.kr/csp/myc/custsppt/cmmn/NtarBrkdMtCtr/openMYC0605014Q.do?ntarId=202302272114"
    },
    "simple.cloth": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.other": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    }
   },
@@ -1210,38 +1210,40 @@
     "name": "마루이이마이 삿포로 본점"
    }
   ],
-  "updatedAt": "2026-12-23"
+  "updatedAt": "2026-12-24"
  },
  "lastUpdate": {
-  "at": "2026-12-23T07:09:51.448Z",
+  "at": "2026-12-24T03:43:55.293Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
    "백화점 공식 페이지 확인: 바뀐 점 없음",
-   "날짜를 확인하지 못한 소식 2개를 뺐어요: 롤렉스 'GMT마스터II' 등 최대 8% 가격 인상, 금값 급등 영향 / 74년 만의 개혁으로 면세가 '나중에 환급' 방식으로 바뀜",
    "면세·관세 규정 8개를 모두 확인해 규정 확인일을 오늘로 바꿨어요"
   ],
   "summary": [],
   "usage": [
    {
     "model": "claude-haiku-5-5",
-    "in": 579,
-    "out": 931,
+    "in": 641,
+    "out": 710,
     "searches": 0,
-    "usd": 0.0005233999999999999
+    "usd": 0.00041910000000000005
    },
    {
     "model": "claude-haiku-5-5",
-    "in": 32641,
-    "out": 3243,
-    "searches": 4,
-    "usd": 0.0448856
+    "in": 13030,
+    "out": 961,
+    "searches": 1,
+    "usd": 0.0117835
    }
   ],
-  "costUsd": 0.0454
+  "costUsd": 0.0122
  },
  "auto": {
   "seen": [
+   "da3ea20d339bb34e",
+   "0c1f6c2150fb609e",
+   "1425cf2de69f56d2",
    "4a27bec9da64b096",
    "e91dfe59d5a2bbfe",
    "99b893852cf5ee75",
