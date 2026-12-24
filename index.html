@@ -289,6 +289,16 @@ main{max-width:640px;margin:0 auto;padding:14px 14px calc(var(--nav-h) + 96px)}
 .bd .ln span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
 .bd .ln.s span:first-child{padding-left:10px;color:var(--muted)}
 .bd .ln.t{font-weight:600;border-bottom:0}
+.flow{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;background:var(--surface)}
+.flow .ct{font-weight:600;font-size:.95rem;margin-bottom:8px}
+.flow .fseg{margin-bottom:6px} .flow .fseg button{min-height:44px} .flow .fseg small{color:var(--kr);font-weight:600}
+.flow .fl{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.flow .ct+.fl,.flow .fseg+.fl{border-top:0}
+.flow .fk b{font-weight:600;font-size:.88rem} .flow small{display:block;font-size:.74rem;color:var(--muted);line-height:1.4;font-weight:400}
+.flow .fv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} .flow .fv b{font-size:1.02rem;font-weight:600}
+.flow .in .fv b{color:var(--kr)} .flow .fl.sum{background:var(--sunk);margin:0 -13px;padding:10px 13px}
+.flow .fl.tot{border-top:2px solid var(--ink)} .flow .fl.tot .fk b{font-size:.98rem} .flow .fl.tot .fv b{font-size:1.25rem}
+.oneside summary{cursor:pointer;font-weight:600;padding:4px 0;min-height:32px} .oneside .prow{width:100%}
 .strat{margin-top:14px;border:1.5px solid var(--indigo);border-radius:14px;padding:12px 13px;font-size:.84rem}
 .strat .ct{font-weight:600;font-size:.85rem;color:var(--indigo);margin-bottom:8px}
 .strat .opts{display:grid;gap:6px;margin-bottom:10px}
@@ -402,7 +412,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
       <p class="hint">제품 하나만 사서 혼자 입국할 때 기준입니다. 환율·카드 수수료·면세 환급·귀국 세금은 ‘설정’ 탭 설정을 그대로 반영해요. 제품을 누르면 내 목록에 넣을 수 있습니다.</p>
     </div>
     <div class="list" id="rankList"></div>
-    <p class="hint" id="rankSkip" style="margin:10px 4px 0"></p>
+    <div id="rankSkip" style="margin-top:14px"></div>
     <div class="card" style="margin-top:14px" id="newsCard"></div>
     <div class="card" id="storeCard"></div>
     <div class="card">
@@ -434,6 +444,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
         <div id="tagRes"></div>
       </div>
       <div id="cartSummary"></div>
+      <div id="cartFlow" style="margin-bottom:14px"></div>
       <div class="card" id="cartItems"></div>
       <div class="card" id="cartPay"></div>
       <div class="card" id="cartDeclare"></div>
@@ -493,8 +504,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
             <button type="button" data-ref="cash">환급을 현금으로<small>수수료는 그대로</small></button>
           </div>
         </div>
-        <label class="field">환급 수수료<span class="inp"><input inputmode="decimal" data-set="handling"><span class="u">%</span></span></label>
-        <p class="hint">백화점 면세 카운터는 보통 1.55%, 브랜드 부티크는 0%인 경우가 많습니다.</p>
+        <label class="field">환급 수수료 (매장 정보가 없는 브랜드)<span class="inp"><input inputmode="decimal" data-set="handling"><span class="u">%</span></span></label>
+        <p class="hint">삿포로 매장 정보가 있는 브랜드는 그 매장 수수료로 자동 계산해요. 다이마루 삿포로는 세전 구매가의 최대 2.3%예요.</p>
       </div>
     </div>
 
@@ -624,6 +635,7 @@ const CATALOG_DEFAULT={updatedAt:'2026-10-28',items:[
 ]};
 let catalog=CATALOG_DEFAULT, picking=false, pickBrand='';
 const CUSTOMS_ITEM={jewel:'보석·귀금속 제품',acc:'기타 (액세서리)',bag:'가방',watch:'시계',slg:'기타 (가죽 소품)',cloth:'의류',shoes:'신발',fur:'모피 의류'};
+const TRAVEL_CAP=3000000; // 트래블카드 충전·보유 한도(증액 기준) 참고값
 const PRESETS = {credit:{spread:1.0,cardFee:1.3}, travel:{spread:0,cardFee:0}, cash:{spread:0.5,cardFee:0}};
 const today = () => { const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
 const SET_DEFAULT = {pay:'credit', spread:1.0, cardFee:1.3, taxFree:true, inclTax:true, buyDate:'', refund:'card', handling:1.55,
@@ -668,23 +680,43 @@ function mode(){ const d = st.set.buyDate || today(); return d >= rules.refundSt
 function subRule(k){ return (rules.subs && rules.subs[k]) || RULES_DEFAULT.subs[k]; }
 
 /* ---------- 계산 ---------- */
-function compute(items){
-  const s=st.set, F=fx(), r=F.jpy100/100, cardRate=r*(1+(+s.spread||0)/100), fee=(+s.cardFee||0)/100;
-  const jt=(+rules.jpTaxRate||10)/100, m=mode();
+// 결제수단 기본값 (현금 환전 비용은 ‘구매’ 탭에서 넣은 값)
+function presetOf(k){ return k==='cash' ? {spread:+st.cashCost||0,cardFee:0} : Object.assign({},PRESETS[k]||PRESETS.credit); }
+// 환급 수수료: 삿포로 매장 정보가 있으면 그중 가장 낮은 매장, 없으면 설정값
+function feeOf(it){
+  if(it.feeOverride!=null) return +it.feeOverride||0;
+  const ss=it.brand?storesFor(it.brand):[];
+  return ss.length ? Math.min(...ss.map(x=>+x.fee||0)) : (+st.set.handling||0);
+}
+function compute(items,opt){
+  const s=st.set, F=fx(), r=F.jpy100/100, pool=!!(opt&&opt.pool);
+  const jt=(+rules.jpTaxRate||10)/100, m0=mode();
+  const fxOf=P=>(1+(+P.spread||0)/100)*(1+(+P.cardFee||0)/100)-1, creditFx=fxOf(PRESETS.credit);
   const rows = items.map(it=>{
     const sr=subRule(it.sub), jp=+it.jp||0, kr=+it.kr||0;
     const base = s.inclTax ? jp/(1+jt) : jp, incl = base*(1+jt);
     const tf = (it.tfOverride!=null ? it.tfOverride : s.taxFree) && base >= (+rules.jpMinYen||5000);
-    const handlingY = tf ? base*(+s.handling||0)/100 : 0;
+    const pay=it.payOverride||s.pay, m=it.modeOverride||m0, feePct=tf?feeOf(it):0;
+    const handlingY = base*feePct/100;
     const refundY = tf ? Math.max(0, base*jt - handlingY) : 0;
     let chargedY, cashBackY=0;
     if(!tf) chargedY=incl;
-    else if(m==='instant' || s.refund==='card' || s.pay==='cash') chargedY = incl-refundY;
+    else if(m==='instant' || s.refund==='card' || pay==='cash') chargedY = incl-refundY;
     else { chargedY=incl; cashBackY=refundY; }
-    const goodsKRW=chargedY*r, fxCost=chargedY*cardRate*(1+fee)-goodsKRW, cashBackKRW=cashBackY*r;
-    const payKRW=goodsKRW+fxCost-cashBackKRW;
+    // upY: 매장에서 실제로 결제하는 금액 (11월부터는 세금 포함가 전액)
+    const upY = (tf && m==='instant') ? incl-refundY : incl;
     const cv=(tf?base:incl)*r;
-    return {it,sr,jp,kr,base,incl,tf,handlingY,refundY,chargedY,cashBackY,goodsKRW,fxCost,cashBackKRW,payKRW,cv,ded:0};
+    return {it,sr,jp,kr,base,incl,tf,m,pay,feePct,handlingY,refundY,chargedY,cashBackY,upY,cv,ded:0};
+  });
+  // 트래블카드 한도를 넘는 부분은 신용카드로 결제한다고 계산
+  const trNeed=rows.reduce((a,x)=>a+(x.pay==='travel'?x.upY*r:0),0);
+  rows.forEach(x=>{
+    const need = pool ? trNeed : x.upY*r;
+    x.share = x.pay==='travel' && need>TRAVEL_CAP ? 1-TRAVEL_CAP/need : 0;
+    const own=fxOf(x.it.payOverride?presetOf(x.pay):s), rate=own*(1-x.share)+creditFx*x.share;
+    x.goodsKRW=x.chargedY*r; x.fxCost=x.goodsKRW*rate; x.cashBackKRW=x.cashBackY*r;
+    x.payKRW=x.goodsKRW+x.fxCost-x.cashBackKRW;
+    x.upKRW=x.upY*r*(1+rate); x.backY = x.m==='instant' ? 0 : x.refundY; x.backKRW=x.upKRW-x.payKRW;
   });
   let remain = s.allowance ? Math.max(0,+s.allowanceUsd||0)*F.usd : 0;
   const totalUsd = F.usd ? rows.reduce((a,x)=>a+x.cv,0)/F.usd : 0;
@@ -762,7 +794,7 @@ function renderCmpHead(){
   } else cc.hidden=true;
 }
 function renderItems(){
-  const {rows,totalUsd,relief}=compute(st.items);
+  const rows=st.items.map(i=>compute([i]).rows[0]); // 비교 화면은 하나씩 따로 살 때 기준, 함께 살 때는 구매 탭
   const cat=CATS.find(c=>c.k===st.cat)||CATS[0];
   const mine=rows.filter(x=>SUBCAT[x.it.sub]&&SUBCAT[x.it.sub].cat===cat.k);
   const ready=mine.filter(x=>x.ready), allReady=rows.filter(x=>x.ready);
@@ -783,8 +815,7 @@ function renderItems(){
         <div class="bar k"><span>한국</span><div class="track"><div class="fill" style="width:${kt/mx*100}%"></div><span class="v">${won(kt)}</span></div></div>
       </div>
       <div class="chips">
-        <span class="chip ${totalUsd>(+st.set.allowanceUsd||0)?'warn':''}">전체 신고 기준 $${Math.round(totalUsd).toLocaleString('en-US')} ${totalUsd>(+rules.allowanceUsd||800)?'· 자진신고 대상':'· 면세 범위'}</span>
-        ${relief>0?`<span class="chip">자진신고 감면 ${man(relief)}</span>`:''}${others}
+<span class="chip">하나씩 따로 살 때 기준 · 함께 살 때는 ‘구매’ 탭</span>${others}
       </div>`;
   }
   $('listTitle').textContent=cat.label+' 목록';
@@ -818,13 +849,13 @@ function sortFn(k){
 const STORES_DEFAULT={'샤넬':'다이마루 삿포로 1F','디올':'다이마루 삿포로 · 마루이이마이','프라다':'다이마루 삿포로','루이비통':'다이마루 삿포로 · 마루이이마이','까르띠에':'다이마루 삿포로 1F','불가리':'다이마루 삿포로 · 삿포로 미쓰코시 1F','반클리프':'삿포로 매장 확인 안 됨 (도쿄·오사카 등)'};
 const LUX_BRANDS=['샤넬','디올','프라다','루이비통','까르띠에','반클리프','불가리','롤렉스','티파니','에르메스','셀린느','구찌','로에베','보테가베네타','펜디','몽클레르'];
 const STORE_DATA_DEFAULT={updatedAt:'2026-10-28',stores:[
- {id:'daimaru',name:'다이마루 삿포로',area:'JR 삿포로역 직결',fee:1.55,
+ {id:'daimaru',name:'다이마루 삿포로',area:'JR 삿포로역 직결',fee:2.3,
   coupon:{rate:5,boutiqueExcluded:true,watchExcluded:true,how:'1층 안내 카운터에서 여권을 보여 주면 5% 할인권을 줘요.',cond:'입국 6개월 이내 외국 국적, 3,000엔 이상. 특선 부티크·시계·식품·특가품 제외.'},
   brands:['에르메스','까르띠에','샤넬','디올','티파니','프라다','불가리','루이비통','셀린느','구찌','로에베','보테가베네타','펜디','롤렉스']},
- {id:'mitsukoshi',name:'삿포로 미쓰코시',area:'오도리역 직결',fee:1.55,
+ {id:'mitsukoshi',name:'삿포로 미쓰코시',area:'오도리역 직결',fee:2.3,
   coupon:{rate:5,exclude:['롤렉스','에르메스','불가리','까르띠에','티파니','반클리프','루이비통','샤넬'],how:'SHOPPING COUPON 화면과 여권을 계산할 때 보여 줘요.',cond:'입국 6개월 이내 외국 국적, 3,000엔 이상. 세일·식품 제외.'},
   brands:['불가리','막스마라','브루넬로 쿠치넬리','에트로','엠포리오 아르마니','코치']},
- {id:'maruiimai',name:'마루이이마이 삿포로 본점',area:'오도리',fee:1.55,
+ {id:'maruiimai',name:'마루이이마이 삿포로 본점',area:'오도리',fee:2.3,
   coupon:{rate:5,exclude:['루이비통','에르메스','반클리프','롤렉스','불가리','까르띠에','티파니','샤넬'],how:'오도리관 9층 면세 카운터에서 여권으로 쿠폰(게스트카드)을 받아요.',cond:'입국 6개월 이내 외국 국적, 3,000엔 이상. 세일·식품 제외.'},
   brands:['루이비통','디올']}
 ]};
@@ -842,19 +873,16 @@ function couponInfo(s,brand,sub){
   if((c.exclude||[]).includes(brand)) return {rate:0,status:'no',label:'5% 쿠폰 불가(제외 브랜드)'};
   return {rate:c.rate,status:'maybe',label:`외국인 ${c.rate}% 쿠폰 적용 가능성(계산대 확인)`};
 }
+const feeTxt=s=>`${s.fee}%${s.feeEst?'(참고값)':''}`;
 function storeCompare(items,x){
   const brand=x.it.brand, ss=storesFor(brand);
   if(!ss.length || !x.jp) return [];
   return ss.map(s=>{
     const ci=couponInfo(s,brand,x.it.sub);
-    const it2=Object.assign({},x.it,{jp:x.jp*(1-ci.rate/100)});
-    const items2=items.map(i=>i.id===x.it.id?it2:i);
-    const o=st.set; st.set=Object.assign({},o,{handling:s.fee});
-    try{
-      const x2=compute(items2).rows.find(z=>z.it.id===x.it.id);
-      const po=payOpts(items2,x2);
-      return {s,ci,total:po.opts[0].t,pay:po.opts[0].k};
-    } finally { st.set=o; }
+    const best=jp=>{ const it2=Object.assign({},x.it,{jp,feeOverride:s.fee}), i2=items.map(i=>i.id===x.it.id?it2:i);
+      return payOpts(i2,compute(i2).rows.find(z=>z.it.id===x.it.id)).opts[0]; };
+    const b0=best(x.jp);
+    return {s,ci,total:b0.t,pay:b0.k,coupon:ci.rate?b0.t-best(x.jp*(1-ci.rate/100)).t:0};
   }).sort((a,b)=>a.total-b.total);
 }
 const NEWS_DEFAULT={updatedAt:'2026-10-28',items:[
@@ -1122,8 +1150,9 @@ function renderStoreCard(){
     <p class="hint" style="margin:0 0 10px">명품은 나라별 정가가 하나라 삿포로·도쿄 어느 매장이나 가격이 같아요. 차이는 면세 수수료와 외국인 쿠폰에서 생깁니다. 국내 백화점(신세계·롯데·현대)도 정가는 같고, 카드 청구할인·상품권은 ‘설정’ 탭에서 넣으면 돼요.</p>
     ${storeData.stores.map(s=>`<div class="stc">
       <div class="stn">${esc(s.name)}<small>${esc(s.area||'')}</small></div>
-      <div class="kv"><span>면세 수수료</span><span>${s.fee}%</span></div>
+      <div class="kv"><span>환급 수수료</span><span>${feeTxt(s)}</span></div>
       <div class="kv"><span>외국인 쿠폰</span><span>${s.coupon&&s.coupon.rate?s.coupon.rate+'%':'없음'}</span></div>
+      ${s.feeNote?`<p class="stx"><b>환급</b> ${esc(s.feeNote)}</p>`:''}
       ${s.coupon?`<p class="stx"><b>받는 법</b> ${esc(s.coupon.how||'')}</p><p class="stx"><b>조건</b> ${esc(s.coupon.cond||'')}</p>${(s.coupon.exclude||[]).length?`<p class="stx"><b>쿠폰 제외</b> ${esc(s.coupon.exclude.join(', '))} 등</p>`:''}`:''}
       <p class="stx"><b>입점 명품</b> ${esc((s.brands||[]).join(', '))}</p>
     </div>`).join('')}
@@ -1146,7 +1175,7 @@ function renderRank(){
     if(cf!=='all' && SUBCAT[it.sub].cat!==cf) return null;
     if(it.jpOnly) return null;
     if(!it.jp||!it.kr){ skip++; return null; }
-    const x=compute([{id:'r'+i,sub:it.sub,jp:it.jp,kr:it.kr,kream:it.kream||''}]).rows[0]; x.ci=i; x.c=it; return x;
+    const x=compute([{id:'r'+i,sub:it.sub,jp:it.jp,kr:it.kr,kream:it.kream||'',brand:it.b}]).rows[0]; x.ci=i; x.c=it; return x;
   }).filter(Boolean);
   rows.sort(so==='amt' ? (a,b)=>b.diff-a.diff : (a,b)=>pctOf(b)-pctOf(a));
   const mx=Math.max(1,...rows.map(x=>Math.abs(pctOf(x))));
@@ -1154,11 +1183,14 @@ function renderRank(){
     const p=pctOf(x), cls=p>0?'jp':'kr', fk=favKeyCat(x.c), on=isFav(fk);
     return `<div class="rrow" role="button" tabindex="0" data-rpick="${x.ci}">
       <span class="rk">${n+1}<button type="button" class="starbtn ${on?'on':''}" data-fav="${esc(fk)}" aria-label="${on?'즐겨찾기 해제':'즐겨찾기'}">${on?'★':'☆'}</button>${cartBtn(fk)}</span>
-      <span class="rt"><b>${esc(x.c.b)}</b> ${esc(x.c.n)}<small>일본 ${won(x.jpTotal)} · 한국 ${won(x.krNet)}</small><small>삿포로: ${esc(storeOf(x.c.b)||'—')}</small></span>
+      <span class="rt"><b>${esc(x.c.b)}</b> ${esc(x.c.n)}<small>일본 최종 ${won(x.jpTotal)} · 한국 ${won(x.krNet)}</small><small>${flowLine(x)}</small><small>삿포로: ${esc(storeOf(x.c.b)||'—')}</small></span>
       <span class="rp ${cls}">${p>0?'':'+'}${Math.abs(p).toFixed(1)}%<small>${p>0?'일본이 저렴':'한국이 저렴'}<br>${man(Math.abs(x.diff))}</small></span>
       <span class="rb"><i class="${cls}" style="width:${Math.abs(p)/mx*100}%"></i></span>
     </div>`;}).join('') : '<div class="emptylist">이 카테고리는 양쪽 가격이 모두 확인된 대표 제품이 아직 없어요.</div>';
-  $('rankSkip').textContent = skip ? `한쪽 가격만 확인된 제품 ${skip}개는 랭킹에서 빠졌어요. 매장 가격을 넣으려면 ‘물건 추가 → 대표 제품에서 고르기’를 쓰세요.` : '';
+  const one=catalog.items.map((it,i)=>({it,i})).filter(({it})=>SUBCAT[it.sub]&&!it.jpOnly&&!(it.jp&&it.kr)&&(cf==='all'||SUBCAT[it.sub].cat===cf));
+  $('rankSkip').innerHTML = one.length ? `<details class="card oneside"><summary>한쪽 가격만 확인된 제품 ${one.length}개</summary>
+    <p class="hint" style="margin:4px 0 8px">눌러서 빠진 가격을 넣으면 바로 비교돼요.</p>
+    <div class="plist">${one.map(({it,i})=>`<button type="button" class="prow" data-rpick="${i}"><span class="pn">${esc(it.b)} ${esc(it.n)}<small>${SUBCAT[it.sub].label}</small></span><span class="pp">${it.jp?yen(it.jp):'<em>일본가 미확인</em>'}<br>${it.kr?won(it.kr):'<em>국내가 미확인</em>'}</span></button>`).join('')}</div></details>` : '';
 }
 function applyPick(it){
   draft.name=it.b+' '+it.n; draft.sub=SUBCAT[it.sub]?it.sub:draft.sub; draft.brand=it.b;
@@ -1245,19 +1277,19 @@ function cartCalc(ents,over){
   const list=[]; ents.forEach((e,i)=>{ for(let q=0;q<e.qty;q++) list.push(Object.assign({},e.item,{id:'ct'+i+'_'+q,_e:i})); });
   const o=st.set; st.set=Object.assign({},o,over||{});
   try{
-    const res=compute(list), rows=res.rows;
+    const res=compute(list,{pool:true}), rows=res.rows;
     const sum=f=>rows.reduce((a,x)=>a+(+f(x)||0),0);
     const r=fx().jpy100/100;
     return {rows,totalUsd:res.totalUsd,relief:res.relief,
       pay:sum(x=>x.payKRW), fxCost:sum(x=>x.fxCost), tax:sum(x=>x.tax), jp:sum(x=>x.jpTotal),
       kr:sum(x=>x.krNet), ready:rows.length>0 && rows.every(x=>x.ready), missing:rows.filter(x=>!x.jp).length,
-      yenCharged:sum(x=>x.chargedY), yenIncl:sum(x=>x.tf?x.incl:x.chargedY), r};
+      flow:flowOf(rows), r};
   } finally { st.set=o; }
 }
 function renderCart(){
   const ents=cartEntries(), s=st.set;
   if(!ents.length){
-    $('cartSummary').innerHTML='';
+    $('cartSummary').innerHTML=''; $('cartFlow').innerHTML='';
     $('cartItems').innerHTML=`<div class="emptylist">살 물건을 담으면 한 번에 들여올 때의 실제 세금으로 계산해요.<br>랭킹·즐겨찾기의 🛒 또는 내 물건을 열고 🛒를 누르세요.<br><button type="button" data-view="rank">랭킹에서 고르기</button></div>`;
     $('cartPay').innerHTML=''; $('cartDeclare').innerHTML='';
     return;
@@ -1292,25 +1324,25 @@ function renderCart(){
 
   // 결제 방법별 (모두 같은 방법으로 낼 때)
   const cash=+st.cashCost||0;
-  const cc=cartCalc(ents,Object.assign({pay:'credit',refund:'card'},PRESETS.credit));
-  const tr=cartCalc(ents,Object.assign({pay:'travel',refund:'card'},PRESETS.travel));
-  const ca=cartCalc(ents,{pay:'cash',spread:cash,cardFee:0});
-  const need=tr.yenIncl*F.jpy100/100, cashYen=Math.round(ca.yenCharged), cashUsd=F.usd?ca.yenCharged*F.jpy100/100/F.usd:0;
-  const trOver=need>TRAVEL_CAP, trExtra=trOver?cc.fxCost*(1-TRAVEL_CAP/need):0;
+  const cc=cartCalc(ents,Object.assign({pay:'credit',refund:'card'},presetOf('credit')));
+  const tr=cartCalc(ents,Object.assign({pay:'travel',refund:'card'},presetOf('travel')));
+  const ca=cartCalc(ents,Object.assign({pay:'cash'},presetOf('cash')));
+  const cashYen=Math.round(ca.flow.upY), cashUsd=F.usd?ca.flow.upY*F.jpy100/100/F.usd:0, trOver=tr.flow.creditY>0;
   const pays=[
-    {k:trOver?'트래블카드 + 신용카드':'트래블카드',pay:tr.pay+trExtra,fee:tr.fxCost+trExtra,tax:tr.tax,t:tr.jp+trExtra,n:trOver?`트래블카드 한도(약 ${man(TRAVEL_CAP)})를 넘는 부분은 신용카드`:'충전·해외결제 수수료 없음'},
-    {k:'신용카드',pay:cc.pay,fee:cc.fxCost,tax:cc.tax,t:cc.jp,n:'환율 가산 약 1% + 해외결제 수수료 약 1.3%'},
-    {k:'엔화 현금',pay:ca.pay,fee:ca.fxCost,tax:ca.tax,t:ca.jp,n:`환전 비용 ${cash}% 기준`}];
-  const bestPay=pays.slice().sort((a,b)=>a.t-b.t)[0].k;
+    {p:'travel',k:trOver?'트래블카드 + 신용카드':'트래블카드',c:tr,n:trOver?`트래블카드 한도(약 ${man(TRAVEL_CAP)})를 넘는 부분은 신용카드`:'충전·해외결제 수수료 없음'},
+    {p:'credit',k:'신용카드',c:cc,n:'환율 가산 약 1% + 해외결제 수수료 약 1.3%'},
+    {p:'cash',k:'엔화 현금',c:ca,n:`환전 비용 ${cash}% 기준`}].map(p=>Object.assign(p,{t:p.c.jp}));
+  const bestPay=pays.slice().sort((a,b)=>a.t-b.t)[0].p;
+  $('cartFlow').innerHTML = flowHTML(cur.flow,{chips:true,best:bestPay,title:`구매 목록 ${cartCount()}개, 얼마 내고 얼마 돌려받나`});
   $('cartPay').innerHTML = `<h3 style="margin:0 0 4px;font-size:1rem">모두 한 가지 방법으로 결제하면</h3>
     <table class="ctable"><tbody>
-    ${pays.map(p=>`<tr class="${p.k===bestPay?'best':''}"><td><b>${p.k}${p.k===bestPay?' ✓':''}</b><small>${p.n}</small><small>결제 ${won(p.pay)} · 수수료 ${won(p.fee)} · 세금 ${won(p.tax)}</small></td><td style="white-space:nowrap"><b>${won(p.t)}</b><small>총액</small></td></tr>`).join('')}
+    ${pays.map(p=>`<tr class="${p.p===bestPay?'best':''}"><td><b>${p.k}${p.p===bestPay?' ✓':''}</b><small>${p.n}</small><small>낼 돈 ${yen(p.c.flow.upY)} · 환급 ${yen(p.c.flow.backY)} · 세금 ${won(p.c.tax)}</small></td><td style="white-space:nowrap"><b>${won(p.t)}</b><small>최종 구매가</small></td></tr>`).join('')}
     </tbody></table>
     <label class="field" style="margin-top:12px">엔화 현금 환전 비용 (은행 우대 후)<span class="inp"><input inputmode="decimal" id="cashCostIn" value="${cash}"><span class="p">%</span></span></label>
-    <p class="hint" style="margin:6px 0 0">현금으로 모두 준비하면: 약 <b>${yen(cashYen)}</b> (원화 약 ${man(ca.yenCharged*F.jpy100/100)}) 필요.
+    <p class="hint" style="margin:6px 0 0">현금으로 모두 준비하면: 약 <b>${yen(cashYen)}</b> (원화 약 ${man(ca.flow.upKRW)}) 필요.
       ${cashUsd>10000?`<br><b style="color:#9B1C22">미화 1만 달러(약 ${man(10000*F.usd)})를 넘는 현금을 들고 출국하면 출국 때 세관에 신고해야 해요.</b> 신고하지 않으면 처벌 대상이에요.`:' 미화 1만 달러 이하라 출국 신고 대상은 아니에요.'}
 
-      ${mode()==='refund'&&st.set.taxFree?'<br>2026년 11월부터는 일본에서 세금 포함가로 결제하고 출국 때 환급받아요. 현금 결제는 공항에서 현금으로 돌려받는 경우가 많아요.':''}</p>`;
+      ${mode()==='refund'&&st.set.taxFree?'<br>2026년 11월부터는 일본에서 세금 포함가로 결제하고 출국 때 환급받아요. 그래서 환급받을 돈까지 미리 준비해야 해요.':''}</p>`;
 
   // 신고 조건별
   const self=cartCalc(ents,{selfReport:true}), no=cartCalc(ents,{selfReport:false});
@@ -1407,6 +1439,7 @@ function renderTagVerdict(){
       <div class="chips"><span class="chip">일본 총액 ${won(jp)} (세금 포함)</span><span class="chip ${addTax>0?'warn':''}">추가 세금 ${won(addTax)}</span>${withIt.totalUsd>allow?`<span class="chip warn">담으면 합계 $${Math.round(withIt.totalUsd).toLocaleString('en-US')}</span>`:''}</div>
       <p class="hint" style="margin:8px 0 0">지금 조건(결제·면세 설정)과 구매 목록에 이미 담긴 물건의 면세한도 사용분을 반영했어요.</p>
     </div>
+    ${flowHTML(Object.assign(flowDiff(withIt.flow,base.flow),{kr,fee:feeOf(tagItem()),noTf:!st.set.taxFree}),{chips:true,title:'이 물건, 얼마 내고 얼마 돌려받나'})}
     <div style="display:flex;gap:8px;margin-top:10px">
       <button type="button" class="btn" id="tagToCart" style="min-height:46px;font-size:.9rem">목록에 담기</button>
       <button type="button" class="btn primary" id="tagBought" style="min-height:46px;font-size:.9rem">샀어요 · 기록</button>
@@ -1496,9 +1529,9 @@ function saveRecord(){
 }
 function boughtCalc(){
   // 실제 결제 금액 기준. 면세 받은 물건은 세전 금액이 관세 기준
-  const items=[]; st.bought.forEach((b,i)=>{ for(let q=0;q<(+b.qty||1);q++) items.push({id:'bt'+i+'_'+q,sub:b.sub,jp:+b.yen||0,kr:+b.kr||0,tfOverride:!!b.taxFree,_b:i}); });
-  const o=st.set; st.set=Object.assign({},o,{inclTax:true,taxFree:true,selfReport:true,handling:0});
-  try{ return compute(items); } finally{ st.set=o; }
+  const items=[]; st.bought.forEach((b,i)=>{ for(let q=0;q<(+b.qty||1);q++) items.push({id:'bt'+i+'_'+q,sub:b.sub,jp:+b.yen||0,kr:+b.kr||0,brand:b.brand||'',tfOverride:!!b.taxFree,payOverride:b.pay||'credit',modeOverride:(b.date||today())>=rules.refundStart?'refund':'instant',feeOverride:(storeData.stores.find(z=>z.name===b.store)||{}).fee,_b:i}); });
+  const o=st.set; st.set=Object.assign({},o,{inclTax:true,taxFree:true,selfReport:true,refund:'card'});
+  try{ return compute(items,{pool:true}); } finally{ st.set=o; }
 }
 const CHECKS=[
   ['receipt','영수증·면세(리펀드) 서류를 모두 챙겼어요'],
@@ -1515,7 +1548,7 @@ function boughtText(res){
 function renderBought(){
   const box=$('cartBought'); if(!box) return;
   const F=fx(), res=boughtCalc(), allow=+st.set.allowanceUsd||800;
-  const tax=res.rows.reduce((a,x)=>a+x.tax,0), paid=st.bought.reduce((a,b)=>a+(+b.yen||0)*(+b.qty||1),0)*F.jpy100/100;
+  const tax=res.rows.reduce((a,x)=>a+x.tax,0);
   const krSum=st.bought.reduce((a,b)=>a+(+b.kr||0)*(+b.qty||1),0), hasKr=st.bought.some(b=>+b.kr>0);
   const savedKr=res.rows.filter(x=>x.kr>0).reduce((a,x)=>a+x.kr-x.jpTotal,0);
   const done=CHECKS.filter(([k])=>st.checks[k]).length;
@@ -1525,9 +1558,9 @@ function renderBought(){
         return `<div class="citem"><div class="cn">${esc(b.name)}<small>${SUBCAT[b.sub].label} · ${yen(b.yen)}${b.qty>1?' × '+b.qty:''}${b.taxFree?' · 면세':''} · ${esc(b.store||'매장 미기록')} · ${esc(b.date)}${t>0?' · 세금 '+won(t):''}${b.receipt?' · 🧾':''}</small></div><button type="button" class="textbtn" data-redit="${b.id}">고치기</button></div>`; }).join('')
         :'<p class="hint" style="margin:0">구매 목록에서 ‘샀어요’를 누르거나, 가격표를 찍고 ‘샀어요 · 기록’을 누르면 여기에 모여요.</p>'}
     </div>
+    ${st.bought.length?`<div style="margin-bottom:14px">${flowHTML(flowOf(res.rows),{pay:'mixed',title:'산 물건 정산'}).replace('① 매장에서 낼 돈','① 매장에서 낸 돈')}</div>`:''}
     ${st.bought.length?`<div class="card"><h3 style="margin:0 0 8px;font-size:1rem">귀국 신고 도우미</h3>
       <div class="fgrid" style="margin-top:0">
-        <div><span>실제 결제 합계</span><b>${won(paid)}</b></div>
         <div><span>신고 기준 합계</span><b>$${Math.round(res.totalUsd).toLocaleString('en-US')}</b></div>
         <div><span>신고</span><b style="color:${res.totalUsd>allow?'#9B1C22':'inherit'}">${res.totalUsd>allow?'자진신고 대상':'신고 안 해도 됨'}</b></div>
         <div><span>예상 세금</span><b>${won(tax)}</b></div>
@@ -1821,11 +1854,13 @@ function renderFav(){
       <div class="fgrid">
         <div><span>일본 매장가</span><b>${x.jp?yen(x.jp):'—'}</b></div>
         <div><span>${x.krSrc==='kream'?'KREAM 가격':'국내 판매가'}</span><b>${x.krNet?won(x.krNet):'—'}</b></div>
+        <div><span>① 매장에서 낼 돈</span><b>${x.jp?yen(x.upY):'—'}</b></div>
+        <div><span>② 돌려받을 돈</span><b>${x.jp?yen(x.backY):'—'}</b></div>
         <div><span>추천 결제</span><b>${c.best?esc(c.best.k):'—'}</b></div>
         ${c.bestStore?`<div style="grid-column:1/3"><span>추천 구매처</span><b>${esc(c.bestStore.s.name)} <small style="font-weight:400;color:var(--muted)">${esc(c.bestStore.ci.label)}</small></b></div>`:''}
         <div><span>귀국 예상 세금</span><b>${x.jp?won(x.tax):'—'}</b></div>
       </div>
-      ${x.jp?`<ul class="fsteps"><li><b>면세</b> ${taxNote}</li><li><b>귀국</b> 자진신고${x.relief>0?` (감면 ${won(x.relief)} 반영)`:''}${x.formula?` · ${esc(x.formula)}`:''}</li><li><b>태금</b> 단말기에서 엔화(JPY) 결제 선택</li></ul>`:''}
+      ${x.jp?`<ul class="fsteps"><li><b>면세</b> ${taxNote}</li><li><b>귀국</b> 자진신고${x.relief>0?` (감면 ${won(x.relief)} 반영)`:''}${x.formula?` · ${esc(x.formula)}`:''}</li><li><b>결제</b> 단말기에서 엔화(JPY) 결제 선택</li></ul>`:''}
       <button type="button" class="btn fopen" data-fopen="${esc(c.e.k)}">자세히 · 결제 방법별 비교</button>
     </article>`;}).join('');
 }
@@ -1876,7 +1911,7 @@ function renderSheet(full){
       <input type="file" id="photoIn" accept="image/*" hidden>
       <div id="photoRes"></div>
       ${draft.src?`<p class="srcnote">목록 가격 기준: 일본 ${esc(draft.src.jp||'미확인')} · 국내 ${esc(draft.src.kr||'미확인')}. 매장 가격과 다르면 고쳐 주세요.</p>`:''}
-      ${draft.brand&&storeOf(draft.brand)?`<p class="hint" style="margin:-4px 0 12px">삿포로 매장: ${esc(storeOf(draft.brand))}. 다이마루는 면세 수수료 1.55%를 떼고, 외국인 5% 쿠폰은 명품 부티크에 쓸 수 없어요.</p>`:''}
+      ${draft.brand&&storeOf(draft.brand)?`<p class="hint" style="margin:-4px 0 12px">삿포로 매장: ${esc(storeOf(draft.brand))}. 환급 수수료는 다이마루 기준 세전가의 최대 2.3%이고, 외국인 5% 쿠폰은 명품 부티크에 쓸 수 없어요.</p>`:''}
       <div class="seg" id="catSeg">${CATS.map(c=>`<button type="button" data-dcat="${c.k}" aria-pressed="${c.k===cat.k}">${c.label}</button>`).join('')}</div>
       <div class="subchips" id="subChips"></div>
       <input class="namein" data-d="name" placeholder="물건 이름 (선택)" value="${esc(draft.name)}" enterkeyhint="next">
@@ -1895,16 +1930,16 @@ function renderSheet(full){
   renderPreview();
 }
 function renderPreview(){
-  const items = isNew ? st.items.concat([draft]) : st.items.map(i=>i.id===draft.id?draft:i);
+  const items=[draft]; // 이 물건 하나만 살 때 기준
   const x = compute(items).rows.find(r=>r.it.id===draft.id);
   const pv=$('pv'); if(!pv) return;
   const sr=x.sr;
   const note=`귀국 세금: 관세 ${sr.duty}% · 부가세 ${rules.vatRate}%${sr.ex?` · ${man(sr.ex)} 초과 시 개별소비세`:''}`;
   if(!x.jp && !x.kr){ pv.innerHTML=`<p class="hint">${note}</p>`; return; }
   let bd=`<div class="sec">일본에서 결제</div>`+ln('매장 표시가 (세금 포함)',yen(x.incl));
-  if(x.tf){ bd+=ln('소비세 환급','−'+yen(x.base*rules.jpTaxRate/100),'s'); if(x.handlingY>0) bd+=ln('환급 수수료','+'+yen(x.handlingY),'s'); if(x.cashBackY>0) bd+=ln('카드 결제 금액',yen(x.chargedY),'s'); }
+  if(x.tf){ bd+=ln('소비세 환급','−'+yen(x.base*rules.jpTaxRate/100),'s'); if(x.handlingY>0) bd+=ln(`환급 수수료 (세전가의 ${x.feePct}%)`,'+'+yen(x.handlingY),'s'); if(x.cashBackY>0) bd+=ln('카드 결제 금액',yen(x.chargedY),'s'); }
   else if(st.set.taxFree && x.jp) bd+=ln('세전 5,000엔 미만이라 면세 제외','','s');
-  bd+=ln('원화 환산 (기준 환율)',won(x.goodsKRW))+ln('카드 환율·수수료','+'+won(x.fxCost),'s');
+  bd+=ln('환급 뺀 금액을 원화로 (기준 환율)',won(x.goodsKRW))+ln('환전·카드 수수료','+'+won(x.fxCost),'s');
   if(x.cashBackKRW>0) bd+=ln('공항 현금 환급','−'+won(x.cashBackKRW),'s');
   bd+=ln('결제 소계',won(x.payKRW))+`<div class="sec">귀국 세금</div>`+ln('과세가격',won(x.cv));
   if(x.ded>0) bd+=ln('면세한도 공제','−'+won(x.ded),'s');
@@ -1926,6 +1961,7 @@ function renderPreview(){
       ${x.kr&&x.kream?`<div class="kline">백화점 ${won(x.krDept)} · KREAM ${won(x.kream)} → ${x.kream<x.krDept?`KREAM이 ${won(x.krDept-x.kream)} 저렴`:`백화점이 ${won(x.kream-x.krDept)} 저렴`}${!st.set.useKream?' (비교는 백화점 기준)':''}</div>`:''}
       ${x.ready?`<div class="verd ${x.diff>0?'jp':'kr'}"><span>${x.diff>0?'일본이 더 쌉니다':'한국이 더 쌉니다'}</span><b>${won(Math.abs(x.diff))}</b></div>`:''}
     </div>
+    ${x.jp?flowHTML(flowOf([x]),{chips:true,best:payOpts(items,x).opts[0].p}):''}
     ${x.jp?`<details class="bd" ${open?'open':''}><summary>계산 내역 보기</summary>${bd}</details>`:''}
     ${x.jp?stratHTML(items,x):''}
     ${x.jp?customsBox(x):''}`;
@@ -2094,59 +2130,79 @@ sub는 jewel, acc, bag, watch, slg, cloth, shoes, fur 중 하나. confidence는 
 function kreamA(name,extra){ return `<a class="klink" style="margin:0;${extra||''}" href="${kreamURL({name})}" target="_blank" rel="noopener">KREAM 시세 ↗</a>`; }
 function kreamURL(d){ const q=String((d&&d.name)||(d&&SUBCAT[d.sub]?SUBCAT[d.sub].label:'')).replace(/\([^)]*\)/g,' ').replace(/\b[0-9A-Z]{5,}[0-9A-Z-]*\b/g,' ').replace(/\s+/g,' ').trim(); return 'https://kream.co.kr/search?keyword='+encodeURIComponent(q); }
 function daysSince(s){ const t=Date.parse(s); return isNaN(t)?0:(Date.now()-t)/864e5; }
-const TRAVEL_CAP=3000000; // 트래블카드 충전·보유 한도(증액 기준) 참고값
 function payOpts(items,x){
-  const id=x.it.id, F=fx(), r=F.jpy100/100, m=mode(), tf=st.set.taxFree;
+  const id=x.it.id, F=fx(), r=F.jpy100/100;
   const v=p=>{ const o=st.set; st.set=Object.assign({},o,p); try{ return compute(items).rows.find(z=>z.it.id===id); } finally { st.set=o; } };
-  const cc=v(Object.assign({pay:'credit',refund:'card'},PRESETS.credit));
-  const tr=v(Object.assign({pay:'travel',refund:'card'},PRESETS.travel));
-  const ca=v(Object.assign({pay:'cash'},PRESETS.cash));
-  const need=(m==='refund'&&tf&&tr.tf) ? tr.incl*r : tr.chargedY*r;
-  const over=need>TRAVEL_CAP;
-  const trT= over ? tr.jpTotal + cc.fxCost*(1-TRAVEL_CAP/need) : tr.jpTotal;
+  const cc=v(Object.assign({pay:'credit',refund:'card'},presetOf('credit')));
+  const tr=v(Object.assign({pay:'travel',refund:'card'},presetOf('travel')));
+  const ca=v(Object.assign({pay:'cash'},presetOf('cash')));
+  const need=tr.upY*r, over=tr.share>0, trT=tr.jpTotal;
   const needUsd=F.usd?need/F.usd:0;
   const opts=[
-    {k:over?'트래블카드 + 신용카드':'트래블카드',t:trT,n:over?`트래블카드 한도(약 ${man(TRAVEL_CAP)})까지 쓰고 나머지는 신용카드. 매장에 나눠 결제 가능한지 확인하세요.`:'엔화 충전 수수료·해외결제 수수료 없음'},
-    {k:'신용카드',t:cc.jpTotal,n:'환율 가산 약 1% + 해외결제 수수료 약 1.3% (일반 카드 기준)'},
-    {k:'엔화 현금',t:ca.jpTotal,n:needUsd>10000?'미화 1만 달러가 넘는 현금을 가지고 출국하면 세관 신고 대상이고 분실 위험도 커요.':'은행 환전 우대를 받을 때 기준'}
+    {p:'travel',k:over?'트래블카드 + 신용카드':'트래블카드',t:trT,n:over?`트래블카드 한도(약 ${man(TRAVEL_CAP)})까지 쓰고 나머지는 신용카드. 매장에 나눠 결제 가능한지 확인하세요.`:'엔화 충전 수수료·해외결제 수수료 없음'},
+    {p:'credit',k:'신용카드',t:cc.jpTotal,n:'환율 가산 약 1% + 해외결제 수수료 약 1.3% (일반 카드 기준)'},
+    {p:'cash',k:'엔화 현금',t:ca.jpTotal,n:needUsd>10000?'미화 1만 달러가 넘는 현금을 가지고 출국하면 세관 신고 대상이고 분실 위험도 커요.':'은행 환전 우대를 받을 때 기준'}
   ].sort((a,b)=>a.t-b.t);
   return {opts,need,over};
 }
 function stratHTML(items,x){
   const m=mode(), tf=st.set.taxFree;
   const sc=storeCompare(items,x);
-  let opts,need;
-  if(sc.length){
-    const s0=sc[0], o=st.set; st.set=Object.assign({},o,{handling:s0.s.fee});
-    try{ const it2=Object.assign({},x.it,{jp:x.jp*(1-s0.ci.rate/100)}); const items2=items.map(i=>i.id===x.it.id?it2:i); const x2=compute(items2).rows.find(z=>z.it.id===x.it.id); ({opts,need}=payOpts(items2,x2)); }
-    finally{ st.set=o; }
-  } else ({opts,need}=payOpts(items,x));
+  const {opts,need}=payOpts(items,x);
   const best=opts[0];
   const store = x.it.brand && storeOf(x.it.brand) ? storeOf(x.it.brand) : '브랜드 직영 매장 또는 백화점 부티크';
   const p=pctOf(x);
   const steps=[];
   if(sc.length){
     const b=sc[0];
-    steps.push(`<b>어디서</b> ${esc(b.s.name)}(${esc(b.s.area||'')})${sc.length>1?'이 가장 유리해요':'에서 살 수 있어요'}. 면세 수수료 ${b.s.fee}%, ${esc(b.ci.label)}.${b.ci.status==='maybe'?' '+esc(b.s.coupon.how||''):''}`);
+    steps.push(`<b>어디서</b> ${esc(b.s.name)}(${esc(b.s.area||'')})${sc.length>1&&sc[1].total-b.total>=1?'이 가장 유리해요':'에서 살 수 있어요'}${sc.length>1&&sc[1].total-b.total<1?`. ${esc(sc.slice(1).filter(o=>o.total-b.total<1).map(o=>o.s.name).join(', '))}에서 사도 계산 금액은 같아요`:''}. 환급 수수료 ${feeTxt(b.s)}, ${esc(b.ci.label)}.${b.ci.status==='maybe'?` 쿠폰이 되면 약 ${won(b.coupon)} 더 싸져요. ${esc(b.s.coupon.how||'')}`:''}`);
   } else {
-    steps.push(`<b>어디서</b> ${esc(store)}. 일본 내 정가는 어느 매장이나 같고, 백화점 면세 카운터는 보통 1.55%를 수수료로 떼요. 외국인 5% 쿠폰은 명품 부티크·시계에 적용되지 않는 경우가 많아요.`);
+    steps.push(`<b>어디서</b> ${esc(store)}. 일본 내 정가는 어느 매장이나 같고, 면세 환급 수수료는 매장마다 달라요. 외국인 5% 쿠폰은 명품 부티크·시계에 적용되지 않는 경우가 많아요.`);
   }
   if(x.it.note) steps.push(`<b>참고</b> ${esc(x.it.note)}`);
-  steps.push(`<b>무엇으로</b> ${best.k}가 가장 저렴해요. 단말기에 원화(KRW)가 뜨면 거절하고 엔화(JPY)로 결제하세요.${need>5000000?' 신용카드를 쓸 경우 출국 전에 해외 결제 한도를 확인하고 필요하면 일시 상향해 두세요.':''}`);
+  steps.push(`<b>무엇으로</b> ${best.k}${best.p==='cash'?'이':'가'} 가장 저렴해요. 단말기에 원화(KRW)가 뜨면 거절하고 엔화(JPY)로 결제하세요.${need>5000000?' 신용카드를 쓸 경우 출국 전에 해외 결제 한도를 확인하고 필요하면 일시 상향해 두세요.':''}`);
   if(tf && x.tf){
     steps.push(m==='refund'
-      ? '<b>면세</b> 매장에서 여권을 보여 주고 세금 포함가로 결제한 뒤, 출국할 때 공항 세관에서 반출 확인을 받아야 환급돼요. 물건은 위탁 수하물에 넣지 말고 들고 타세요. 환급은 결제한 카드로 취소받으면 그 부분의 해외결제 수수료도 함께 돌아옵니다.'
+      ? '<b>면세</b> 매장에서 여권을 보여 주고 세금 포함가로 결제한 뒤, 출국할 때 공항 세관에서 반출 확인을 받아야 환급돼요. 물건은 위탁 수하물에 넣지 말고 들고 타세요. 환급 방법은 결제할 때 매장에서 등록해요. 카드 환급이면 그 부분의 해외결제 수수료도 함께 돌아온다고 계산했어요.'
       : '<b>면세</b> 결제 전에 여권을 보여 주고 면세 수속을 하세요. 10월 31일까지는 매장에서 바로 면세가로 결제됩니다.');
   }
-  steps.push(`<b>귀국</b> 입국할 때 자진신고하세요. 예상 세금은 ${won(x.tax)}${x.relief>0?`(자진신고 감면 ${won(x.relief)} 반영)`:''}이고, 신고하지 않다가 적발되면 세금의 40%가 가산세로 붙어요.${x.ded>0?' 800달러 면세한도는 1인당 한 번만 적용되므로, 동행이 각자 자기 물건을 사서 신고하면 사람마다 따로 공제받을 수 있어요.':''}`);
+  steps.push(`<b>귀국</b> 입국할 때 자진신고하세요. 예상 세금은 ${won(x.tax)}${x.relief>0?`(자진신고 감면 ${won(x.relief)} 반영)`:''}이고, 신고하지 않았다가 적발되면 세금의 40%가 가산세로 붙어요.${x.ded>0?' 800달러 면세한도는 1인당 한 번만 적용되므로, 동행이 각자 자기 물건을 사서 신고하면 사람마다 따로 공제받을 수 있어요.':''}`);
   if(x.ready) steps.push(p>0 ? `<b>결론</b> 이 방법이면 국내가보다 약 ${(best.t<x.krNet?(x.krNet-best.t)/x.krNet*100:0).toFixed(1)}% (${won(Math.max(0,x.krNet-best.t))}) 저렴해요.` : `<b>결론</b> 세금까지 더하면 국내에서 사는 편이 ${won(Math.abs(x.diff))} 더 저렴해요.`);
   return `<div class="strat"><div class="ct">최적 구매 전략</div>
-    ${sc.length?`<div class="sub2">삿포로 구매처별 (추천 결제 기준)</div><div class="opts">${sc.map((o,i)=>`<div class="opt ${i===0?'best':''}"><span>${i===0&&sc.length>1?'<em>추천</em> ':''}${esc(o.s.name)}<small>${esc(o.s.area||'')} · 수수료 ${o.s.fee}% · ${esc(o.ci.label)}</small></span><b>${won(o.total)}</b></div>`).join('')}</div>`:''}
+    ${sc.length?`<div class="sub2">삿포로 구매처별 (추천 결제 기준)</div><div class="opts">${sc.map((o,i)=>`<div class="opt ${i===0?'best':''}"><span>${i===0&&sc.length>1&&sc[1].total-o.total>=1?'<em>추천</em> ':''}${esc(o.s.name)}<small>${esc(o.s.area||'')} · 환급 수수료 ${feeTxt(o.s)} · ${esc(o.ci.label)}</small></span><b>${won(o.total)}</b></div>`).join('')}</div>`:''}
     <div class="sub2">결제 방법별${sc.length?` (${esc(sc[0].s.name)} 기준)`:''}</div>
     <div class="opts">${opts.map((o,i)=>`<div class="opt ${i===0?'best':''}"><span>${i===0?'<em>추천</em> ':''}${o.k}<small>${o.n}</small></span><b>${won(o.t)}</b></div>`).join('')}</div>
     <ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
-    <p class="hint" style="margin:6px 0 0">결제 방법별 금액은 세금까지 포함한 일본 구매 총비용이에요. 카드사 이벤트 할인 등 개인 혜택은 반영되지 않았습니다.</p></div>`;
+    <p class="hint" style="margin:6px 0 0">여기 금액은 환급과 입국 세금까지 반영한 최종 구매가예요. 할인 쿠폰은 확실하지 않아서 빼고 계산했어요. 카드사 이벤트 할인 등 개인 혜택은 반영되지 않았습니다.</p></div>`;
 }
+/* ---------- 돈의 흐름: 낼 돈 → 돌려받을 돈 → 세금 → 최종 ---------- */
+const PAYS=[['travel','트래블카드'],['credit','신용카드'],['cash','엔화 현금']];
+function flowOf(rows){
+  const sum=k=>rows.reduce((a,x)=>a+(+x[k]||0),0);
+  const upY=sum('upY');
+  return {upY,upKRW:sum('upKRW'),backY:sum('backY'),backKRW:sum('backKRW'),handlingY:sum('handlingY'),tax:sum('tax'),total:sum('jpTotal'),
+    creditY:rows.reduce((a,x)=>a+x.upY*x.share,0), kr:rows.length&&rows.every(x=>x.krNet>0)?sum('krNet'):0,
+    fee:rows.length===1?rows[0].feePct:null, instant:rows.length>0&&rows.every(x=>x.m==='instant'), noTf:rows.length>0&&rows.every(x=>!x.tf)};
+}
+function flowDiff(a,b){ const o=Object.assign({},a); ['upY','upKRW','backY','backKRW','handlingY','tax','total'].forEach(k=>o[k]=a[k]-b[k]); o.creditY=0; return o; }
+function flowHTML(f,o){
+  o=o||{}; const r=fx().jpy100/100||1, s=st.set, pay=o.pay||s.pay;
+  const row=(c,t,sub,y,w,pre)=>`<div class="fl ${c}"><span class="fk"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="fv"><b>${pre||''}${y}</b><small>${w}</small></span></div>`;
+  const netY=f.upY-f.backY, netK=f.upKRW-f.backKRW, dual=(y,k)=>[yen(y),won(k)];
+  const upSub = pay==='travel'&&f.creditY>0 ? `트래블카드 ${yen(f.upY-f.creditY)} + 신용카드 ${yen(f.creditY)}`
+    : pay==='cash' ? '엔화 현금으로 이만큼 준비' : pay==='travel' ? '트래블카드에 이만큼 충전' : pay==='mixed' ? '실제로 결제한 금액' : '카드 한도가 이만큼 필요';
+  const backSub = f.noTf ? '면세를 받지 않는 조건이에요' : f.instant ? '매장에서 이미 면세가로 결제' : `소비세 ${yen(f.backY+f.handlingY)} − 수수료 ${yen(f.handlingY)}${f.fee!=null?` (세전가의 ${f.fee}%)`:''}`;
+  const chips = o.chips ? `<div class="seg fseg">${PAYS.map(([k,l])=>`<button type="button" data-pay="${k}" aria-pressed="${pay===k}">${l}${o.best===k?'<small>추천</small>':''}</button>`).join('')}</div>` : '';
+  const d=f.kr?f.kr-f.total:0;
+  return `<div class="flow"><div class="ct">${o.title||'얼마 내고, 얼마 돌려받나'}</div>${chips}
+    ${row('out','① 매장에서 낼 돈',upSub,...dual(f.upY,f.upKRW))}
+    ${row('in','② 나중에 돌려받을 돈',backSub,...dual(f.backY,f.backKRW),f.backY>0?'−':'')}
+    ${row('sum','일본에서 쓴 돈 (① − ②)','',...dual(netY,netK))}
+    ${row('out','③ 한국 입국 세금',f.tax>0?(s.selfReport?'자진신고 감면을 넣은 금액, 원화로 납부':'원화로 납부'):'면세 범위라 없음',won(f.tax),'약 '+yen(f.tax/r),f.tax>0?'+':'')}
+    ${row('tot','최종 구매가',f.kr?`한국보다 ${won(Math.abs(d))} ${d>=0?'저렴':'비쌈'}`:'',won(f.total),'약 '+yen(f.total/r))}
+    ${f.backY>0?`<p class="hint">②는 출국할 때 공항 세관 확인을 받은 뒤에 들어와요. 그전까지는 ①을 전부 내 돈으로 내야 해요. 받는 방법과 걸리는 시간은 매장마다 다르고, 공항에서 현금으로 받으면 수수료가 더 빠질 수 있어요.</p>`:''}</div>`;
+}
+const flowLine=x=>`낼 돈 ${yen(x.upY)} → 환급 ${yen(x.backY)} · 세금 ${man(x.tax)}`;
 function customsBox(x){
   const usd=fx().usd||1, full=Math.round(x.cv/usd), after=Math.round(x.V/usd);
   return `<div class="cbox"><div class="ct">관세청 ‘여행자 휴대품 예상세액 조회’에 넣을 값</div>
@@ -2240,7 +2296,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.sort){ st.sort=b.dataset.sort; save(); renderItems(); }
   else if(b.dataset.rcat){ st.rankCat=b.dataset.rcat; save(); renderRank(); }
   else if(b.dataset.rsort){ st.rankSort=b.dataset.rsort; save(); renderRank(); }
-  else if(b.dataset.pay){ s.pay=b.dataset.pay; Object.assign(s,PRESETS[s.pay]); save(); renderSettings(); renderRate(); }
+  else if(b.dataset.pay){ s.pay=b.dataset.pay; Object.assign(s,presetOf(s.pay)); save(); renderScreen(); if(draft&&!picking) renderPreview(); if(tagRes) renderTagVerdict(); }
   else if(b.dataset.ref){ s.refund=b.dataset.ref; save(); renderSettings(); }
   else if(b.dataset.tax){ s.taxMethod=b.dataset.tax; save(); renderSettings(); }
   else if(b.dataset.copy){
