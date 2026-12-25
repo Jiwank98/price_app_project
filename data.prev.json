@@ -47,52 +47,66 @@
    },
    {
     "b": "샤넬",
-    "jp": null,
+    "jp": 1318900,
     "kr": 12350000,
     "krAsOf": "2026.07",
     "n": "보이 샤넬 플랩백",
-    "sub": "bag"
+    "sub": "bag",
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://estime.co.jp/column/chanel-price-increase/",
+    "note": "일본 가격은 25cm 기준이에요."
    },
    {
     "b": "샤넬",
-    "jp": null,
+    "jp": 678700,
     "kr": 6355000,
     "krAsOf": "2026.07",
     "n": "클래식 체인 지갑 (WOC)",
-    "sub": "bag"
+    "sub": "bag",
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku"
    },
    {
     "b": "디올",
-    "jp": 910000,
-    "jpAsOf": "2025.09 참고",
+    "jp": 995000,
+    "jpAsOf": "2026.11",
     "kr": 9200000,
     "krAsOf": "2026.07 참고",
     "n": "레이디 디올 미디엄",
-    "sub": "bag"
+    "sub": "bag",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/"
    },
    {
     "b": "디올",
-    "jp": null,
+    "jp": 950000,
     "kr": 8650000,
     "krAsOf": "2026.07",
     "n": "레이디 디올 스몰",
-    "sub": "bag"
+    "sub": "bag",
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/"
    },
    {
     "b": "디올",
     "jp": 710000,
     "jpAsOf": "2026.08",
-    "kr": null,
+    "kr": 6500000,
     "n": "새들백 (그레인드 카프스킨)",
-    "sub": "bag"
+    "sub": "bag",
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.dior.com/ko_kr/fashion/womens-fashion/bags/saddle",
+    "note": "기본 크기 단색 기준이에요. 스몰은 610만원이에요."
    },
    {
     "b": "디올",
     "jp": 540000,
     "jpAsOf": "2026.08",
-    "kr": null,
+    "kr": 4650000,
     "n": "북토트 미디엄 (자수)",
-    "sub": "bag"
+    "sub": "bag",
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.dior.com/ko_kr/fashion/%EC%97%AC%EC%84%B1-%ED%8C%A8%EC%85%98/%EC%97%AC%EC%84%B1-%EA%B0%80%EB%B0%A9/%EC%B9%B4%EB%B0%94%EB%B0%B1",
+    "note": "스트랩 달린 북 커버 자수 모델 기준이에요. 자수에 따라 가격이 달라요."
    },
    {
     "b": "프라다",
@@ -107,17 +121,23 @@
     "b": "프라다",
     "jp": 308000,
     "jpAsOf": "2026 공식",
-    "kr": null,
+    "kr": 2900000,
     "n": "리에디션 2005 리나일론 백",
-    "sub": "bag"
+    "sub": "bag",
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.prada.com/kr/ko/p/%ED%94%84%EB%9D%BC%EB%8B%A4-%EB%A6%AC%EC%97%90%EB%94%94%EC%85%98-2005-%EB%A6%AC%EB%82%98%EC%9D%BC%EB%A1%A0-%EB%B0%B1/1BH204_R064_F0632_V_V9L",
+    "note": "국내가는 블랙 기준이에요. 색상에 따라 295만~305만원인 것도 있어요."
    },
    {
     "b": "프라다",
-    "jp": null,
+    "jp": 638000,
     "kr": 6900000,
     "krAsOf": "2026.01",
     "n": "갤러리아 사피아노 스몰",
-    "sub": "bag"
+    "sub": "bag",
+    "jpAsOf": "공식 사이트",
+    "jpSrc": "https://www.prada.com/jp/ja/p/prada-galleria-small-saffiano-leather-bag/1BA896_NZV_F0002_V_EOO",
+    "note": "일본 가격은 블랙 기준이에요. 색상에 따라 달라요."
    },
    {
     "b": "루이비통",
@@ -149,9 +169,12 @@
     "b": "까르띠에",
     "jp": 1491600,
     "jpAsOf": "2026.01",
-    "kr": null,
+    "kr": 14300000,
     "n": "산토스 드 까르띠에 LM (스틸)",
-    "sub": "watch"
+    "sub": "watch",
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.cartier.com/ko-kr/%EC%8B%9C%EA%B3%84/%EC%BB%AC%EB%A0%89%EC%85%98/%EC%82%B0%ED%86%A0%EC%8A%A4-%EB%93%9C-%EA%B9%8C%EB%A5%B4%EB%9D%A0%EC%97%90/%EC%82%B0%ED%86%A0%EC%8A%A4-%EB%93%9C-%EA%B9%8C%EB%A5%B4%EB%9D%A0%EC%97%90-%EC%9B%8C%EC%B9%98-CRWSSA0018.html",
+    "note": "일본 가격은 2026년 1월 기준이에요. 5월에 시계 가격이 올라 지금은 더 비쌀 수 있어요."
    },
    {
     "b": "까르띠에",
@@ -160,7 +183,8 @@
     "kr": 10500000,
     "krAsOf": "2026.01",
     "n": "러브 브레이슬릿 클래식 (옐로골드)",
-    "sub": "jewel"
+    "sub": "jewel",
+    "note": "국내 가격이 오래된 값이라 지금은 더 비쌀 수 있어요. 매장에서 확인하세요."
    },
    {
     "b": "까르띠에",
@@ -175,9 +199,11 @@
     "b": "까르띠에",
     "jp": 246400,
     "jpAsOf": "2026.01",
-    "kr": null,
+    "kr": 2280000,
     "n": "저스트 앵 끌루 링 스몰 (옐로골드)",
-    "sub": "jewel"
+    "sub": "jewel",
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.cartier.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%A7%81/%EC%A0%80%EC%8A%A4%ED%8A%B8-%EC%95%B5-%EB%81%8C%EB%A3%A8/%EC%A0%80%EC%8A%A4%ED%8A%B8-%EC%95%B5-%EB%81%8C%EB%A3%A8-%EB%A7%81-%EC%8A%A4%EB%AA%B0%28small%29-%EB%AA%A8%EB%8D%B8-CRB4225900.html"
    },
    {
     "b": "반클리프",
@@ -249,12 +275,13 @@
    },
    {
     "b": "불가리",
-    "jp": 577500,
-    "jpAsOf": "2026 공식",
+    "jp": 543400,
+    "jpAsOf": "2026.10 공식",
     "kr": 5300000,
     "krAsOf": "2026.10 공식",
     "n": "디바스 드림 네크리스 (자개·파베·로즈골드) 350062",
-    "sub": "jewel"
+    "sub": "jewel",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026"
    },
    {
     "b": "불가리",
@@ -294,11 +321,13 @@
    },
    {
     "b": "불가리",
-    "jp": null,
+    "jp": 1452000,
     "kr": 14100000,
     "krAsOf": "2026.10 공식",
     "n": "디바스 드림 네크리스 풀파베 (화이트골드) 351099",
-    "sub": "jewel"
+    "sub": "jewel",
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://www.bulgari.com/ja-jp/%E3%82%B8%E3%83%A5%E3%82%A8%E3%83%AA%E3%83%BC/%E3%83%8D%E3%83%83%E3%82%AF%E3%83%AC%E3%82%B9/%E3%83%87%E3%82%A3%E3%83%BC%E3%83%B4%E3%82%A1-%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A0-%E3%83%8D%E3%83%83%E3%82%AF%E3%83%AC%E3%82%B9-%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%89-351099"
    },
    {
     "b": "불가리",
@@ -332,12 +361,9 @@
     "b": "롤렉스",
     "jp": 1683000,
     "jpAsOf": "2026 공식",
-    "kr": 16490000,
-    "krAsOf": "발매가",
-    "kream": 21500000,
-    "kreamAsOf": "2026-09-20",
+    "kr": null,
     "n": "서브마리너 데이트 126610LN",
-    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요.",
+    "note": "국내 정가가 출처마다 달라 비워 뒀어요. 정가 구매는 매장 재고·배정이 있어야 가능해요.",
     "sub": "watch"
    },
    {
@@ -354,11 +380,12 @@
     "b": "롤렉스",
     "jp": 1502600,
     "jpAsOf": "2026.06",
-    "kr": 12390000,
+    "kr": 15630000,
     "krAsOf": "2026.01",
     "n": "데이트저스트 36 126234",
     "note": "다이얼·브레이슬릿에 따라 가격이 달라요. 매장에서 레퍼런스를 확인하세요.",
-    "sub": "watch"
+    "sub": "watch",
+    "krSrc": "https://chicpap.com/blog/2026-1%EC%9B%94-%EB%A1%A4%EB%A0%89%EC%8A%A4-%EA%B0%80%EA%B2%A9-%EC%9D%B8%EC%83%81-%EC%B4%9D%EC%A0%95%EB%A6%AC"
    },
    {
     "b": "롤렉스",
@@ -373,9 +400,12 @@
     "b": "티파니",
     "jp": 478500,
     "jpAsOf": "2026.06",
-    "kr": null,
+    "kr": 4830000,
     "n": "하드웨어 링크 네크리스 (실버)",
-    "sub": "jewel"
+    "sub": "jewel",
+    "krAsOf": "2026.10 공식",
+    "krSrc": "https://www.tiffany.kr/jewelry/necklaces-pendants/tiffany-hardwear-sterling-silver-necklaces-pendants-1155175995.html",
+    "note": "한국·일본 모두 스몰 링크(60153093) 기준이에요."
    },
    {
     "b": "몽클레르",
@@ -384,6 +414,676 @@
     "kr": null,
     "n": "마야 쇼트 다운 재킷",
     "sub": "cloth"
+   },
+   {
+    "b": "디올",
+    "n": "새들백 오블리크 자카드",
+    "sub": "bag",
+    "jp": 710000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": 6500000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.dior.com/ko_kr/fashion/womens-fashion/bags/saddle"
+   },
+   {
+    "b": "디올",
+    "n": "새들백 스몰 (그레인드 카프스킨)",
+    "sub": "bag",
+    "jp": 660000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": 6100000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.dior.com/ko_kr/fashion/womens-fashion/bags/saddle"
+   },
+   {
+    "b": "디올",
+    "n": "새들백 스몰 오블리크 자카드",
+    "sub": "bag",
+    "jp": 660000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": 6100000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.dior.com/ko_kr/fashion/womens-fashion/bags/saddle"
+   },
+   {
+    "b": "디올",
+    "n": "레이디 디 조이 스몰 (램스킨)",
+    "sub": "bag",
+    "jp": 780000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": 7200000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.dior.com/ko_kr/fashion/%E1%84%80%E1%85%A1%E1%84%87%E1%85%A1%E1%86%BC/lady-d-joy"
+   },
+   {
+    "b": "불가리",
+    "n": "비제로원 네크리스 (로즈골드) 335924",
+    "sub": "jewel",
+    "jp": 671000,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": 6550000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.bulgari.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%84%A4%ED%81%AC%EB%A6%AC%EC%8A%A4/%EB%A1%9C%EC%A6%88-%EA%B3%A8%EB%93%9C"
+   },
+   {
+    "b": "불가리",
+    "n": "불가리 불가리 네크리스 (다이아·로즈골드) 361077",
+    "sub": "jewel",
+    "jp": 460900,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": 4480000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.bulgari.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%84%A4%ED%81%AC%EB%A6%AC%EC%8A%A4/%EB%A1%9C%EC%A6%88-%EA%B3%A8%EB%93%9C"
+   },
+   {
+    "b": "불가리",
+    "n": "디바스 드림 네크리스 (말라카이트·파베·로즈골드) 361252",
+    "sub": "jewel",
+    "jp": 632500,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": 6150000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.bulgari.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%84%A4%ED%81%AC%EB%A6%AC%EC%8A%A4/%EB%A1%9C%EC%A6%88-%EA%B3%A8%EB%93%9C"
+   },
+   {
+    "b": "불가리",
+    "n": "비제로원 네크리스 미니 펜던트 (화이트골드) 360310",
+    "sub": "jewel",
+    "jp": 368500,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": 3790000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.bulgari.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%84%A4%ED%81%AC%EB%A6%AC%EC%8A%A4/%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B3%A8%EB%93%9C"
+   },
+   {
+    "b": "불가리",
+    "n": "불가리 불가리 네크리스 (다이아·화이트골드) 361076",
+    "sub": "jewel",
+    "jp": 490600,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": 4770000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.bulgari.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%84%A4%ED%81%AC%EB%A6%AC%EC%8A%A4/%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B3%A8%EB%93%9C"
+   },
+   {
+    "b": "불가리",
+    "n": "비제로원 네크리스 (화이트골드) 352815",
+    "sub": "jewel",
+    "jp": 709500,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": 6900000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.bulgari.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%84%A4%ED%81%AC%EB%A6%AC%EC%8A%A4/%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B3%A8%EB%93%9C"
+   },
+   {
+    "b": "불가리",
+    "n": "비제로원 네크리스 (파베·화이트골드) 351117",
+    "sub": "jewel",
+    "jp": 902000,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": 8650000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.bulgari.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%84%A4%ED%81%AC%EB%A6%AC%EC%8A%A4/%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B3%A8%EB%93%9C"
+   },
+   {
+    "b": "불가리",
+    "n": "세르펜티 바이퍼 네크리스 (풀파베·화이트골드) 357796",
+    "sub": "jewel",
+    "jp": 1738000,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": 16900000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.bulgari.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%84%A4%ED%81%AC%EB%A6%AC%EC%8A%A4/%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B3%A8%EB%93%9C"
+   },
+   {
+    "b": "불가리",
+    "n": "비제로원 네크리스 미니 펜던트 (옐로골드) 359730",
+    "sub": "jewel",
+    "jp": 345400,
+    "jpAsOf": "공식 사이트",
+    "jpSrc": "https://www.bulgari.com/ja-jp/%E3%82%B8%E3%83%A5%E3%82%A8%E3%83%AA%E3%83%BC/%E3%83%8D%E3%83%83%E3%82%AF%E3%83%AC%E3%82%B9/%E3%83%93%E3%83%BC%E3%83%BB%E3%82%BC%E3%83%AD%E3%83%AF%E3%83%B3-%E3%83%8D%E3%83%83%E3%82%AF%E3%83%AC%E3%82%B9-%E3%82%A4%E3%82%A8%E3%83%AD%E3%83%BC%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%89-359730",
+    "kr": 3550000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.bulgari.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%84%A4%ED%81%AC%EB%A6%AC%EC%8A%A4/%EC%84%B8%EB%A5%B4%ED%8E%9C%ED%8B%B0-%EB%84%A4%ED%81%AC%EB%A6%AC%EC%8A%A4-%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B3%A8%EB%93%9C-%EB%B8%94%EB%A3%A8-%EA%B7%B8%EB%A6%B0-355354"
+   },
+   {
+    "b": "까르띠에",
+    "n": "러브 링 스몰 (옐로골드)",
+    "sub": "jewel",
+    "jp": 235400,
+    "jpAsOf": "2026.01",
+    "jpSrc": "https://brandear.jp/articles/cartier-retail-price-increase",
+    "kr": 2190000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.cartier.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%A7%81/love/love-%EB%A7%81-%ED%81%B4%EB%9E%98%EC%8B%9D-%EB%AA%A8%EB%8D%B8--CRB4084600.html"
+   },
+   {
+    "b": "까르띠에",
+    "n": "러브 링 클래식 (옐로골드)",
+    "sub": "jewel",
+    "jp": 358600,
+    "jpAsOf": "2026.01",
+    "jpSrc": "https://brandear.jp/articles/cartier-retail-price-increase",
+    "kr": 3330000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.cartier.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%A7%81/love/love-%EB%A7%81-%ED%81%B4%EB%9E%98%EC%8B%9D-%EB%AA%A8%EB%8D%B8--CRB4084600.html"
+   },
+   {
+    "b": "까르띠에",
+    "n": "러브 링 클래식 (플래티넘)",
+    "sub": "jewel",
+    "jp": 737000,
+    "jpAsOf": "2026.01",
+    "jpSrc": "https://www.brandadorer.com/column/cartier-price-increase/",
+    "kr": 6850000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.cartier.com/ko-kr/%EC%A3%BC%EC%96%BC%EB%A6%AC/%EB%A7%81/love/love-%EB%A7%81-%ED%81%B4%EB%9E%98%EC%8B%9D-%EB%AA%A8%EB%8D%B8--CRB4084600.html"
+   },
+   {
+    "b": "까르띠에",
+    "n": "트리니티 링 스몰",
+    "sub": "jewel",
+    "jp": 289300,
+    "jpAsOf": "2026.01",
+    "jpSrc": "https://brandear.jp/articles/cartier-retail-price-increase",
+    "kr": 2690000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.cartier.com/ko-kr/%EC%A0%9C%EC%95%88/%EA%B9%8C%EB%A5%B4%EB%9D%A0%EC%97%90-%EC%BB%A4%ED%94%8C%EB%A7%81-%EC%A0%9C%EC%95%88/"
+   },
+   {
+    "b": "까르띠에",
+    "n": "트리니티 링 클래식",
+    "sub": "jewel",
+    "jp": 399960,
+    "jpAsOf": "2026.01",
+    "jpSrc": "https://brandear.jp/articles/cartier-retail-price-increase",
+    "kr": 3700000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.cartier.com/ko-kr/%EC%A0%9C%EC%95%88/%EA%B9%8C%EB%A5%B4%EB%9D%A0%EC%97%90-%EC%BB%A4%ED%94%8C%EB%A7%81-%EC%A0%9C%EC%95%88/"
+   },
+   {
+    "b": "까르띠에",
+    "n": "발롱 블루 28mm 스틸 WSBB0073",
+    "sub": "watch",
+    "jp": 902000,
+    "jpAsOf": "2026.05",
+    "jpSrc": "https://www.g-rare.com/column/cartier-price-increase/",
+    "kr": 8800000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.cartier.com/ko-kr/%EC%8B%9C%EA%B3%84/%EC%BB%AC%EB%A0%89%EC%85%98/%EB%B0%9C%EB%A1%B1-%EB%93%9C-%EA%B9%8C%EB%A5%B4%EB%9D%A0%EC%97%90/%EB%B0%9C%EB%A1%B1-%EB%B8%94%EB%A3%A8-%EB%93%9C-%EA%B9%8C%EB%A5%B4%EB%9D%A0%EC%97%90-%EC%9B%8C%EC%B9%98-CRWSBB0073.html"
+   },
+   {
+    "b": "까르띠에",
+    "n": "발롱 블루 33mm 스틸 WSBB0044",
+    "sub": "watch",
+    "jp": 1108800,
+    "jpAsOf": "2026.05",
+    "jpSrc": "https://www.g-rare.com/column/cartier-price-increase/",
+    "kr": 10800000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.cartier.com/ko-kr/%EC%8B%9C%EA%B3%84/%EC%BB%AC%EB%A0%89%EC%85%98/%EB%B0%9C%EB%A1%B1-%EB%93%9C-%EA%B9%8C%EB%A5%B4%EB%9D%A0%EC%97%90/%EB%B0%9C%EB%A1%B1-%EB%B8%94%EB%A3%A8-%EB%93%9C-%EA%B9%8C%EB%A5%B4%EB%9D%A0%EC%97%90-%EC%9B%8C%EC%B9%98-CRWSBB0044.html"
+   },
+   {
+    "b": "까르띠에",
+    "n": "산토스 드 까르띠에 MM (스틸) WSSA0029",
+    "sub": "watch",
+    "jp": 1399200,
+    "jpAsOf": "2026.05",
+    "jpSrc": "https://piazo.jp/article/20220801-cartier-retail-price-list/",
+    "kr": 13100000,
+    "krAsOf": "공식 사이트",
+    "krSrc": "https://www.cartier.com/ko-kr/%EC%8B%9C%EA%B3%84/%EC%BB%AC%EB%A0%89%EC%85%98/%EC%82%B0%ED%86%A0%EC%8A%A4-%EB%93%9C-%EA%B9%8C%EB%A5%B4%EB%9D%A0%EC%97%90/%EC%82%B0%ED%86%A0%EC%8A%A4-%EB%93%9C-%EA%B9%8C%EB%A5%B4%EB%9D%A0%EC%97%90-%EC%9B%8C%EC%B9%98-CRWSSA0018.html"
+   },
+   {
+    "b": "롤렉스",
+    "n": "오이스터 퍼페추얼 41 134300",
+    "sub": "watch",
+    "jp": 1045000,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": 10870000,
+    "krAsOf": "2026.01",
+    "krSrc": "https://chicpap.com/blog/2026-1%EC%9B%94-%EB%A1%A4%EB%A0%89%EC%8A%A4-%EA%B0%80%EA%B2%A9-%EC%9D%B8%EC%83%81-%EC%B4%9D%EC%A0%95%EB%A6%AC",
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "GMT-마스터 II 126710GRNR (주빌리)",
+    "sub": "watch",
+    "jp": 1780900,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "GMT-마스터 II 126710BLNR (주빌리)",
+    "sub": "watch",
+    "jp": 1780900,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "익스플로러 36 124270",
+    "sub": "watch",
+    "jp": 1177000,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "익스플로러 40 224270",
+    "sub": "watch",
+    "jp": 1241900,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "익스플로러 II 226570",
+    "sub": "watch",
+    "jp": 1576300,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "에어킹 126900",
+    "sub": "watch",
+    "jp": 1208900,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "오이스터 퍼페추얼 36 126000",
+    "sub": "watch",
+    "jp": 996600,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "오이스터 퍼페추얼 34 124200",
+    "sub": "watch",
+    "jp": 947100,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "오이스터 퍼페추얼 31 277200",
+    "sub": "watch",
+    "jp": 930600,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "오이스터 퍼페추얼 28 276200",
+    "sub": "watch",
+    "jp": 914100,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "데이트저스트 36 126200",
+    "sub": "watch",
+    "jp": 1208900,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "데이트저스트 41 126300",
+    "sub": "watch",
+    "jp": 1323300,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "롤렉스",
+    "n": "서브마리너 데이트 126610LV (그린)",
+    "sub": "watch",
+    "jp": 1764400,
+    "jpAsOf": "2026.06",
+    "jpSrc": "https://wismoney.jp/kadupul/rolex-official-price-list/",
+    "kr": null,
+    "note": "정가 구매는 매장 재고·배정이 있어야 가능해요."
+   },
+   {
+    "b": "샤넬",
+    "n": "미니 클래식 핸드백 (20cm)",
+    "sub": "bag",
+    "jp": 964700,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "코코핸들 19cm",
+    "sub": "bag",
+    "jp": 1070300,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "코코핸들 24cm",
+    "sub": "bag",
+    "jp": 1166000,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "코코핸들 29cm",
+    "sub": "bag",
+    "jp": 1280400,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "샤넬 25 미니",
+    "sub": "bag",
+    "jp": 1108800,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "샤넬 25 스몰",
+    "sub": "bag",
+    "jp": 1146200,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "샤넬 25 미디엄",
+    "sub": "bag",
+    "jp": 1223200,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "샤넬 25 라지",
+    "sub": "bag",
+    "jp": 1337600,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "샤넬 22 미니",
+    "sub": "bag",
+    "jp": 964700,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "샤넬 22 스몰",
+    "sub": "bag",
+    "jp": 1080200,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "샤넬 22 미디엄",
+    "sub": "bag",
+    "jp": 1137400,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "보이 샤넬 스몰",
+    "sub": "bag",
+    "jp": 1184700,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "2.55 미니",
+    "sub": "bag",
+    "jp": 964700,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "2.55 핸드백",
+    "sub": "bag",
+    "jp": 2006400,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "클래식 스몰 플랩 지갑",
+    "sub": "slg",
+    "jp": 189200,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "클래식 카드케이스",
+    "sub": "slg",
+    "jp": 91300,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "클래식 지퍼 동전지갑",
+    "sub": "slg",
+    "jp": 122100,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "샤넬",
+    "n": "발레리나 플랫 (램스킨)",
+    "sub": "shoes",
+    "jp": 184800,
+    "jpAsOf": "2026.07",
+    "jpSrc": "https://marimo-blog.com/chanel_kakaku",
+    "kr": null
+   },
+   {
+    "b": "디올",
+    "n": "레이디 디올 미니",
+    "sub": "bag",
+    "jp": 815000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": null
+   },
+   {
+    "b": "디올",
+    "n": "레이디 디올 라지",
+    "sub": "bag",
+    "jp": 1100000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": null
+   },
+   {
+    "b": "디올",
+    "n": "레이디 디 조이 미디엄",
+    "sub": "bag",
+    "jp": 850000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": null
+   },
+   {
+    "b": "디올",
+    "n": "레이디 디 조이 마이크로",
+    "sub": "bag",
+    "jp": 550000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": null
+   },
+   {
+    "b": "디올",
+    "n": "북토트 미니",
+    "sub": "bag",
+    "jp": 390000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": null
+   },
+   {
+    "b": "디올",
+    "n": "디올 투주르 버티컬 스몰",
+    "sub": "bag",
+    "jp": 500000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": null
+   },
+   {
+    "b": "디올",
+    "n": "디올 바비 이스트웨스트",
+    "sub": "bag",
+    "jp": 540000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": null
+   },
+   {
+    "b": "디올",
+    "n": "레이디 디올 로터스 지갑",
+    "sub": "slg",
+    "jp": 98000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": null
+   },
+   {
+    "b": "디올",
+    "n": "로즈 드 방 브레이슬릿 (옐로골드·자개)",
+    "sub": "jewel",
+    "jp": 395000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": null
+   },
+   {
+    "b": "디올",
+    "n": "로즈 드 방 네크리스",
+    "sub": "jewel",
+    "jp": 420000,
+    "jpAsOf": "2026.11",
+    "jpSrc": "https://estime.co.jp/column/dior-price-increase/",
+    "kr": null
+   },
+   {
+    "b": "불가리",
+    "n": "디바스 드림 네크리스 (오닉스·파베·옐로골드) 361838",
+    "sub": "jewel",
+    "jp": 577500,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": null
+   },
+   {
+    "b": "불가리",
+    "n": "디바스 드림 네크리스 (터쿼이즈·파베·옐로골드) 361440",
+    "sub": "jewel",
+    "jp": 654500,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": null
+   },
+   {
+    "b": "불가리",
+    "n": "투보가스 네크리스 (로즈골드) 361367",
+    "sub": "jewel",
+    "jp": 588500,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": null
+   },
+   {
+    "b": "불가리",
+    "n": "카보숑 네크리스 (로즈골드) 361199",
+    "sub": "jewel",
+    "jp": 693000,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": null
+   },
+   {
+    "b": "불가리",
+    "n": "세르펜티 바이퍼 네크리스 (로즈골드) 360349",
+    "sub": "jewel",
+    "jp": 2299000,
+    "jpAsOf": "2026.10 공식",
+    "jpSrc": "https://kawaii-note.com/article/bvlgari-necklace-price-list-2026",
+    "kr": null
    },
    {
     "b": "루이비통",
@@ -471,14 +1171,14 @@
     "sub": "bag"
    }
   ],
-  "updatedAt": "2026-10-28"
+  "updatedAt": "2026-12-24"
  },
  "market": {
-  "jpy100": 826.99,
-  "usd": 1338.19,
-  "asOf": "2026-12-24 12:43",
+  "jpy100": 824.21,
+  "usd": 1334.69,
+  "asOf": "2026-12-25 12:25",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-24T03:43:39.647Z",
+  "updatedAt": "2026-12-25T03:25:09.603Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -851,11 +1551,15 @@
    {
     "d": "2026-12-24",
     "v": 826.99
+   },
+   {
+    "d": "2026-12-25",
+    "v": 824.21
    }
   ]
  },
  "news": {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "items": [
    {
     "date": "2026-12-10",
@@ -1013,7 +1717,7 @@
   "refundStart": "2026-11-01",
   "reliefCap": 200000,
   "reliefRate": 30,
-  "reviewedAt": "2026-12-23",
+  "reviewedAt": "2026-12-24",
   "simple": {
    "jewel": {
     "base": 721200,
@@ -1076,33 +1780,33 @@
   "vatRate": 10,
   "checked": {
    "allowanceUsd": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "reliefRate": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "reliefCap": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "jpTaxRate": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
    },
    "jpMinYen": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
    },
    "vatRate": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.single": {
@@ -1111,13 +1815,13 @@
     "url": "https://unipass.customs.go.kr/csp/myc/custsppt/cmmn/NtarBrkdMtCtr/openMYC0605014Q.do?ntarId=202302272114"
    },
    "simple.cloth": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.other": {
-    "at": "2026-12-23",
-    "run": "2026-12-23T07:09:27.144Z",
+    "at": "2026-12-24",
+    "run": "2026-12-24T03:43:39.767Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    }
   },
@@ -1180,9 +1884,11 @@
      "how": "SHOPPING COUPON 화면과 여권을 계산할 때 보여 줘요.",
      "rate": 5
     },
-    "fee": 1.55,
+    "fee": 2.3,
     "id": "mitsukoshi",
-    "name": "삿포로 미쓰코시"
+    "name": "삿포로 미쓰코시",
+    "feeEst": true,
+    "feeNote": "11월부터 수수료를 떼고 돌려주지만 요율은 공개하지 않았어요. 2.3%는 같은 그룹 신주쿠 이세탄의 확인 사례를 참고한 값이에요. 환급은 본인 명의 신용카드나 알리페이·위챗페이로 받아요."
    },
    {
     "area": "오도리",
@@ -1205,43 +1911,47 @@
      "how": "오도리관 9층 면세 카운터에서 여권으로 쿠폰(게스트카드)을 받아요.",
      "rate": 5
     },
-    "fee": 1.55,
+    "fee": 2.3,
     "id": "maruiimai",
-    "name": "마루이이마이 삿포로 본점"
+    "name": "마루이이마이 삿포로 본점",
+    "feeEst": true,
+    "feeNote": "11월부터 수수료를 떼고 돌려주지만 요율은 공개하지 않았어요. 2.3%는 같은 그룹 신주쿠 이세탄의 확인 사례를 참고한 값이에요. 환급은 본인 명의 신용카드나 알리페이·위챗페이로 받아요."
    }
   ],
-  "updatedAt": "2026-12-23"
+  "updatedAt": "2026-12-24"
  },
  "lastUpdate": {
-  "at": "2026-12-23T07:09:51.448Z",
+  "at": "2026-12-24T03:43:55.293Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
    "백화점 공식 페이지 확인: 바뀐 점 없음",
-   "날짜를 확인하지 못한 소식 2개를 뺐어요: 롤렉스 'GMT마스터II' 등 최대 8% 가격 인상, 금값 급등 영향 / 74년 만의 개혁으로 면세가 '나중에 환급' 방식으로 바뀜",
    "면세·관세 규정 8개를 모두 확인해 규정 확인일을 오늘로 바꿨어요"
   ],
   "summary": [],
   "usage": [
    {
     "model": "claude-haiku-5-5",
-    "in": 579,
-    "out": 931,
+    "in": 641,
+    "out": 710,
     "searches": 0,
-    "usd": 0.0005233999999999999
+    "usd": 0.00041910000000000005
    },
    {
     "model": "claude-haiku-5-5",
-    "in": 32641,
-    "out": 3243,
-    "searches": 4,
-    "usd": 0.0448856
+    "in": 13030,
+    "out": 961,
+    "searches": 1,
+    "usd": 0.0117835
    }
   ],
-  "costUsd": 0.0454
+  "costUsd": 0.0122
  },
  "auto": {
   "seen": [
+   "da3ea20d339bb34e",
+   "0c1f6c2150fb609e",
+   "1425cf2de69f56d2",
    "4a27bec9da64b096",
    "e91dfe59d5a2bbfe",
    "99b893852cf5ee75",
