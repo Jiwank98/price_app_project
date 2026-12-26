@@ -1174,11 +1174,11 @@
   "updatedAt": "2026-12-24"
  },
  "market": {
-  "jpy100": 824.21,
-  "usd": 1334.69,
-  "asOf": "2026-12-25 12:25",
+  "jpy100": 824.86,
+  "usd": 1335.39,
+  "asOf": "2026-12-26 12:25",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-25T03:25:09.603Z",
+  "updatedAt": "2026-12-26T03:25:01.072Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -1555,11 +1555,15 @@
    {
     "d": "2026-12-25",
     "v": 824.21
+   },
+   {
+    "d": "2026-12-26",
+    "v": 824.86
    }
   ]
  },
  "news": {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "items": [
    {
     "date": "2026-12-10",
@@ -1717,7 +1721,7 @@
   "refundStart": "2026-11-01",
   "reliefCap": 200000,
   "reliefRate": 30,
-  "reviewedAt": "2026-12-24",
+  "reviewedAt": "2026-12-25",
   "simple": {
    "jewel": {
     "base": 721200,
@@ -1780,33 +1784,33 @@
   "vatRate": 10,
   "checked": {
    "allowanceUsd": {
-    "at": "2026-12-24",
-    "run": "2026-12-24T03:43:39.767Z",
+    "at": "2026-12-25",
+    "run": "2026-12-25T03:25:09.715Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "reliefRate": {
-    "at": "2026-12-24",
-    "run": "2026-12-24T03:43:39.767Z",
+    "at": "2026-12-25",
+    "run": "2026-12-25T03:25:09.715Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "reliefCap": {
-    "at": "2026-12-24",
-    "run": "2026-12-24T03:43:39.767Z",
+    "at": "2026-12-25",
+    "run": "2026-12-25T03:25:09.715Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "jpTaxRate": {
-    "at": "2026-12-24",
-    "run": "2026-12-24T03:43:39.767Z",
+    "at": "2026-12-25",
+    "run": "2026-12-25T03:25:09.715Z",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
    },
    "jpMinYen": {
-    "at": "2026-12-24",
-    "run": "2026-12-24T03:43:39.767Z",
+    "at": "2026-12-25",
+    "run": "2026-12-25T03:25:09.715Z",
     "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
    },
    "vatRate": {
-    "at": "2026-12-24",
-    "run": "2026-12-24T03:43:39.767Z",
+    "at": "2026-12-25",
+    "run": "2026-12-25T03:25:09.715Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.single": {
@@ -1815,13 +1819,13 @@
     "url": "https://unipass.customs.go.kr/csp/myc/custsppt/cmmn/NtarBrkdMtCtr/openMYC0605014Q.do?ntarId=202302272114"
    },
    "simple.cloth": {
-    "at": "2026-12-24",
-    "run": "2026-12-24T03:43:39.767Z",
+    "at": "2026-12-25",
+    "run": "2026-12-25T03:25:09.715Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.other": {
-    "at": "2026-12-24",
-    "run": "2026-12-24T03:43:39.767Z",
+    "at": "2026-12-25",
+    "run": "2026-12-25T03:25:09.715Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    }
   },
@@ -1918,10 +1922,10 @@
     "feeNote": "11월부터 수수료를 떼고 돌려주지만 요율은 공개하지 않았어요. 2.3%는 같은 그룹 신주쿠 이세탄의 확인 사례를 참고한 값이에요. 환급은 본인 명의 신용카드나 알리페이·위챗페이로 받아요."
    }
   ],
-  "updatedAt": "2026-12-24"
+  "updatedAt": "2026-12-25"
  },
  "lastUpdate": {
-  "at": "2026-12-24T03:43:55.293Z",
+  "at": "2026-12-25T03:25:21.375Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
@@ -1932,23 +1936,24 @@
   "usage": [
    {
     "model": "claude-haiku-5-5",
-    "in": 641,
-    "out": 710,
+    "in": 478,
+    "out": 700,
     "searches": 0,
-    "usd": 0.00041910000000000005
+    "usd": 0.0003978
    },
    {
     "model": "claude-haiku-5-5",
-    "in": 13030,
-    "out": 961,
+    "in": 13089,
+    "out": 471,
     "searches": 1,
-    "usd": 0.0117835
+    "usd": 0.0115444
    }
   ],
-  "costUsd": 0.0122
+  "costUsd": 0.0119
  },
  "auto": {
   "seen": [
+   "7c2635e1b9a8bf8e",
    "da3ea20d339bb34e",
    "0c1f6c2150fb609e",
    "1425cf2de69f56d2",
@@ -1977,14 +1982,14 @@
   "rulesByCode": 8,
   "lastFull": "2026-12-23T05:31:52.125Z",
   "checks": [
-   "jpMinYen|www.mlit.go.jp|읽음 5000",
    "jpTaxRate|www.nta.go.jp|읽음 10,10",
-   "reliefRate|www.easylaw.go.kr|읽음 30",
-   "reliefCap|www.easylaw.go.kr|읽음 200000",
+   "jpMinYen|www.mlit.go.jp|읽음 5000",
    "allowanceUsd|www.easylaw.go.kr|읽음 800",
    "vatRate|www.easylaw.go.kr|읽음 10",
    "simple.other|www.easylaw.go.kr|읽음 15",
-   "simple.cloth|www.easylaw.go.kr|읽음 18"
+   "simple.cloth|www.easylaw.go.kr|읽음 18",
+   "reliefRate|www.easylaw.go.kr|읽음 30",
+   "reliefCap|www.easylaw.go.kr|읽음 200000"
   ]
  }
 }
