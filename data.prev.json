@@ -1174,11 +1174,11 @@
   "updatedAt": "2026-12-24"
  },
  "market": {
-  "jpy100": 823.74,
-  "usd": 1333.8,
-  "asOf": "2026-12-28 12:22",
+  "jpy100": 823.38,
+  "usd": 1338.6,
+  "asOf": "2026-12-29 13:59",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-28T03:22:59.854Z",
+  "updatedAt": "2026-12-29T04:59:01.595Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -1567,12 +1567,40 @@
    {
     "d": "2026-12-28",
     "v": 823.74
+   },
+   {
+    "d": "2026-12-29",
+    "v": 823.38
    }
   ]
  },
  "news": {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "items": [
+   {
+    "date": "2026-12-01",
+    "tag": "백화점·면세 제도",
+    "title": "11월 백화점 방일객 판매가 대폭 감소…면세 제도 변경이 영향인 듯",
+    "body": "대형 백화점 3사의 11월 면세 매출이 전년 동월 대비 5~29% 줄었고, 면세 방식 변경의 영향일 가능성이 제기됐다. 기사 발행은 2026년 12월 1일로 확인된다.",
+    "src": "時事通信(jiji.com)",
+    "url": "https://www.jiji.com/jc/article?k=2026120100990&g=eco"
+   },
+   {
+    "date": "2026-12-27",
+    "tag": "구찌",
+    "title": "가죽값 절반됐는데 가방값 100만원 올렸다…구찌 CEO “우리가 고객 속인 것”",
+    "body": "구찌 CEO가 사내 회의에서 고객을 속였다고 말한 영상이 유출돼 논란이 됐고, 이탈리아 소비자단체가 경쟁당국에 신고했다. 이 보도 URL의 날짜는 2026년 12월 27일이며, 국내 기사들은 날짜를 확인하지 못했다.",
+    "src": "Lenta.ru",
+    "url": "https://lenta.ru/news/2026/12/27/glava-gucci-rasskazala-ob-obmane-pokupateley-pri-prodazhe-sumok"
+   },
+   {
+    "date": "2026-12-09",
+    "tag": "오모카도·하라카도",
+    "title": "오모카도·하라카도의 면세 카운터를 주변 점포에 개방, '마치고토 면세'로",
+    "body": "오모카도·하라카도의 免税 카운터를 주변 소매점에 개방하는 내용의 보도자료로, 2026년 12월 9일 10시 발표로 확인된다. 목록의 12월 16일 날짜보다 앞선 날짜다.",
+    "src": "PR TIMES(シブヤスタートアップス 보도자료)",
+    "url": "https://prtimes.jp/main/html/rd/p/000000013.000127454.html"
+   },
    {
     "date": "2026-12-25",
     "tag": "일본 면세 제도",
@@ -1769,7 +1797,7 @@
   "refundStart": "2026-11-01",
   "reliefCap": 200000,
   "reliefRate": 30,
-  "reviewedAt": "2026-12-27",
+  "reviewedAt": "2026-12-28",
   "simple": {
    "jewel": {
     "base": 721200,
@@ -1832,33 +1860,33 @@
   "vatRate": 10,
   "checked": {
    "allowanceUsd": {
-    "at": "2026-12-27",
-    "run": "2026-12-27T02:53:11.670Z",
+    "at": "2026-12-28",
+    "run": "2026-12-28T03:22:59.948Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "reliefRate": {
-    "at": "2026-12-27",
-    "run": "2026-12-27T02:53:11.670Z",
+    "at": "2026-12-28",
+    "run": "2026-12-28T03:22:59.948Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "reliefCap": {
-    "at": "2026-12-27",
-    "run": "2026-12-27T02:53:11.670Z",
+    "at": "2026-12-28",
+    "run": "2026-12-28T03:22:59.948Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "jpTaxRate": {
-    "at": "2026-12-27",
-    "run": "2026-12-27T02:53:11.670Z",
+    "at": "2026-12-28",
+    "run": "2026-12-28T03:22:59.948Z",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
    },
    "jpMinYen": {
-    "at": "2026-12-27",
-    "run": "2026-12-27T02:53:11.670Z",
+    "at": "2026-12-28",
+    "run": "2026-12-28T03:22:59.948Z",
     "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
    },
    "vatRate": {
-    "at": "2026-12-27",
-    "run": "2026-12-27T02:53:11.670Z",
+    "at": "2026-12-28",
+    "run": "2026-12-28T03:22:59.948Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.single": {
@@ -1867,13 +1895,13 @@
     "url": "https://unipass.customs.go.kr/csp/myc/custsppt/cmmn/NtarBrkdMtCtr/openMYC0605014Q.do?ntarId=202302272114"
    },
    "simple.cloth": {
-    "at": "2026-12-27",
-    "run": "2026-12-27T02:53:11.670Z",
+    "at": "2026-12-28",
+    "run": "2026-12-28T03:22:59.948Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.other": {
-    "at": "2026-12-27",
-    "run": "2026-12-27T02:53:11.670Z",
+    "at": "2026-12-28",
+    "run": "2026-12-28T03:22:59.948Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    }
   },
@@ -1970,38 +1998,44 @@
     "feeNote": "11월부터 수수료를 떼고 돌려주지만 요율은 공개하지 않았어요. 2.3%는 같은 그룹 신주쿠 이세탄의 확인 사례를 참고한 값이에요. 환급은 본인 명의 신용카드나 알리페이·위챗페이로 받아요."
    }
   ],
-  "updatedAt": "2026-12-27"
+  "updatedAt": "2026-12-28"
  },
  "lastUpdate": {
-  "at": "2026-12-27T02:53:21.461Z",
+  "at": "2026-12-28T03:23:24.468Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
    "백화점 공식 페이지 확인: 바뀐 점 없음",
-   "새 소식 1개: 11월 백화점 매출 1.0% 감소, 면세 제도 변경으로 인바운드 급감",
+   "새 소식 3개: 11월 백화점 방일객 판매가 대폭 감소…면세 제도 변경이 영향인 듯 / 가죽값 절반됐는데 가방값 100만원 올렸다…구찌 CEO “우리가 고객 속인 것” / 오모카도·하라카도의 면세 카운터를 주변 점포에 개방, '마치고토 면세'로",
    "면세·관세 규정 8개를 모두 확인해 규정 확인일을 오늘로 바꿨어요"
   ],
   "summary": [],
   "usage": [
    {
     "model": "claude-haiku-5-5",
-    "in": 489,
-    "out": 362,
+    "in": 808,
+    "out": 1930,
     "searches": 0,
-    "usd": 0.0002299
+    "usd": 0.0010458
    },
    {
     "model": "claude-haiku-5-5",
-    "in": 12766,
-    "out": 767,
-    "searches": 1,
-    "usd": 0.0116601
+    "in": 31608,
+    "out": 2123,
+    "searches": 4,
+    "usd": 0.0442223
    }
   ],
-  "costUsd": 0.0119
+  "costUsd": 0.0453
  },
  "auto": {
   "seen": [
+   "bc0ffb1c08589302",
+   "4f59d07dce005934",
+   "e9ccce70099b4551",
+   "a95aa6935e62b91a",
+   "1dc76c5114348be7",
+   "c84b6fb4c325173a",
    "37e23fc9289b4208",
    "ab9cd7b222cd7f4e",
    "1c1fff213913beb7",
@@ -2046,13 +2080,13 @@
   "lastFull": "2026-12-23T05:31:52.125Z",
   "checks": [
    "jpMinYen|www.mlit.go.jp|읽음 5000",
+   "jpTaxRate|www.nta.go.jp|읽음 10,10",
    "reliefRate|www.easylaw.go.kr|읽음 30",
    "reliefCap|www.easylaw.go.kr|읽음 200000",
    "allowanceUsd|www.easylaw.go.kr|읽음 800",
    "vatRate|www.easylaw.go.kr|읽음 10",
    "simple.other|www.easylaw.go.kr|읽음 15",
-   "simple.cloth|www.easylaw.go.kr|읽음 18",
-   "jpTaxRate|www.nta.go.jp|읽음 10,10"
+   "simple.cloth|www.easylaw.go.kr|읽음 18"
   ]
  }
 }

@@ -1174,11 +1174,11 @@
   "updatedAt": "2026-12-24"
  },
  "market": {
-  "jpy100": 823.74,
-  "usd": 1333.8,
-  "asOf": "2026-12-29 03:08",
+  "jpy100": 823.38,
+  "usd": 1338.6,
+  "asOf": "2026-12-29 13:59",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-28T18:08:04.340Z",
+  "updatedAt": "2026-12-29T04:59:01.595Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -1570,13 +1570,21 @@
    },
    {
     "d": "2026-12-29",
-    "v": 823.74
+    "v": 823.38
    }
   ]
  },
  "news": {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "items": [
+   {
+    "date": "2026-12-01",
+    "tag": "일본 면세 제도",
+    "title": "일본 백화점 면세 매출 전년 동월 대비 감소, 신제도 영향 추정",
+    "body": "일본 백화점 대형 4사가 2026년 11월 매출 速報를 1일에 발표했고, 리펀드 방식 전환 첫 달이라 4사 면세 매출이 약 1~3할 줄었다. 한 달 뒤 일본백화점협회 집계에서는 전국 면세 매출이 전년 대비 17.8% 감소한 것으로 나왔다.",
+    "src": "WWDJAPAN",
+    "url": "https://www.wwdjapan.com/articles/2566031"
+   },
    {
     "date": "2026-12-01",
     "tag": "백화점·면세 제도",
@@ -1797,7 +1805,7 @@
   "refundStart": "2026-11-01",
   "reliefCap": 200000,
   "reliefRate": 30,
-  "reviewedAt": "2026-12-28",
+  "reviewedAt": "2026-12-29",
   "simple": {
    "jewel": {
     "base": 721200,
@@ -1860,33 +1868,33 @@
   "vatRate": 10,
   "checked": {
    "allowanceUsd": {
-    "at": "2026-12-28",
-    "run": "2026-12-28T03:22:59.948Z",
+    "at": "2026-12-29",
+    "run": "2026-12-29T04:59:01.688Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "reliefRate": {
-    "at": "2026-12-28",
-    "run": "2026-12-28T03:22:59.948Z",
+    "at": "2026-12-29",
+    "run": "2026-12-29T04:59:01.688Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "reliefCap": {
-    "at": "2026-12-28",
-    "run": "2026-12-28T03:22:59.948Z",
+    "at": "2026-12-29",
+    "run": "2026-12-29T04:59:01.688Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
    },
    "jpTaxRate": {
-    "at": "2026-12-28",
-    "run": "2026-12-28T03:22:59.948Z",
+    "at": "2026-12-29",
+    "run": "2026-12-29T04:59:01.688Z",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
    },
    "jpMinYen": {
-    "at": "2026-12-28",
-    "run": "2026-12-28T03:22:59.948Z",
+    "at": "2026-12-29",
+    "run": "2026-12-29T04:59:01.688Z",
     "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
    },
    "vatRate": {
-    "at": "2026-12-28",
-    "run": "2026-12-28T03:22:59.948Z",
+    "at": "2026-12-29",
+    "run": "2026-12-29T04:59:01.688Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.single": {
@@ -1895,13 +1903,13 @@
     "url": "https://unipass.customs.go.kr/csp/myc/custsppt/cmmn/NtarBrkdMtCtr/openMYC0605014Q.do?ntarId=202302272114"
    },
    "simple.cloth": {
-    "at": "2026-12-28",
-    "run": "2026-12-28T03:22:59.948Z",
+    "at": "2026-12-29",
+    "run": "2026-12-29T04:59:01.688Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    },
    "simple.other": {
-    "at": "2026-12-28",
-    "run": "2026-12-28T03:22:59.948Z",
+    "at": "2026-12-29",
+    "run": "2026-12-29T04:59:01.688Z",
     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
    }
   },
@@ -1998,38 +2006,41 @@
     "feeNote": "11월부터 수수료를 떼고 돌려주지만 요율은 공개하지 않았어요. 2.3%는 같은 그룹 신주쿠 이세탄의 확인 사례를 참고한 값이에요. 환급은 본인 명의 신용카드나 알리페이·위챗페이로 받아요."
    }
   ],
-  "updatedAt": "2026-12-28"
+  "updatedAt": "2026-12-29"
  },
  "lastUpdate": {
-  "at": "2026-12-28T03:23:24.468Z",
+  "at": "2026-12-29T04:59:24.453Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
    "백화점 공식 페이지 확인: 바뀐 점 없음",
-   "새 소식 3개: 11월 백화점 방일객 판매가 대폭 감소…면세 제도 변경이 영향인 듯 / 가죽값 절반됐는데 가방값 100만원 올렸다…구찌 CEO “우리가 고객 속인 것” / 오모카도·하라카도의 면세 카운터를 주변 점포에 개방, '마치고토 면세'로",
+   "새 소식 1개: 일본 백화점 면세 매출 전년 동월 대비 감소, 신제도 영향 추정",
    "면세·관세 규정 8개를 모두 확인해 규정 확인일을 오늘로 바꿨어요"
   ],
   "summary": [],
   "usage": [
    {
     "model": "claude-haiku-5-5",
-    "in": 808,
-    "out": 1930,
+    "in": 619,
+    "out": 1036,
     "searches": 0,
-    "usd": 0.0010458
+    "usd": 0.0005799
    },
    {
     "model": "claude-haiku-5-5",
-    "in": 31608,
-    "out": 2123,
-    "searches": 4,
-    "usd": 0.0442223
+    "in": 29992,
+    "out": 2513,
+    "searches": 3,
+    "usd": 0.0342557
    }
   ],
-  "costUsd": 0.0453
+  "costUsd": 0.0348
  },
  "auto": {
   "seen": [
+   "da80fbdfbcc60811",
+   "9de09b8307312542",
+   "f8a87fc79cc56e44",
    "bc0ffb1c08589302",
    "4f59d07dce005934",
    "e9ccce70099b4551",
@@ -2079,14 +2090,14 @@
   "rulesByCode": 8,
   "lastFull": "2026-12-23T05:31:52.125Z",
   "checks": [
-   "jpMinYen|www.mlit.go.jp|읽음 5000",
    "jpTaxRate|www.nta.go.jp|읽음 10,10",
-   "reliefRate|www.easylaw.go.kr|읽음 30",
-   "reliefCap|www.easylaw.go.kr|읽음 200000",
    "allowanceUsd|www.easylaw.go.kr|읽음 800",
    "vatRate|www.easylaw.go.kr|읽음 10",
    "simple.other|www.easylaw.go.kr|읽음 15",
-   "simple.cloth|www.easylaw.go.kr|읽음 18"
+   "simple.cloth|www.easylaw.go.kr|읽음 18",
+   "reliefRate|www.easylaw.go.kr|읽음 30",
+   "reliefCap|www.easylaw.go.kr|읽음 200000",
+   "jpMinYen|www.mlit.go.jp|읽음 5000"
   ]
  }
 }
