@@ -1174,11 +1174,11 @@
   "updatedAt": "2026-12-24"
  },
  "market": {
-  "jpy100": 821.05,
-  "usd": 1333.88,
-  "asOf": "2027-01-01 00:42",
+  "jpy100": 817.06,
+  "usd": 1329.67,
+  "asOf": "2027-01-01 13:05",
   "source": "ExchangeRate-API 시장 환율",
-  "updatedAt": "2026-12-31T15:42:34.624Z",
+  "updatedAt": "2027-01-01T04:05:01.551Z",
   "history": [
    {
     "d": "2026-08-20",
@@ -1582,12 +1582,12 @@
    },
    {
     "d": "2027-01-01",
-    "v": 821.05
+    "v": 817.06
    }
   ]
  },
  "news": {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "items": [
    {
     "date": "2026-12-25",
@@ -1825,7 +1825,7 @@
   "refundStart": "2026-11-01",
   "reliefCap": 200000,
   "reliefRate": 30,
-  "reviewedAt": "2026-12-31",
+  "reviewedAt": "2027-01-01",
   "simple": {
    "jewel": {
     "base": 721200,
@@ -1888,34 +1888,34 @@
   "vatRate": 10,
   "checked": {
    "allowanceUsd": {
-    "at": "2026-12-31",
-    "run": "2026-12-31T03:54:28.921Z",
-    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
+    "at": "2027-01-01",
+    "run": "2027-01-01T04:05:01.640Z",
+    "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&cntntsId=829"
    },
    "reliefRate": {
-    "at": "2026-12-31",
-    "run": "2026-12-31T03:54:28.921Z",
-    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
+    "at": "2027-01-01",
+    "run": "2027-01-01T04:05:01.640Z",
+    "url": "https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do"
    },
    "reliefCap": {
-    "at": "2026-12-31",
-    "run": "2026-12-31T03:54:28.921Z",
-    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-2-1-23/parsed/content.view.html"
+    "at": "2027-01-01",
+    "run": "2027-01-01T04:05:01.640Z",
+    "url": "https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do"
    },
    "jpTaxRate": {
-    "at": "2026-12-31",
-    "run": "2026-12-31T03:54:28.921Z",
+    "at": "2027-01-01",
+    "run": "2027-01-01T04:05:01.640Z",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
    },
    "jpMinYen": {
-    "at": "2026-12-31",
-    "run": "2026-12-31T03:54:28.921Z",
+    "at": "2027-01-01",
+    "run": "2027-01-01T04:05:01.640Z",
     "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
    },
    "vatRate": {
-    "at": "2026-12-31",
-    "run": "2026-12-31T03:54:28.921Z",
-    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
+    "at": "2027-01-01",
+    "run": "2027-01-01T04:05:01.640Z",
+    "url": "https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=276117&joNo=0030&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR"
    },
    "simple.single": {
     "at": "2026-12-22",
@@ -1923,14 +1923,14 @@
     "url": "https://unipass.customs.go.kr/csp/myc/custsppt/cmmn/NtarBrkdMtCtr/openMYC0605014Q.do?ntarId=202302272114"
    },
    "simple.cloth": {
-    "at": "2026-12-31",
-    "run": "2026-12-31T03:54:28.921Z",
-    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
+    "at": "2027-01-01",
+    "run": "2027-01-01T04:05:01.640Z",
+    "url": "https://www.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?mi=12714&cntntsId=6920"
    },
    "simple.other": {
-    "at": "2026-12-31",
-    "run": "2026-12-31T03:54:28.921Z",
-    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html"
+    "at": "2027-01-01",
+    "run": "2027-01-01T04:05:01.640Z",
+    "url": "https://easylaw.go.kr/CSP/CnpClsMainBtr.laf?ccfNo=3&cciNo=1&cnpClsNo=2&csmSeq=715&menuType=onhunqna&popMenu=ov"
    }
   },
   "missing": []
@@ -2026,10 +2026,10 @@
     "feeNote": "11월부터 수수료를 떼고 돌려주지만 요율은 공개하지 않았어요. 2.3%는 같은 그룹 신주쿠 이세탄의 확인 사례를 참고한 값이에요. 환급은 본인 명의 신용카드나 알리페이·위챗페이로 받아요."
    }
   ],
-  "updatedAt": "2026-12-31"
+  "updatedAt": "2027-01-01"
  },
  "lastUpdate": {
-  "at": "2026-12-31T03:54:45.008Z",
+  "at": "2027-01-01T04:06:05.630Z",
   "mode": "update",
   "model": "claude-sonnet-5-5",
   "changes": [
@@ -2040,23 +2040,34 @@
   "usage": [
    {
     "model": "claude-haiku-5-5",
-    "in": 557,
-    "out": 695,
+    "in": 682,
+    "out": 1322,
     "searches": 0,
-    "usd": 0.0004032
+    "usd": 0.0007292
    },
    {
     "model": "claude-haiku-5-5",
-    "in": 26396,
-    "out": 1051,
+    "in": 22518,
+    "out": 1473,
     "searches": 2,
-    "usd": 0.0231651
+    "usd": 0.0229883
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "in": 44077,
+    "out": 2568,
+    "searches": 4,
+    "usd": 0.0456917
    }
   ],
-  "costUsd": 0.0236
+  "costUsd": 0.0694
  },
  "auto": {
   "seen": [
+   "7ccc0aca631819ba",
+   "e5b3c43a9cf541c7",
+   "8634e7d73f93e5af",
+   "2fe85b4fcd80dd37",
    "ca6d6716ed3e30d9",
    "b7501379426506c0",
    "0a94dbaab32509f1",
@@ -2109,17 +2120,23 @@
    "https://www.maruiimai.mistore.jp/common/event_calendar/inbound_top.html": "2b6baf288b7f9e56"
   },
   "ruleFail": {},
-  "rulesByCode": 8,
+  "rulesByCode": 2,
   "lastFull": "2026-12-30T03:45:37.519Z",
   "checks": [
-   "allowanceUsd|www.easylaw.go.kr|읽음 800",
-   "vatRate|www.easylaw.go.kr|읽음 10",
-   "simple.other|www.easylaw.go.kr|읽음 15",
-   "simple.cloth|www.easylaw.go.kr|읽음 18",
-   "reliefRate|www.easylaw.go.kr|읽음 30",
-   "reliefCap|www.easylaw.go.kr|읽음 200000",
    "jpMinYen|www.mlit.go.jp|읽음 5000",
-   "jpTaxRate|www.nta.go.jp|읽음 10,10"
+   "jpTaxRate|www.nta.go.jp|읽음 10,10",
+   "allowanceUsd|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "vatRate|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "simple.other|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "simple.cloth|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefRate|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefCap|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "allowanceUsd|www.easylaw.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefRate|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefCap|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "allowanceUsd|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefRate|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT",
+   "reliefCap|www.customs.go.kr|UND_ERR_CONNECT_TIMEOUT"
   ]
  }
 }
